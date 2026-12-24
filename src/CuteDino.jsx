@@ -441,7 +441,7 @@ export default function CuteDino({ color = "#E8734A", size = 100, name = "", del
   return (
     <div style={{ display: "inline-flex", flexDirection: "column", alignItems: "center", animation: `dinoAppear 0.8s ease-out ${delay}s both` }}>
       <DinoComponent color={color} size={size} />
-      {name && <span style={{ fontSize: 12, fontWeight: 600, color, marginTop: 4, letterSpacing: 0.5 }}>{name}</span>}
+      {name && <span style={{ fontSize: 13, fontWeight: 600, color, marginTop: 4, letterSpacing: 0.5 }}>{name}</span>}
     </div>
   );
 }

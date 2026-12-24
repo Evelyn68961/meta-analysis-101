@@ -53,14 +53,6 @@ function labelValue(label, value) {
   });
 }
 
-function feedbackBlock(label, text, lang) {
-  if (!text) return [];
-  return [
-    p(label, { bold: true, size: BODY, color: "2E86C1" }),
-    p(text, { size: SMALL, color: "555555", spacing: { after: 160 } }),
-  ];
-}
-
 function cell(text, opts = {}) {
   const { bold, shading, width } = opts;
   return new TableCell({
@@ -166,7 +158,7 @@ export async function generateReport(project, analysis, lang) {
   // ─── 4. Risk of Bias ───
   const hasRob = inc.some(s => s.rob && Object.values(s.rob).some(v => v));
   if (hasRob) {
-    children.push(sectionHeading(t("4. 偏差風險評估", "4. Risk of Bias Assessment")));
+    children.push(sectionHeading(t("4. 偏誤風險評估", "4. Risk of Bias Assessment")));
     const domainKeys = ["randomization", "deviations", "missing", "measurement", "selection", "overall"];
     const dl = robDomainLabel[isZh ? "zh" : "en"];
     const rl = robLabel[isZh ? "zh" : "en"];
@@ -228,11 +220,6 @@ export async function generateReport(project, analysis, lang) {
     }
   }
 
-  // AI interpretation feedback
-  children.push(...feedbackBlock(
-    t("🤖 AI 解讀回饋", "🤖 AI Interpretation Feedback"),
-    a._interpretFeedback, lang,
-  ));
   children.push(emptyLine());
 
   // ─── 7. Conclusions ───
@@ -244,12 +231,6 @@ export async function generateReport(project, analysis, lang) {
     labelValue(t("主要限制", "Limitations"), a.limitations),
     labelValue(t("臨床意義", "Clinical Implications"), a.implications),
   );
-
-  // AI full review
-  children.push(...feedbackBlock(
-    t("🤖 AI 全面審查", "🤖 AI Full Project Review"),
-    a._fullReviewFeedback, lang,
-  ));
 
   // ─── Build doc ───
   const doc = new Document({

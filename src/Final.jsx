@@ -1,4 +1,4 @@
-import { useState, useEffect, useRef } from "react";
+import { useState, useEffect } from "react";
 import { useI18n } from "./i18n";
 import SiteNav from "./SiteNav";
 import WebRRunner from "./WebRRunner";
@@ -111,33 +111,38 @@ const T = {
     interpretNowTitle: "✍️ 解讀你的結果",
     interpretNowDesc: "看完分析結果後，試著用自己的話回答以下問題：",
     reviewTitle: "檢查你的解讀",
-    reviewDesc: "以下是你在上一步填寫的解讀。確認無誤後，可請 AI 檢查。",
+    reviewDesc: "先對照下面的檢查表，再修改你的解讀。",
+    selfCheck: [
+      "寫出合併效果量和 95% CI，並說明 CI 有沒有跨過無差異線",
+      "用詞和指標一致：OR 說的是勝算，RR 說的是風險",
+      "談異質性時，除了 I²，也看了各研究的方向和 CI",
+      "檢定不顯著時，寫的是「未偵測到」，不是「沒有」或「一致」",
+      "研究少於 10 篇時，有提醒漏斗圖和 Egger 檢定不可靠",
+    ],
     reviewEmpty: "（尚未填寫）",
     reviewEdit: "返回上一步修改",
     forestQ2: "各研究的效果方向是否一致？哪篇權重最大？",
-    forestQ2Ph: "例如：5 篇研究效果方向一致，均偏向介入組。EMPA-KIDNEY 權重最大，因樣本數最多且信賴區間最窄。",
+    forestQ2Ph: "例如：5 篇研究效果方向一致，均偏向介入組。EMPA-KIDNEY 權重最大，因為事件數多、信賴區間最窄。",
     hetInterpret: "你如何解讀異質性？",
-    hetInterpretPh: "例如：I²=35% 表示低至中度異質性，研究間差異可能來自族群定義不同（CKD 專屬 vs 高 CV 風險）。",
+    hetInterpretPh: "例如：I²=48% 表示中度異質性，研究間差異可能來自族群不同（CKD 專屬 vs 高 CV 風險）。",
     funnelInterpret: "你如何解讀漏斗圖？（若有產生）",
-    funnelPh: "例如：圖形大致對稱，未見明顯發表偏差。小型研究稍偏右側，但研究數不足以確認。",
+    funnelPh: "例如：圖形看起來不太對稱，但只有 5 篇研究，無法判斷是不是發表偏差。",
     advInterpretLabel: {
       leaveOneOut: "你如何解讀逐一排除分析結果？",
       trimFill: "你如何解讀 Trim-and-Fill 分析結果？",
       eggers: "你如何解讀 Egger's 檢定結果？",
       influence: "你如何解讀影響力診斷結果？",
-      subgroup: "你如何解讀次群組分析結果？",
+      subgroup: "你如何解讀次族群分析結果？",
       metareg: "你如何解讀統合迴歸結果？",
     },
     advInterpretPh: {
-      leaveOneOut: "例如：排除任一研究後結果穩定，最大變動僅 0.017，結論穩健。",
-      trimFill: "例如：估計缺失 0 篇研究，無明顯發表偏差。",
-      eggers: "例如：p = 0.45，漏斗圖無顯著不對稱。但研究數僅 8 篇，檢定效力有限。",
+      leaveOneOut: "例如：排除任何一篇研究後，效果方向和顯著性都沒有改變，結論穩定。",
+      trimFill: "例如：此方法推估可能缺 2 篇研究，補入後結論不變；這只是推估，不能證明有發表偏差。",
+      eggers: "例如：p = 0.45，未偵測到不對稱。但研究只有 8 篇，檢定力低，不能排除發表偏差。",
       influence: "例如：沒有研究的 Cook's D 異常偏高，結果不受個別研究主導。",
-      subgroup: "例如：兩組效果方向一致，但 QM 檢定不顯著（p = 0.32），組間無顯著差異。",
-      metareg: "例如：調節變項不顯著（p = 0.15），R² = 0%，無法解釋異質性。",
+      subgroup: "例如：兩組效果方向一致，QM 檢定 p = 0.32，未偵測到組間差異，但不代表兩組效果相同。",
+      metareg: "例如：調節變項 p = 0.15，目前看不出能解釋異質性；研究太少，不宜下定論。",
     },
-    aiCheckInterpret: "AI 檢查解讀",
-    aiCheckingInterpret: "AI 檢查中...",
 
     // Step 6: Conclusions
     conclusionTitle: "撰寫結論",
@@ -149,19 +154,16 @@ const T = {
     gradeLow: "低",
     gradeVLow: "極低",
     certRationale: "GRADE 評級理由",
-    certRationalePh: "例如：因研究間異質性降一級，因部分研究對照組事件率差異降一級。",
+    certRationalePh: "例如：因研究間結果不一致降一級，因部分研究的族群和我們的問題不同（間接性）降一級。",
     limitations: "主要限制",
     limitationsPh: "例如：納入研究以大型跨國試驗為主，可能對特定族群的推論受限。",
     implications: "臨床意義",
-    implicationsPh: "例如：SGLT2 抑制劑對 CKD 合併 T2DM 患者的腎臟保護效果明確，應納入臨床指引考量。",
+    implicationsPh: "例如：SGLT2 抑制劑對 CKD 合併 T2DM 患者的可能延緩腎功能惡化；用藥前仍需評估個別病人的 eGFR 與風險。",
 
     // Completion
     congrats: "🎉 恭喜完成！",
     congratsDesc: "你已完成一個完整的統合分析流程——從定義 PICO 到撰寫結論。將你的分析結果和圖表加入學術海報吧！",
     summaryTitle: "你的統合分析摘要",
-    aiFullReview: "AI 全面審查",
-    aiFullReviewing: "AI 審查中...",
-    aiFullReviewDesc: "AI 會檢視你的整個專案（從 PICO 到結論），找出步驟間的不一致、遺漏、和可改進之處。",
     backToHub: "返回課程主頁",
     noData: "請先完成規劃篇（Phase 1）",
     goToMidterm: "前往規劃篇 →",
@@ -186,7 +188,7 @@ const T = {
     modelLabel: "Meta-Analysis Model",
     modelFixed: "Fixed-Effect Model",
     modelRandom: "Random-Effects Model",
-    modelFixedDesc: "Assumes all studies estimate the same true effect. Best when studies are homogeneous.",
+    modelFixedDesc: "Assumes all studies estimate the same true effect. Choose it only if one common effect is plausible, not because I² is low.",
     modelRandomDesc: "Assumes each study has a different true effect. More common, especially with clinical diversity.",
     rationale: "Why did you choose this effect size and model?",
     rationalePh: "e.g., Outcome is binary (event occurrence), and studies vary in population and dose, so we chose OR + random-effects.",
@@ -255,15 +257,22 @@ const T = {
     interpretNowTitle: "✍️ Interpret your results",
     interpretNowDesc: "After reviewing the output above, answer these questions in your own words:",
     reviewTitle: "Review your interpretation",
-    reviewDesc: "Below is what you wrote in the previous step. Confirm or go back to edit, then ask AI to check.",
+    reviewDesc: "Go through the checklist first, then edit your answers below.",
+    selfCheck: [
+      "I give the pooled effect with its 95% CI and say whether the CI crosses the no-effect line",
+      "My wording matches the measure: OR is about odds, RR is about risk",
+      "For heterogeneity I looked at each study's direction and CI, not only I²",
+      "For non-significant tests I wrote \"not detected\", not \"none\" or \"consistent\"",
+      "With fewer than 10 studies, I note that the funnel plot and Egger's test are unreliable",
+    ],
     reviewEmpty: "(not yet filled)",
     reviewEdit: "Go back to edit",
     forestQ2: "Are effect directions consistent across studies? Which study has the highest weight?",
-    forestQ2Ph: "e.g., All 5 studies favor the intervention. EMPA-KIDNEY has the highest weight due to the largest sample size and narrowest CI.",
+    forestQ2Ph: "e.g., All 5 studies favor the intervention. EMPA-KIDNEY has the highest weight because it has many events and the narrowest CI.",
     hetInterpret: "How do you interpret the heterogeneity?",
-    hetInterpretPh: "e.g., I²=35% suggests low-to-moderate heterogeneity, possibly due to differences in population definitions (CKD-specific vs high CV risk).",
+    hetInterpretPh: "e.g., I²=48% suggests moderate heterogeneity, possibly due to different populations (CKD-specific vs high CV risk).",
     funnelInterpret: "How do you interpret the funnel plot? (if generated)",
-    funnelPh: "e.g., The plot appears roughly symmetric with no obvious publication bias. Smaller studies cluster slightly to one side, but the number of studies is too small to confirm.",
+    funnelPh: "e.g., The plot looks somewhat asymmetric, but with only 5 studies we cannot tell whether this is publication bias.",
     advInterpretLabel: {
       leaveOneOut: "How do you interpret the leave-one-out results?",
       trimFill: "How do you interpret the trim-and-fill results?",
@@ -273,15 +282,13 @@ const T = {
       metareg: "How do you interpret the meta-regression results?",
     },
     advInterpretPh: {
-      leaveOneOut: "e.g., Results stable after removing any study; max change only 0.017. Conclusion is robust.",
-      trimFill: "e.g., 0 missing studies estimated; no evidence of publication bias.",
-      eggers: "e.g., p = 0.45, no significant funnel asymmetry. But with only 8 studies, power is limited.",
+      leaveOneOut: "e.g., Removing any one study does not change the direction or significance, so the conclusion is stable.",
+      trimFill: "e.g., 2 studies are estimated to be missing and the conclusion holds after adding them. This is only an estimate, not proof of publication bias.",
+      eggers: "e.g., p = 0.45, no asymmetry detected. With only 8 studies, power is low and publication bias is not ruled out.",
       influence: "e.g., No study has unusually high Cook's D; results not driven by any single study.",
-      subgroup: "e.g., Both groups show consistent effects; QM test non-significant (p = 0.32), no between-group difference.",
-      metareg: "e.g., Moderator not significant (p = 0.15), R² = 0%, does not explain heterogeneity.",
+      subgroup: "e.g., Both groups favor the intervention; QM p = 0.32, so no subgroup difference was detected, which does not prove the effects are the same.",
+      metareg: "e.g., Moderator p = 0.15: no evidence it explains the heterogeneity, and there are too few studies to conclude.",
     },
-    aiCheckInterpret: "AI Review Interpretation",
-    aiCheckingInterpret: "AI reviewing...",
 
     conclusionTitle: "Write Conclusions",
     mainFinding: "Main Finding",
@@ -296,14 +303,11 @@ const T = {
     limitations: "Key Limitations",
     limitationsPh: "e.g., Included studies are predominantly large multinational trials, limiting generalizability to specific populations.",
     implications: "Clinical Implications",
-    implicationsPh: "e.g., SGLT2 inhibitors show clear renoprotective benefit in T2DM+CKD patients and should be considered in clinical guidelines.",
+    implicationsPh: "e.g., SGLT2 inhibitors probably slow kidney disease progression in T2DM+CKD; check eGFR and individual risks before use.",
 
     congrats: "🎉 Congratulations!",
     congratsDesc: "You've completed a full meta-analysis workflow — from defining PICO to writing conclusions. Add your results and plots to your academic poster!",
     summaryTitle: "Your Meta-Analysis Summary",
-    aiFullReview: "AI Full Review",
-    aiFullReviewing: "AI reviewing...",
-    aiFullReviewDesc: "AI will review your entire project (PICO through conclusions), checking for cross-step inconsistencies, omissions, and areas for improvement.",
     backToHub: "Back to Course Hub",
     noData: "Please complete the Planning phase (Phase 1) first",
     goToMidterm: "Go to Planning Workshop →",
@@ -315,7 +319,7 @@ function InputField({ label, value, onChange, placeholder, multiline, style = {}
   const shared = { width: "100%", padding: "10px 14px", borderRadius: 10, border: `1px solid ${LIGHT_BORDER}`, fontSize: 14, fontFamily: FONT, color: DARK, background: CARD_BG, outline: "none", transition: "border 0.2s", boxSizing: "border-box", ...style };
   return (
     <div style={{ marginBottom: 16 }}>
-      {label && <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 6 }}>{label}</label>}
+      {label && <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 6 }}>{label}</label>}
       {multiline
         ? <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} rows={3} style={{ ...shared, resize: "vertical" }} onFocus={e => e.target.style.borderColor = CRIMSON} onBlur={e => e.target.style.borderColor = LIGHT_BORDER} />
         : <input value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder} style={shared} onFocus={e => e.target.style.borderColor = CRIMSON} onBlur={e => e.target.style.borderColor = LIGHT_BORDER} />}
@@ -338,32 +342,40 @@ function Card({ children, style = {} }) {
 }
 
 function Hint({ children }) {
-  return <div style={{ background: `${CRIMSON}08`, border: `1px solid ${CRIMSON}22`, borderRadius: 10, padding: "10px 14px", fontSize: 13, color: MUTED, lineHeight: 1.6, marginBottom: 16 }}>💡 {children}</div>;
-}
-
-function AiFeedbackBox({ feedback, loading, lang }) {
-  if (loading) return <div style={{ background: `${CRIMSON}08`, borderRadius: 12, padding: 16, marginTop: 12, textAlign: "center" }}><div style={{ fontSize: 13, color: CRIMSON }}>{lang === "zh" ? "AI 分析中..." : "AI analyzing..."} <span style={{ display: "inline-block", animation: "pulse 1.2s infinite" }}>⏳</span></div></div>;
-  if (!feedback) return null;
-  const isPass = feedback.includes("✅");
-  return <div style={{ background: isPass ? `${GREEN}08` : `${AMBER}08`, border: `1px solid ${isPass ? GREEN : AMBER}30`, borderRadius: 12, padding: 16, marginTop: 12 }}><div style={{ fontSize: 13, color: DARK, lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{feedback}</div></div>;
+  return <div style={{ background: `${CRIMSON}08`, border: `1px solid ${CRIMSON}22`, borderRadius: 10, padding: "10px 14px", fontSize: 14, color: MUTED, lineHeight: 1.6, marginBottom: 16 }}>💡 {children}</div>;
 }
 
 function StepIndicator({ steps, current, onStepClick }) {
   return (
-    <div style={{ display: "flex", gap: 0, marginBottom: 32, overflowX: "auto", padding: "0 0 8px" }}>
-      {steps.map((label, i) => {
-        const active = i === current, done = i < current;
-        const clickable = done || active;
-        return (
-          <div key={i} style={{ display: "flex", alignItems: "center", flex: 1, minWidth: 0 }}>
-            <div onClick={() => clickable && onStepClick && onStepClick(i)} style={{ display: "flex", alignItems: "center", gap: 8, padding: "8px 10px", borderRadius: 10, background: active ? `${CRIMSON}14` : "transparent", minWidth: 0, cursor: clickable ? "pointer" : "default" }}>
-              <div style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, background: done ? GREEN : active ? CRIMSON : LIGHT_BORDER, color: done || active ? "#FFF" : MUTED, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, fontWeight: 700 }}>{done ? "✓" : i + 1}</div>
-              <span style={{ fontSize: 11, fontWeight: active ? 600 : 400, color: active ? DARK : MUTED, whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis" }}>{label}</span>
+    <div style={{ marginBottom: 28 }}>
+      <style>{`.step-now { display: none; } @media (max-width: 640px) { .step-label { display: none; } .step-now { display: block; } }`}</style>
+      <div style={{ display: "flex" }}>
+        {steps.map((label, i) => {
+          const active = i === current;
+          const done = i < current;
+          const clickable = done || active;
+          const line = (on, show) => (
+            <div style={{ flex: 1, height: 2, background: !show ? "transparent" : on ? GREEN : LIGHT_BORDER }} />
+          );
+          return (
+            <div key={i} style={{ flex: 1, minWidth: 0, textAlign: "center" }}>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                {line(i <= current, i > 0)}
+                <button type="button" aria-label={label} aria-current={active ? "step" : undefined}
+                  onClick={() => clickable && onStepClick && onStepClick(i)}
+                  style={{
+                    width: 32, height: 32, borderRadius: "50%", flexShrink: 0, margin: "0 6px", border: "none", padding: 0,
+                    background: done ? GREEN : active ? CRIMSON : LIGHT_BORDER, color: done || active ? "#FFF" : MUTED,
+                    fontSize: 14, fontWeight: 700, fontFamily: FONT, cursor: clickable ? "pointer" : "default",
+                  }}>{done ? "✓" : i + 1}</button>
+                {line(done, i < steps.length - 1)}
+              </div>
+              <div className="step-label" style={{ marginTop: 6, padding: "0 4px", fontSize: 14, lineHeight: 1.4, fontWeight: active ? 600 : 400, color: active ? DARK : MUTED }}>{label}</div>
             </div>
-            {i < steps.length - 1 && <div style={{ flex: 1, height: 2, background: done ? GREEN : LIGHT_BORDER, minWidth: 8, margin: "0 2px" }} />}
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
+      {steps[current] && <div className="step-now" style={{ marginTop: 10, textAlign: "center", fontSize: 15, fontWeight: 600, color: DARK }}>{steps[current]}</div>}
     </div>
   );
 }
@@ -502,7 +514,7 @@ function downloadFile(content, filename) {
   a.download = filename; a.href = URL.createObjectURL(blob); a.click();
 }
 
-const cellSt = { padding: "8px 10px", textAlign: "center", borderBottom: `1px solid ${LIGHT_BORDER}`, fontFamily: "monospace", fontSize: 13 };
+const cellSt = { padding: "8px 10px", textAlign: "center", borderBottom: `1px solid ${LIGHT_BORDER}`, fontFamily: "monospace", fontSize: 14 };
 
 // ═══ STEP COMPONENTS ═══
 
@@ -516,21 +528,21 @@ function Step1({ analysis, setA, project, lang }) {
   return (
     <div>
       <Hint>{bin ? tx.binaryNote : tx.contNote}</Hint>
-      <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 10 }}>{tx.effectLabel}</label>
+      <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 10 }}>{tx.effectLabel}</label>
       <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
         {opts.map(o => (
           <div key={o.key} onClick={() => setA(p => ({ ...p, effectType: o.key }))} style={{ padding: "12px 16px", borderRadius: 12, cursor: "pointer", border: `1.5px solid ${analysis.effectType === o.key ? CRIMSON : LIGHT_BORDER}`, background: analysis.effectType === o.key ? `${CRIMSON}08` : CARD_BG, transition: "all 0.2s" }}>
             <div style={{ fontSize: 14, fontWeight: 600, color: analysis.effectType === o.key ? CRIMSON : DARK }}>{o.label}</div>
-            <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{tx.effectWhy[o.key]}</div>
+            <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{tx.effectWhy[o.key]}</div>
           </div>
         ))}
       </div>
-      <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 10 }}>{tx.modelLabel}</label>
+      <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 10 }}>{tx.modelLabel}</label>
       <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 20 }}>
         {[{ key: "random", label: tx.modelRandom, desc: tx.modelRandomDesc }, { key: "fixed", label: tx.modelFixed, desc: tx.modelFixedDesc }].map(m => (
           <div key={m.key} onClick={() => setA(p => ({ ...p, model: m.key }))} style={{ padding: "12px 16px", borderRadius: 12, cursor: "pointer", border: `1.5px solid ${analysis.model === m.key ? CRIMSON : LIGHT_BORDER}`, background: analysis.model === m.key ? `${CRIMSON}08` : CARD_BG, transition: "all 0.2s" }}>
             <div style={{ fontSize: 14, fontWeight: 600, color: analysis.model === m.key ? CRIMSON : DARK }}>{m.label}</div>
-            <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{m.desc}</div>
+            <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{m.desc}</div>
           </div>
         ))}
       </div>
@@ -547,13 +559,13 @@ function Step2({ project, analysis, lang }) {
   return (
     <div>
       <h3 style={{ fontSize: 16, fontWeight: 600, color: DARK, marginBottom: 8 }}>{tx.prepTitle}</h3>
-      <p style={{ fontSize: 13, color: MUTED, marginBottom: 6 }}>{tx.prepDesc}</p>
-      <ul style={{ fontSize: 13, color: MUTED, marginBottom: 20, paddingLeft: 20, lineHeight: 1.8 }}>
+      <p style={{ fontSize: 14, color: MUTED, marginBottom: 6 }}>{tx.prepDesc}</p>
+      <ul style={{ fontSize: 14, color: MUTED, marginBottom: 20, paddingLeft: 20, lineHeight: 1.8 }}>
         <li>{tx.prepOption1}</li><li>{tx.prepOption2}</li><li>{tx.prepOption3}</li>
       </ul>
       <div style={{ overflowX: "auto", marginBottom: 16 }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-          <thead><tr>{headers.map((h, i) => <th key={i} style={{ padding: "8px 10px", textAlign: i === 0 ? "left" : "center", color: DARK, fontWeight: 600, borderBottom: `2px solid ${LIGHT_BORDER}`, whiteSpace: "nowrap", fontSize: 12 }}>{h}</th>)}</tr></thead>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 14 }}>
+          <thead><tr>{headers.map((h, i) => <th key={i} style={{ padding: "8px 10px", textAlign: i === 0 ? "left" : "center", color: DARK, fontWeight: 600, borderBottom: `2px solid ${LIGHT_BORDER}`, whiteSpace: "nowrap", fontSize: 13 }}>{h}</th>)}</tr></thead>
           <tbody>{inc.map((s, idx) => (
             <tr key={s.id} style={{ background: idx % 2 === 0 ? CARD_BG : LIGHT_BG }}>
               <td style={{ padding: "8px 10px", borderBottom: `1px solid ${LIGHT_BORDER}`, fontWeight: 500, maxWidth: 200, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{s.citation || `Study ${idx + 1}`}</td>
@@ -566,7 +578,7 @@ function Step2({ project, analysis, lang }) {
       </div>
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
         <CopyButton text={tsv} label={`📋 ${tx.copyTable}`} copiedLabel={tx.copied} />
-        <Btn small onClick={() => downloadFile(csv, "ma_data.csv")} style={{ fontSize: 12 }}>📥 {tx.downloadCSV}</Btn>
+        <Btn small onClick={() => downloadFile(csv, "ma_data.csv")} style={{ fontSize: 13 }}>📥 {tx.downloadCSV}</Btn>
       </div>
     </div>
   );
@@ -587,13 +599,13 @@ function Step3({ project, analysis, setA, lang, user }) {
   return (
     <div>
       <h3 style={{ fontSize: 16, fontWeight: 600, color: DARK, marginBottom: 8 }}>{tx.runTitle}</h3>
-      <p style={{ fontSize: 13, color: MUTED, marginBottom: 16 }}>{tx.runDesc}</p>
+      <p style={{ fontSize: 14, color: MUTED, marginBottom: 16 }}>{tx.runDesc}</p>
 
       {/* Three tabs */}
       <div style={{ display: "flex", gap: 0, marginBottom: 20, borderRadius: 10, overflow: "hidden", border: `1px solid ${LIGHT_BORDER}` }}>
         {tabs.map((t, i) => (
           <button key={t.key} onClick={() => setTab(t.key)} style={{
-            flex: 1, padding: "10px 12px", fontSize: 12, fontWeight: 600, fontFamily: FONT,
+            flex: 1, padding: "10px 12px", fontSize: 13, fontWeight: 600, fontFamily: FONT,
             background: tab === t.key ? `${CRIMSON}10` : CARD_BG,
             color: tab === t.key ? CRIMSON : MUTED,
             border: "none",
@@ -631,18 +643,18 @@ function Step3({ project, analysis, setA, lang, user }) {
       {tab === "online" && (
         <div>
           <h4 style={{ fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 12 }}>{tx.onlineTitle}</h4>
-          <ol style={{ fontSize: 13, color: MUTED, lineHeight: 2, paddingLeft: 20, marginBottom: 20 }}>
+          <ol style={{ fontSize: 14, color: MUTED, lineHeight: 2, paddingLeft: 20, marginBottom: 20 }}>
             {tx.onlineSteps.map((s, i) => <li key={i}>{s}</li>)}
           </ol>
           <a href="https://smuonco.shinyapps.io/Onlinemeta/" target="_blank" rel="noopener noreferrer"
             style={{ display: "inline-flex", alignItems: "center", gap: 8, padding: "12px 24px", borderRadius: 10, background: CRIMSON, color: "#FFF", fontSize: 14, fontWeight: 600, textDecoration: "none", fontFamily: FONT }}>
             {tx.onlineLink}
           </a>
-          <div style={{ marginTop: 20, fontSize: 12, color: MUTED }}>
+          <div style={{ marginTop: 20, fontSize: 13, color: MUTED }}>
             {tx.onlineAlt}
             <div style={{ display: "flex", gap: 12, marginTop: 6, flexWrap: "wrap" }}>
-              <a href="https://metaanalysisonline.com/" target="_blank" rel="noopener noreferrer" style={{ color: BLUE, fontSize: 12 }}>MetaAnalysisOnline.com</a>
-              <a href="https://www.meta-mar.com/" target="_blank" rel="noopener noreferrer" style={{ color: BLUE, fontSize: 12 }}>Meta-Mar</a>
+              <a href="https://metaanalysisonline.com/" target="_blank" rel="noopener noreferrer" style={{ color: BLUE, fontSize: 13 }}>MetaAnalysisOnline.com</a>
+              <a href="https://www.meta-mar.com/" target="_blank" rel="noopener noreferrer" style={{ color: BLUE, fontSize: 13 }}>Meta-Mar</a>
             </div>
           </div>
         </div>
@@ -652,7 +664,7 @@ function Step3({ project, analysis, setA, lang, user }) {
       {tab === "r" && (
         <div>
           <h4 style={{ fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 12 }}>{tx.rTitle}</h4>
-          <ol style={{ fontSize: 13, color: MUTED, lineHeight: 2, paddingLeft: 20, marginBottom: 12 }}>
+          <ol style={{ fontSize: 14, color: MUTED, lineHeight: 2, paddingLeft: 20, marginBottom: 12 }}>
             {tx.rSteps.map((s, i) => <li key={i}>{s}</li>)}
           </ol>
           <Hint>{tx.rInstallNote}</Hint>
@@ -681,12 +693,12 @@ function Step3({ project, analysis, setA, lang, user }) {
               transition: "all 0.2s",
             }}>
             {tx.interpretNowTitle}
-            <span style={{ fontSize: 11, transform: analysis._showInterpret ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>▼</span>
+            <span style={{ fontSize: 13, transform: analysis._showInterpret ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>▼</span>
           </button>
           <div style={{ flex: 1, height: 1, background: LIGHT_BORDER }} />
         </div>
         {analysis._showInterpret && <>
-        <p style={{ fontSize: 13, color: MUTED, marginBottom: 16, lineHeight: 1.6 }}>{tx.interpretNowDesc}</p>
+        <p style={{ fontSize: 14, color: MUTED, marginBottom: 16, lineHeight: 1.6 }}>{tx.interpretNowDesc}</p>
         <InputField label={tx.forestQ1} value={analysis.forestQ1 || ""} onChange={v => setA(p => ({ ...p, forestQ1: v }))} placeholder={tx.forestQ1Ph} multiline />
         <InputField label={tx.forestQ2} value={analysis.forestQ2 || ""} onChange={v => setA(p => ({ ...p, forestQ2: v }))} placeholder={tx.forestQ2Ph} multiline />
         <InputField label={tx.hetInterpret} value={analysis.hetInterpretation || ""} onChange={v => setA(p => ({ ...p, hetInterpretation: v }))} placeholder={tx.hetInterpretPh} multiline />
@@ -712,93 +724,23 @@ function Step3({ project, analysis, setA, lang, user }) {
 }
 
 function Step4({ analysis, setA, project, lang }) {
-  const tx = T[lang]; const [aiLoading, setAiLoading] = useState(false);
-  const [aiFeedback, setAiFeedback] = useState(analysis._interpretFeedback || null);
-  const abortRef = useRef(null);
-  useEffect(() => () => { abortRef.current?.abort(); }, []);
-
-  // At least 2 interpretation fields must have content (basic + advanced)
-  const filledFields = [analysis.forestQ1, analysis.forestQ2, analysis.hetInterpretation, analysis.funnelAssessment].filter(v => (v || "").trim().length > 10);
-  const advFields = Object.values(analysis.advInterpretations || {}).filter(v => (v || "").trim().length > 10);
-  const canCheck = filledFields.length + advFields.length >= 2;
-
-  const handleAiCheck = async () => {
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setAiLoading(true); setAiFeedback(null);
-    const isZh = lang === "zh";
-    const picoStr = `P: ${project.pico?.p || "?"} | I: ${project.pico?.i || "?"} | C: ${project.pico?.c || "?"} | O: ${project.pico?.o || "?"}`;
-    const studyCount = getIncluded(project).length;
-
-    const systemPrompt = isZh
-      ? `你是統合分析方法學專家與教學者。學生完成基本統合分析後正在練習解讀結果。
-研究主題 — ${picoStr}
-納入研究：${studyCount} 篇　效果量類型：${analysis.effectType}　模型：${analysis.model === "random" ? "隨機效果" : "固定效果"}
-
-請針對學生的解讀回答，逐項檢查：
-1. 整體效果量解讀是否正確？（方向、大小、顯著性的描述是否準確）
-2. 權重和一致性的描述是否合理？
-3. 異質性解讀是否正確？（I² 的分級、可能原因的推測）
-4. 漏斗圖解讀是否恰當？（若有填寫）
-5. 進階分析解讀是否正確？（若有填寫，如敏感性分析、發表偏差檢測等）
-6. 是否遺漏了重要的面向？（例如只報告統計顯著性但忽略臨床意義）
-
-每項以「✅」（正確）或「⚠️」（需改進）開頭，簡短說明。最後一句給整體建議。
-繁體中文，6-8 句。不用 Markdown。`
-      : `You are a meta-analysis methodology expert and educator. The student has completed a basic MA and is practicing result interpretation.
-Study topic — ${picoStr}
-Studies: ${studyCount} | Effect: ${analysis.effectType} | Model: ${analysis.model === "random" ? "Random-Effects" : "Fixed-Effect"}
-
-Review the student's interpretation answers, checking each area:
-1. Is the pooled effect interpretation correct? (direction, magnitude, significance described accurately)
-2. Is the weight/consistency description reasonable?
-3. Is the heterogeneity interpretation correct? (I² classification, possible sources)
-4. Is the funnel plot interpretation appropriate? (if provided)
-5. Are advanced analysis interpretations correct? (if provided, e.g., sensitivity analysis, publication bias tests)
-6. Are any important aspects missing? (e.g., reporting only statistical significance but ignoring clinical meaning)
-
-Start each item with "✅" (correct) or "⚠️" (needs improvement), with a brief explanation. End with one overall suggestion.
-6-8 sentences. No Markdown.`;
-
-    const userMsg = [
-      `Q1 (Pooled effect): ${analysis.forestQ1 || "(empty)"}`,
-      `Q2 (Consistency & weights): ${analysis.forestQ2 || "(empty)"}`,
-      `Q3 (Heterogeneity): ${analysis.hetInterpretation || "(empty)"}`,
-      `Q4 (Funnel plot): ${analysis.funnelAssessment || "(empty)"}`,
-      ...(analysis.completedAdvanced || []).map(adv => {
-        const key = adv.moderator ? `${adv.type}_${adv.moderator}` : adv.type;
-        return `Advanced — ${adv.type}${adv.moderator ? ` (${adv.moderator})` : ""}: ${(analysis.advInterpretations || {})[key] || "(empty)"}`;
-      }),
-    ].join("\n");
-
-    try {
-      const resp = await fetch("/api/ai-feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system: systemPrompt, userMessage: userMsg }), signal: controller.signal });
-      if (!resp.ok) {
-        setAiFeedback(isZh ? "AI 服務暫時無法使用，請稍後再試。" : "AI service temporarily unavailable. Please try again later.");
-        return;
-      }
-      const data = await resp.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(i => i.text || "").join("") || (isZh ? "無法取得回饋" : "Could not get feedback");
-      // Only persist successful AI replies — never persist a connection-error string.
-      setAiFeedback(text); setA(p => ({ ...p, _interpretFeedback: text }));
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      console.error("Step4 AI feedback failed:", err);
-      setAiFeedback(isZh ? "連線錯誤" : "Connection error");
-    } finally {
-      if (abortRef.current === controller) {
-        abortRef.current = null;
-        setAiLoading(false);
-      }
-    }
-  };
-
+  const tx = T[lang];
   return (
     <div>
       <h3 style={{ fontSize: 16, fontWeight: 600, color: DARK, marginBottom: 8 }}>{tx.reviewTitle}</h3>
-      <p style={{ fontSize: 13, color: MUTED, marginBottom: 20, lineHeight: 1.6 }}>{tx.reviewDesc}</p>
+      <p style={{ fontSize: 14, color: MUTED, marginBottom: 20, lineHeight: 1.6 }}>{tx.reviewDesc}</p>
+
+      {/* Self-check — a guide only, never blocks the next step */}
+      <div style={{ background: `${GREEN}08`, border: `1px solid ${GREEN}30`, borderRadius: 12, padding: "8px 16px", marginBottom: 24 }}>
+        {tx.selfCheck.map((item, i) => (
+          <label key={i} style={{ display: "flex", gap: 12, alignItems: "flex-start", padding: "10px 0", fontSize: 15, lineHeight: 1.6, color: DARK, cursor: "pointer" }}>
+            <input type="checkbox" checked={!!analysis.selfCheck?.[i]}
+              onChange={e => { const on = e.target.checked; setA(p => ({ ...p, selfCheck: { ...(p.selfCheck || {}), [i]: on } })); }}
+              style={{ width: 20, height: 20, marginTop: 2, flexShrink: 0, accentColor: GREEN }} />
+            <span>{item}</span>
+          </label>
+        ))}
+      </div>
 
       {/* Interpretation fields — editable for corrections */}
       <InputField label={tx.forestQ1} value={analysis.forestQ1 || ""} onChange={v => setA(p => ({ ...p, forestQ1: v }))} placeholder={tx.forestQ1Ph} multiline />
@@ -820,12 +762,6 @@ Start each item with "✅" (correct) or "⚠️" (needs improvement), with a bri
         );
       })}
 
-      {/* AI Interpretation Check */}
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 12 }}>
-        <Btn primary onClick={handleAiCheck} disabled={!canCheck || aiLoading}>{aiLoading ? tx.aiCheckingInterpret : `🤖 ${tx.aiCheckInterpret}`}</Btn>
-        {!canCheck && <span style={{ fontSize: 12, color: MUTED }}>{lang === "zh" ? "請至少在上一步填寫 2 項解讀" : "Fill in at least 2 interpretation fields in the previous step"}</span>}
-      </div>
-      <AiFeedbackBox feedback={aiFeedback} loading={aiLoading} lang={lang} />
     </div>
   );
 }
@@ -838,139 +774,19 @@ function Step5({ analysis, setA, project, lang }) {
     <div>
       <h3 style={{ fontSize: 16, fontWeight: 600, color: DARK, marginBottom: 16 }}>{tx.conclusionTitle}</h3>
       <InputField label={tx.mainFinding} value={analysis.mainFinding || ""} onChange={v => setA(p => ({ ...p, mainFinding: v }))} placeholder={tx.mainFindingPh} multiline />
-      <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 10 }}>{tx.certainty}</label>
+      <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 10 }}>{tx.certainty}</label>
       <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
         {gradeOpts.map(g => (
-          <button key={g.key} onClick={() => setA(p => ({ ...p, certainty: g.key }))} style={{ flex: 1, padding: "8px 0", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1.5px solid ${analysis.certainty === g.key ? g.color : LIGHT_BORDER}`, background: analysis.certainty === g.key ? `${g.color}14` : CARD_BG, color: analysis.certainty === g.key ? g.color : MUTED }}>{g.label}</button>
+          <button key={g.key} onClick={() => setA(p => ({ ...p, certainty: g.key }))} style={{ flex: 1, padding: "8px 0", borderRadius: 8, fontSize: 14, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1.5px solid ${analysis.certainty === g.key ? g.color : LIGHT_BORDER}`, background: analysis.certainty === g.key ? `${g.color}14` : CARD_BG, color: analysis.certainty === g.key ? g.color : MUTED }}>{g.label}</button>
         ))}
       </div>
       <InputField label={tx.certRationale} value={analysis.certRationale || ""} onChange={v => setA(p => ({ ...p, certRationale: v }))} placeholder={tx.certRationalePh} />
       <InputField label={tx.limitations} value={analysis.limitations || ""} onChange={v => setA(p => ({ ...p, limitations: v }))} placeholder={tx.limitationsPh} multiline />
       <InputField label={tx.implications} value={analysis.implications || ""} onChange={v => setA(p => ({ ...p, implications: v }))} placeholder={tx.implicationsPh} multiline />
 
-      {/* ── Full Project Review (covers conclusion check too) ── */}
-      <FullReviewSection analysis={analysis} setA={setA} project={project} lang={lang} />
     </div>
   );
 }
-function FullReviewSection({ analysis, setA, project, lang }) {
-  const tx = T[lang]; const [aiLoading, setAiLoading] = useState(false);
-  const [aiFeedback, setAiFeedback] = useState(analysis._fullReviewFeedback || null);
-  const abortRef = useRef(null);
-  useEffect(() => () => { abortRef.current?.abort(); }, []);
-
-  const handleFullReview = async () => {
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setAiLoading(true); setAiFeedback(null);
-    const isZh = lang === "zh";
-    const inc = getIncluded(project);
-
-    // Build RoB summary
-    const robSummary = inc.map(s => {
-      const rob = s.rob || {};
-      const domains = Object.entries(rob).map(([k, v]) => `${k}: ${v}`).join(", ");
-      return `${s.citation}: ${domains || "not rated"}`;
-    }).join("\n");
-
-    const systemPrompt = isZh
-      ? `你是統合分析方法學專家與教學者。請全面審查這位學生的完整統合分析專案，從 PICO 到結論。
-
-針對以下 6 個面向逐一評估，每項以「✅」（良好）或「⚠️」（需改進）開頭：
-
-1. 內部一致性：PICO → 搜尋策略 → 納入研究 → 效果量選擇 → 結論，是否前後連貫？
-2. 方法學適當性：效果量類型和模型選擇是否合理？是否與資料型態匹配？
-3. 偏差風險考量：RoB 評估結果是否反映在解讀和結論中？高偏差研究是否有適當處理？
-4. 結果解讀品質：統計結果的解讀是否準確？是否區分統計顯著性和臨床意義？
-5. 報告完整性：是否報告了所有必要的統計數據（效果量、CI、p 值、I²）？
-6. 結論合理性：GRADE 評級是否與證據品質一致？臨床意義是否具體且有依據？
-
-最後用 1-2 句給出整體評價和最重要的改進建議。
-繁體中文，8-12 句。不用 Markdown。`
-      : `You are a meta-analysis methodology expert and educator. Please conduct a comprehensive review of this student's complete meta-analysis project, from PICO through conclusions.
-
-Evaluate these 6 dimensions, starting each with "✅" (good) or "⚠️" (needs improvement):
-
-1. Internal consistency: Is there a coherent thread from PICO → search → included studies → effect size choice → conclusions?
-2. Methodological appropriateness: Are the effect size type and model reasonable? Do they match the data type?
-3. Risk of bias consideration: Are RoB ratings reflected in the interpretation and conclusions? Are high-bias studies handled appropriately?
-4. Interpretation quality: Is the statistical output interpreted accurately? Does the student distinguish statistical significance from clinical importance?
-5. Reporting completeness: Are all necessary statistics reported (effect size, CI, p-value, I²)?
-6. Conclusion reasonableness: Is the GRADE rating consistent with evidence quality? Are clinical implications specific and evidence-based?
-
-End with 1-2 sentences of overall assessment and the single most important improvement suggestion.
-8-12 sentences. No Markdown.`;
-
-    const userMsg = [
-      `=== PICO ===`,
-      `P: ${project.pico?.p || "?"}`,
-      `I: ${project.pico?.i || "?"}`,
-      `C: ${project.pico?.c || "?"}`,
-      `O: ${project.pico?.o || "?"}`,
-      ``,
-      `=== STUDIES (${inc.length} included) ===`,
-      inc.map(s => s.citation).join(", "),
-      ``,
-      `=== RISK OF BIAS ===`,
-      robSummary,
-      ``,
-      `=== ANALYSIS CHOICES ===`,
-      `Effect size: ${analysis.effectType}`,
-      `Model: ${analysis.model}`,
-      `Rationale: ${analysis.rationale || "(empty)"}`,
-      ``,
-      `=== INTERPRETATION ===`,
-      `Pooled effect: ${analysis.forestQ1 || "(empty)"}`,
-      `Consistency/weights: ${analysis.forestQ2 || "(empty)"}`,
-      `Heterogeneity: ${analysis.hetInterpretation || "(empty)"}`,
-      `Funnel plot: ${analysis.funnelAssessment || "(empty)"}`,
-      ``,
-      `=== CONCLUSIONS ===`,
-      `Main finding: ${analysis.mainFinding || "(empty)"}`,
-      `GRADE: ${analysis.certainty || "(empty)"}`,
-      `GRADE rationale: ${analysis.certRationale || "(empty)"}`,
-      `Limitations: ${analysis.limitations || "(empty)"}`,
-      `Implications: ${analysis.implications || "(empty)"}`,
-    ].join("\n");
-
-    try {
-      const resp = await fetch("/api/ai-feedback", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ system: systemPrompt, userMessage: userMsg }), signal: controller.signal });
-      if (!resp.ok) {
-        setAiFeedback(isZh ? "AI 服務暫時無法使用，請稍後再試。" : "AI service temporarily unavailable. Please try again later.");
-        return;
-      }
-      const data = await resp.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(i => i.text || "").join("") || (isZh ? "無法取得回饋" : "Could not get feedback");
-      // Only persist successful AI replies — never persist a connection-error string.
-      setAiFeedback(text); setA(p => ({ ...p, _fullReviewFeedback: text }));
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      console.error("FullReview AI feedback failed:", err);
-      setAiFeedback(isZh ? "連線錯誤" : "Connection error");
-    } finally {
-      if (abortRef.current === controller) {
-        abortRef.current = null;
-        setAiLoading(false);
-      }
-    }
-  };
-
-  return (
-    <div style={{ marginTop: 28, paddingTop: 24, borderTop: `2px dashed ${LIGHT_BORDER}` }}>
-      <h4 style={{ fontSize: 15, fontWeight: 700, color: DARK, marginBottom: 8, display: "flex", alignItems: "center", gap: 8 }}>
-        🔍 {tx.aiFullReview}
-      </h4>
-      <p style={{ fontSize: 12, color: MUTED, marginBottom: 16, lineHeight: 1.6 }}>{tx.aiFullReviewDesc}</p>
-      <Btn primary onClick={handleFullReview} disabled={aiLoading}>
-        {aiLoading ? tx.aiFullReviewing : `🤖 ${tx.aiFullReview}`}
-      </Btn>
-      <AiFeedbackBox feedback={aiFeedback} loading={aiLoading} lang={lang} />
-    </div>
-  );
-}
-
 function Completion({ analysis, project, lang, onNavigate, onBack }) {
   const tx = T[lang];
   const [hovProfile, setHovProfile] = useState(false);
@@ -994,11 +810,11 @@ function Completion({ analysis, project, lang, onNavigate, onBack }) {
       <p style={{ fontSize: 14, color: MUTED, marginBottom: 32, lineHeight: 1.6, maxWidth: 540, margin: "0 auto 32px" }}>{tx.congratsDesc}</p>
       <Card style={{ textAlign: "left", maxWidth: 600, margin: "0 auto" }}>
         <h4 style={{ fontSize: 15, fontWeight: 700, color: DARK, marginBottom: 16 }}>{tx.summaryTitle}</h4>
-        <div style={{ fontSize: 13, color: MUTED, lineHeight: 2 }}>
+        <div style={{ fontSize: 14, color: MUTED, lineHeight: 2 }}>
           <div><strong style={{ color: DARK }}>PICO:</strong> {project.pico?.p} / {project.pico?.i} / {project.pico?.c} / {project.pico?.o}</div>
           <div><strong style={{ color: DARK }}>{lang === "zh" ? "納入研究" : "Studies"}:</strong> {getIncluded(project).length}</div>
           <div><strong style={{ color: DARK }}>{lang === "zh" ? "效果量" : "Effect"}:</strong> {analysis.effectType} ({analysis.model === "random" ? (lang === "zh" ? "隨機效果" : "Random") : (lang === "zh" ? "固定效果" : "Fixed")})</div>
-          {analysis.forestQ1 && <div style={{ background: `${CRIMSON}06`, borderRadius: 8, padding: "8px 12px", margin: "8px 0", fontSize: 13, color: DARK, lineHeight: 1.7 }}>{analysis.forestQ1}</div>}
+          {analysis.forestQ1 && <div style={{ background: `${CRIMSON}06`, borderRadius: 8, padding: "8px 12px", margin: "8px 0", fontSize: 14, color: DARK, lineHeight: 1.7 }}>{analysis.forestQ1}</div>}
           {analysis.mainFinding && <div style={{ marginTop: 8 }}><strong style={{ color: DARK }}>{lang === "zh" ? "主要發現" : "Finding"}:</strong> {analysis.mainFinding}</div>}
           {analysis.certainty && <div><strong style={{ color: DARK }}>GRADE:</strong> {analysis.certainty}</div>}
           {analysis.implications && <div><strong style={{ color: DARK }}>{lang === "zh" ? "臨床意義" : "Implications"}:</strong> {analysis.implications}</div>}
@@ -1047,7 +863,7 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
 
   const [analysis, setA] = useState(() => {
     const inc = getIncluded(project); const bin = inc.length > 0 ? isBinary(inc) : true;
-    const fresh = { effectType: bin ? "OR" : "MD", model: "random", rationale: "", forestQ1: "", forestQ2: "", hetInterpretation: "", funnelAssessment: "", mainFinding: "", certainty: "", certRationale: "", limitations: "", implications: "", completedAdvanced: [], advInterpretations: {}, _interpretFeedback: null, _fullReviewFeedback: null };
+    const fresh = { effectType: bin ? "OR" : "MD", model: "random", rationale: "", forestQ1: "", forestQ2: "", hetInterpretation: "", funnelAssessment: "", mainFinding: "", certainty: "", certRationale: "", limitations: "", implications: "", completedAdvanced: [], advInterpretations: {} };
     try {
       const s = sessionStorage.getItem("ma_project_final");
       if (s) {
@@ -1085,11 +901,11 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
           <h2 style={{ fontSize: 22, fontWeight: 700, color: DARK, marginBottom: 8 }}>{tx.noData}</h2>
           <Btn primary onClick={() => onNavigate("midterm")} style={{ marginTop: 16 }}>{tx.goToMidterm}</Btn>
           <div style={{ marginTop: 24, paddingTop: 20, borderTop: `1px dashed ${LIGHT_BORDER}` }}>
-            <p style={{ fontSize: 13, color: MUTED, marginBottom: 12 }}>
+            <p style={{ fontSize: 14, color: MUTED, marginBottom: 12 }}>
               {lang === "zh" ? "或上傳先前下載的專案檔" : "Or upload a previously downloaded project file"}
             </p>
             <label style={{
-              display: "inline-block", padding: "8px 20px", borderRadius: 10, fontSize: 13, fontWeight: 600,
+              display: "inline-block", padding: "8px 20px", borderRadius: 10, fontSize: 14, fontWeight: 600,
               fontFamily: FONT, cursor: "pointer",
               border: `1.5px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED,
             }}>
@@ -1131,11 +947,11 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
         <div style={{ marginBottom: 8 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
             <div style={{ width: 24, height: 2, background: CRIMSON, borderRadius: 1 }} />
-            <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: CRIMSON }}>Phase 2</span>
+            <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: CRIMSON }}>Phase 2</span>
           </div>
           <h1 style={{ fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: "clamp(28px, 5vw, 48px)", fontWeight: 900, lineHeight: 1.15, color: DARK, marginBottom: 16 }}>{tx.title}</h1>
           <p style={{ fontSize: 14, color: MUTED, marginBottom: 8 }}>{tx.subtitle}</p>
-          <div style={{ background: `${CRIMSON}06`, border: `1px solid ${CRIMSON}15`, borderRadius: 10, padding: "10px 14px", fontSize: 12, color: MUTED }}>
+          <div style={{ background: `${CRIMSON}06`, border: `1px solid ${CRIMSON}15`, borderRadius: 10, padding: "10px 14px", fontSize: 13, color: MUTED }}>
             <strong style={{ color: DARK }}>PICO:</strong> {project.pico?.p} | {project.pico?.i} | {project.pico?.c} | {project.pico?.o}
           </div>
         </div>
@@ -1154,13 +970,13 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
         {!isDone ? (
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
             <Btn onClick={() => setStep(s => s - 1)} disabled={step === 0}>{tx.prev}</Btn>
-            <div style={{ fontSize: 12, color: MUTED }}>{step + 1} / {steps.length}</div>
+            <div style={{ fontSize: 13, color: MUTED }}>{step + 1} / {steps.length}</div>
             <Btn primary onClick={() => setStep(s => s + 1)}>{isLast ? (lang === "zh" ? "完成 🎉" : "Finish 🎉") : tx.next}</Btn>
           </div>
         ) : null}
 
         <div style={{ textAlign: "center", marginTop: 32 }}>
-          <button onClick={() => onNavigate("hub")} style={{ background: "none", border: "none", fontSize: 13, color: MUTED, cursor: "pointer", fontFamily: FONT }}>← {tx.backToHub}</button>
+          <button onClick={() => onNavigate("hub")} style={{ background: "none", border: "none", fontSize: 14, color: MUTED, cursor: "pointer", fontFamily: FONT }}>← {tx.backToHub}</button>
         </div>
       </div>
     </div>

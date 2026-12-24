@@ -42,7 +42,7 @@ function SectionLabel({ text }) {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
       <div style={{ width: 24, height: 2, background: TEAL, borderRadius: 1 }} />
-      <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: TEAL, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{text}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: TEAL, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{text}</span>
     </div>
   );
 }
@@ -94,11 +94,11 @@ function StudyCombiner() {
         </p>
       </div>
       <div style={{ position: "relative", height: 260, background: "#FAFAF7", borderRadius: 14, border: `1px solid ${LIGHT_BORDER}`, overflow: "hidden", marginBottom: 20 }}>
-        <div style={{ position: "absolute", bottom: 8, left: 0, right: 0, display: "flex", justifyContent: "space-between", padding: "0 16px", fontSize: 10, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+        <div style={{ position: "absolute", bottom: 8, left: 0, right: 0, display: "flex", justifyContent: "space-between", padding: "0 16px", fontSize: 13, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
           <span>{t("combinerNegative")}</span><span>{t("combinerPositive")}</span>
         </div>
         <div style={{ position: "absolute", left: "50%", top: 16, bottom: 28, width: 1, background: "#DDD", transform: "translateX(-50%)" }} />
-        <div style={{ position: "absolute", left: "50%", top: 6, transform: "translateX(-50%)", fontSize: 9, color: "#BBB", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t("combinerNoEffect")}</div>
+        <div style={{ position: "absolute", left: "50%", top: 6, transform: "translateX(-50%)", fontSize: 13, color: "#BBB", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t("combinerNoEffect")}</div>
         {studies.map((st, i) => {
           const scattered = scatteredPositions[i];
           const effectX = 50 + st.effect * 60;
@@ -115,14 +115,14 @@ function StudyCombiner() {
           <div style={{ position: "absolute", left: `${50 + pooled * 60}%`, top: "42%", transform: "translate(-50%, -50%) rotate(45deg)", width: 28, height: 28, background: TEAL, borderRadius: 4, boxShadow: `0 4px 20px ${TEAL}44`, animation: "popIn 0.5s ease-out" }} />
         )}
         {hoveredStudy !== null && phase === "scattered" && (
-          <div style={{ position: "absolute", left: `${scatteredPositions[hoveredStudy].x}%`, top: `${scatteredPositions[hoveredStudy].y - 14}%`, transform: "translateX(-50%)", background: DARK, color: "#FFF", borderRadius: 10, padding: "8px 14px", fontSize: 12, whiteSpace: "nowrap", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", zIndex: 20, boxShadow: "0 4px 16px rgba(0,0,0,0.15)", pointerEvents: "none" }}>
+          <div style={{ position: "absolute", left: `${scatteredPositions[hoveredStudy].x}%`, top: `${scatteredPositions[hoveredStudy].y - 14}%`, transform: "translateX(-50%)", background: DARK, color: "#FFF", borderRadius: 10, padding: "8px 14px", fontSize: 13, whiteSpace: "nowrap", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", zIndex: 20, boxShadow: "0 4px 16px rgba(0,0,0,0.15)", pointerEvents: "none" }}>
             <strong>{studies[hoveredStudy].label}</strong> (n={studies[hoveredStudy].n})<br />{t(studies[hoveredStudy].descKey)}
           </div>
         )}
         <style>{`@keyframes popIn { from { transform: translate(-50%, -50%) rotate(45deg) scale(0); opacity: 0; } to { transform: translate(-50%, -50%) rotate(45deg) scale(1); opacity: 1; } }`}</style>
       </div>
       {phase === "scattered" && (
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginBottom: 16, fontSize: 12, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+        <div style={{ display: "flex", flexWrap: "wrap", gap: 12, justifyContent: "center", marginBottom: 16, fontSize: 13, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
           {studies.map((st) => (
             <div key={st.id} style={{ display: "flex", alignItems: "center", gap: 5 }}>
               <div style={{ width: 8, height: 8, borderRadius: "50%", background: st.color }} />
@@ -171,21 +171,21 @@ function ForestPlotExplainer() {
         {activeTooltip ? (
           <>
             <div style={{ fontSize: 14, fontWeight: 600, color: TEAL, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", marginBottom: 4 }}>{t(explanations[activeTooltip].titleKey)}</div>
-            <div style={{ fontSize: 13.5, lineHeight: 1.6, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t(explanations[activeTooltip].textKey)}</div>
+            <div style={{ fontSize: 14, lineHeight: 1.6, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t(explanations[activeTooltip].textKey)}</div>
           </>
         ) : (
-          <div style={{ fontSize: 13, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", textAlign: "center", paddingTop: 8 }}>
+          <div style={{ fontSize: 14, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", textAlign: "center", paddingTop: 8 }}>
             {t("forestClickHint")}
           </div>
         )}
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginLeft: 120, marginRight: 8, marginBottom: 6, fontSize: 10, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginLeft: 120, marginRight: 8, marginBottom: 6, fontSize: 13, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
         <span>{t("forestFavorsTreatment")}</span><span>{t("forestFavorsControl")}</span>
       </div>
       <div style={{ position: "relative" }}>
         {studies.map((s, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", height: 40, padding: "0 4px" }}>
-            <div style={{ width: 116, fontSize: 13, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{s.name}</div>
+            <div style={{ width: 116, fontSize: 14, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{s.name}</div>
             <div style={{ flex: 1, position: "relative", height: "100%" }}>
               <div onClick={() => setActiveTooltip(activeTooltip === "center" ? null : "center")} style={{ position: "absolute", left: `${toX(0)}%`, top: 0, bottom: 0, width: 0, borderLeft: activeTooltip === "center" ? `2px solid ${CORAL}` : "1px dashed #CCC", cursor: "pointer", zIndex: 5, padding: "0 5px", transition: "all 0.3s" }} />
               <div onClick={() => setActiveTooltip(activeTooltip === "line" ? null : "line")} style={{ position: "absolute", left: `${toX(s.ci[0])}%`, width: `${toX(s.ci[1]) - toX(s.ci[0])}%`, top: "50%", height: activeTooltip === "line" ? 3 : 2, background: activeTooltip === "line" ? CORAL : TEAL, transform: "translateY(-50%)", cursor: "pointer", transition: "all 0.3s", borderRadius: 1 }} />
@@ -194,7 +194,7 @@ function ForestPlotExplainer() {
           </div>
         ))}
         <div style={{ display: "flex", alignItems: "center", height: 44, marginTop: 4, borderTop: `1px solid ${LIGHT_BORDER}`, paddingTop: 8 }}>
-          <div style={{ width: 116, fontSize: 13, fontWeight: 700, color: TEAL, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t("forestOverall")}</div>
+          <div style={{ width: 116, fontSize: 14, fontWeight: 700, color: TEAL, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t("forestOverall")}</div>
           <div style={{ flex: 1, position: "relative", height: "100%" }}>
             <div style={{ position: "absolute", left: `${toX(0)}%`, top: 0, bottom: 0, width: 0, borderLeft: "1px dashed #CCC" }} />
             <svg onClick={() => setActiveTooltip(activeTooltip === "diamond" ? null : "diamond")} style={{ position: "absolute", left: `${toX(pooled.ci[0])}%`, top: "50%", width: `${toX(pooled.ci[1]) - toX(pooled.ci[0])}%`, height: 22, transform: "translateY(-50%)", overflow: "visible", cursor: "pointer" }} viewBox="0 0 100 22" preserveAspectRatio="none">
@@ -203,7 +203,7 @@ function ForestPlotExplainer() {
           </div>
         </div>
       </div>
-      <div style={{ display: "flex", marginLeft: 120, justifyContent: "space-between", marginTop: 10, fontSize: 10, color: "#C0BFB9", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+      <div style={{ display: "flex", marginLeft: 120, justifyContent: "space-between", marginTop: 10, fontSize: 13, color: "#C0BFB9", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
         {[-1.0, -0.6, -0.2, 0, 0.2, 0.6].map((v) => <span key={v}>{v.toFixed(1)}</span>)}
       </div>
     </div>
@@ -218,13 +218,13 @@ function MethodStep({ number, title, analogy, details, isOpen, onClick, thinkOfI
         <div style={{ minWidth: 44, height: 44, borderRadius: 12, background: isOpen ? TEAL : "#F1F0EC", display: "flex", alignItems: "center", justifyContent: "center", fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: 18, fontWeight: 700, color: isOpen ? "#FFF" : MUTED, transition: "all 0.35s" }}>{number}</div>
         <div style={{ flex: 1 }}>
           <h3 style={{ fontSize: 17, fontWeight: 600, color: DARK, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", margin: 0 }}>{title}</h3>
-          {!isOpen && <p style={{ margin: "4px 0 0", fontSize: 13.5, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{analogy}</p>}
+          {!isOpen && <p style={{ margin: "4px 0 0", fontSize: 14, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{analogy}</p>}
         </div>
         <span style={{ fontSize: 18, color: isOpen ? TEAL : "#C0BFB9", transform: isOpen ? "rotate(45deg)" : "rotate(0)", transition: "transform 0.35s", fontWeight: 300 }}>+</span>
       </div>
       {isOpen && (
         <div style={{ marginTop: 16, paddingTop: 16, borderTop: `1px solid ${LIGHT_BORDER}` }}>
-          <div style={{ background: `${TEAL}08`, borderRadius: 10, padding: "10px 14px", marginBottom: 14, fontSize: 13.5, color: TEAL, lineHeight: 1.6, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", fontStyle: "italic" }}>{thinkOfIt}{analogy}</div>
+          <div style={{ background: `${TEAL}08`, borderRadius: 10, padding: "10px 14px", marginBottom: 14, fontSize: 14, color: TEAL, lineHeight: 1.6, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", fontStyle: "italic" }}>{thinkOfIt}{analogy}</div>
           {details.map((d, i) => (
             <div key={i} style={{ display: "flex", gap: 10, marginBottom: 8, alignItems: "flex-start" }}>
               <span style={{ color: TEAL, fontSize: 7, marginTop: 7 }}>●</span>
@@ -332,7 +332,7 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
         padding: "20px 16px 20px 20px",
         display: "flex", flexDirection: "column", gap: 2,
       }}>
-        <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: TEAL, marginBottom: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+        <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: TEAL, marginBottom: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
           {lang === "zh" ? "課程大綱" : "Contents"}
         </div>
         {catalogItems.map((item) => {
@@ -346,13 +346,13 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
               borderLeft: `2.5px solid ${isActive ? TEAL : "transparent"}`,
             }}>
               <span style={{
-                fontSize: 11, fontWeight: 700, color: isActive ? TEAL : "#C0BFB9",
+                fontSize: 13, fontWeight: 700, color: isActive ? TEAL : "#C0BFB9",
                 fontFamily: "'Noto Sans TC', 'Outfit', sans-serif",
                 minWidth: 16, textAlign: "right",
                 transition: "color 0.25s",
               }}>{item.num}</span>
               <span style={{
-                fontSize: 12.5, fontWeight: isActive ? 600 : 400,
+                fontSize: 13, fontWeight: isActive ? 600 : 400,
                 color: isActive ? DARK : MUTED,
                 fontFamily: "'Noto Sans TC', 'Outfit', sans-serif",
                 textAlign: "left", lineHeight: 1.35,
@@ -373,7 +373,7 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
         <div style={{ position: "absolute", bottom: "20%", left: "8%", width: 240, height: 240, borderRadius: "50%", background: `radial-gradient(circle, ${CORAL}08, transparent 70%)`, pointerEvents: "none" }} />
         <div style={{ textAlign: "center", padding: "0 24px", maxWidth: 720, zIndex: 1 }}>
           <FadeIn>
-            <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, fontSize: 12, color: TEAL, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 28 }}>{t("heroBadge")}</div>
+            <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, fontSize: 13, color: TEAL, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 28 }}>{t("heroBadge")}</div>
           </FadeIn>
           <FadeIn delay={0.1}>
             <h1 style={{ fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: "clamp(36px, 7vw, 64px)", fontWeight: 900, lineHeight: 1.08, marginBottom: 20, color: DARK }}>
@@ -462,7 +462,7 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = LIGHT_BORDER; e.currentTarget.style.transform = "translateY(0)"; e.currentTarget.style.boxShadow = "none"; }}>
                 <div style={{ fontSize: 28, marginBottom: 12 }}>{item.icon}</div>
                 <h3 style={{ fontSize: 16, fontWeight: 600, marginBottom: 6, color: DARK }}>{item.title}</h3>
-                <p style={{ fontSize: 13.5, lineHeight: 1.7, color: MUTED }}>{item.text}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.7, color: MUTED }}>{item.text}</p>
               </div>
             </FadeIn>
           ))}
@@ -495,7 +495,7 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
       <Section id="how" accent>
         <FadeIn><SectionLabel text={t("howLabel")} /><SectionTitle>{t("howTitle")}</SectionTitle>
           <Paragraph style={{ marginBottom: 12 }}>{t("howDesc")}</Paragraph>
-          <p style={{ fontSize: 12, color: `${TEAL}88`, marginBottom: 32, fontStyle: "italic", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t("howNote")}</p>
+          <p style={{ fontSize: 13, color: `${TEAL}88`, marginBottom: 32, fontStyle: "italic", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t("howNote")}</p>
         </FadeIn>
         <div style={{ display: "flex", flexDirection: "column", gap: 10 }}>
           {steps.map((step, i) => (
@@ -517,7 +517,7 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
       <Section id="tools">
         <FadeIn><SectionLabel text={t("forestLabel")} /><SectionTitle>{t("forestTitle")}</SectionTitle>
           <Paragraph style={{ marginBottom: 12 }}>{t("forestDesc")}</Paragraph>
-          <p style={{ fontSize: 13, color: MUTED, marginBottom: 32, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t("forestNote")}</p>
+          <p style={{ fontSize: 14, color: MUTED, marginBottom: 32, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t("forestNote")}</p>
         </FadeIn>
         <FadeIn delay={0.1}><ForestPlotExplainer /></FadeIn>
         <FadeIn delay={0.15}>
@@ -525,7 +525,7 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
             {glossary.map((item, i) => (
               <div key={i} style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, borderRadius: 14, padding: "18px 20px" }}>
                 <h4 style={{ fontSize: 14, fontWeight: 600, color: TEAL, marginBottom: 6, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{item.term}</h4>
-                <p style={{ fontSize: 13, lineHeight: 1.65, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{item.def}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{item.def}</p>
               </div>
             ))}
           </div>
@@ -555,19 +555,19 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
       <footer style={{ padding: "48px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>
         {onNavigate && (
           <div style={{ marginBottom: 24, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "← 課程總覽" : "← Course Hub"}
             </button>
-            <button onClick={() => onNavigate("course1")} style={{ background: TEAL, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", transition: "all 0.2s", boxShadow: `0 2px 12px ${TEAL}33` }}
+            <button onClick={() => onNavigate("course1")} style={{ background: TEAL, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", transition: "all 0.2s", boxShadow: `0 2px 12px ${TEAL}33` }}
               onMouseEnter={(e) => { e.target.style.transform = "translateY(-1px)"; }}
               onMouseLeave={(e) => { e.target.style.transform = "translateY(0)"; }}>
               {lang === "zh" ? "前往 Course 1：PICO →" : "Next: Course 1 — PICO →"}
             </button>
           </div>
         )}
-        <p style={{ fontSize: 13, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", lineHeight: 1.8, maxWidth: 600, margin: "0 auto" }}>
+        <p style={{ fontSize: 14, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", lineHeight: 1.8, maxWidth: 600, margin: "0 auto" }}>
           {t("footerText")}
         </p>
         <div style={{ marginTop: 16, fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: 14, color: TEAL, fontWeight: 600 }}>{t("footerBrand")}</div>

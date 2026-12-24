@@ -368,7 +368,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
               {unlocked ? (
                 <>
                   <CuteDino color={c} size={56} index={i} />
-                  <div style={{ fontSize: 11, fontWeight: 600, color: c, marginTop: 2 }}>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: c, marginTop: 2 }}>
                     {lang === "zh" ? DINO_NAMES_ZH[i] : DINO_NAMES_EN[i]}
                   </div>
                   <div style={{ fontSize: 16, marginTop: 2 }}>{DINO_FOOD[i].emoji}</div>
@@ -376,7 +376,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
               ) : (
                 <>
                   <div style={{ width: 56, height: 56, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, opacity: 0.4 }}>🔒</div>
-                  <div style={{ fontSize: 11, fontWeight: 600, color: MUTED, marginTop: 2 }}>???</div>
+                  <div style={{ fontSize: 13, fontWeight: 600, color: MUTED, marginTop: 2 }}>???</div>
                   <div style={{ fontSize: 16, marginTop: 2, opacity: 0.3 }}>{DINO_FOOD[i].emoji}</div>
                 </>
               )}
@@ -385,7 +385,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
         })}
         </div>
         {availableDinos.length < 7 && (
-          <p style={{ fontSize: 12, color: MUTED, marginTop: 16 }}>
+          <p style={{ fontSize: 13, color: MUTED, marginTop: 16 }}>
             {lang === "zh" ? "🔒 先在課程 1 孵化恐龍來解鎖更多夥伴" : "🔒 Hatch dinos in Course 1 to unlock more companions"}
           </p>
         )}
@@ -494,10 +494,10 @@ export default function DinoFoodRescue({ t, lang, user }) {
 
       {/* Question counter */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12 }}>
-        <span style={{ fontSize: 13, color: MUTED, fontWeight: 500 }}>
+        <span style={{ fontSize: 14, color: MUTED, fontWeight: 500 }}>
           {lang === "zh" ? `第 ${current + 1} / ${questions.length} 題` : `Q ${current + 1} / ${questions.length}`}
         </span>
-        <span style={{ fontSize: 13, fontWeight: 600 }}>
+        <span style={{ fontSize: 14, fontWeight: 600 }}>
           <span style={{ color: "#3DA87A" }}>{food.emoji} {freedCount}/5</span>
           {" "}
           <span style={{ color: CORAL }}>❌ {wrongCount}/3</span>
@@ -529,7 +529,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
                 display: "inline-flex", alignItems: "center", justifyContent: "center",
                 width: 22, height: 22, borderRadius: "50%",
                 border: `1.5px solid ${answered && idx === q.correct ? "#3DA87A" : border}`,
-                fontSize: 11, fontWeight: 600, marginRight: 10,
+                fontSize: 13, fontWeight: 600, marginRight: 10,
                 background: answered && idx === q.correct ? "#3DA87A" : "transparent",
                 color: answered && idx === q.correct ? "#FFF" : col,
               }}>
@@ -545,7 +545,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
       {showExplanation && !isCorrect && (
         <div style={{
           background: "#FDEEEB", borderRadius: 12, padding: "14px 16px",
-          marginBottom: 14, fontSize: 13.5, lineHeight: 1.65, color: MUTED,
+          marginBottom: 14, fontSize: 14, lineHeight: 1.65, color: MUTED,
           border: "1px solid #D94B2E33",
           animation: "fadeInUp 0.3s ease-out",
         }}>
@@ -557,7 +557,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
               ...btnPrimary,
               background: CORAL,
               padding: "9px 22px",
-              fontSize: 13,
+              fontSize: 14,
               boxShadow: `0 2px 12px ${CORAL}33`,
             }}>
               {current < questions.length - 1
@@ -572,7 +572,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
       {answered && isCorrect && iceState === "freed" && (
         <div style={{
           background: "#E6F5F0", borderRadius: 12, padding: "14px 16px",
-          marginBottom: 14, fontSize: 13.5, lineHeight: 1.65, color: MUTED,
+          marginBottom: 14, fontSize: 14, lineHeight: 1.65, color: MUTED,
           border: "1px solid #3DA87A33",
           animation: "fadeInUp 0.3s ease-out",
         }}>

@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
 import { useI18n } from "./i18n";
-import { useWorkshopField } from "./useWorkshopField";
 import SiteNav from "./SiteNav";
 import DinoFoodRescue from "./DinoFoodRescue";
 import CourseNotes from "./CourseNotes";
@@ -37,7 +36,7 @@ function SectionLabel({ text }) {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
       <div style={{ width: 24, height: 2, background: PURPLE, borderRadius: 1 }} />
-      <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: PURPLE }}>{text}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: PURPLE }}>{text}</span>
     </div>
   );
 }
@@ -61,7 +60,7 @@ function DatabaseCard({ icon, name, desc, color, delay = 0 }) {
         style={{ background: CARD_BG, border: `1.5px solid ${hovered ? color + "55" : LIGHT_BORDER}`, borderRadius: 16, padding: "24px 22px", transition: "all 0.3s", boxShadow: hovered ? `0 8px 28px ${color}15` : "none", transform: hovered ? "translateY(-3px)" : "translateY(0)", height: "100%" }}>
         <div style={{ fontSize: 32, marginBottom: 12 }}>{icon}</div>
         <h4 style={{ fontSize: 15, fontWeight: 700, color: DARK, marginBottom: 6 }}>{name}</h4>
-        <p style={{ fontSize: 13, lineHeight: 1.65, color: MUTED }}>{desc}</p>
+        <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED }}>{desc}</p>
       </div>
     </FadeIn>
   );
@@ -144,7 +143,7 @@ function SpotTheSearch({ lang }) {
                   return (
                     <button key={opt} onClick={() => handleAnswer(i, opt)}
                       style={{
-                        flex: 1, padding: "8px 12px", borderRadius: 10, fontSize: 13, fontWeight: 600,
+                        flex: 1, padding: "8px 12px", borderRadius: 10, fontSize: 14, fontWeight: 600,
                         background: isThis ? `${optColor}15` : "transparent",
                         border: `1.5px solid ${isThis ? optColor : LIGHT_BORDER}`,
                         color: isThis ? optColor : MUTED,
@@ -156,7 +155,7 @@ function SpotTheSearch({ lang }) {
                 })}
               </div>
               {revealed && (
-                <p style={{ fontSize: 13, lineHeight: 1.6, color: isCorrect ? "#2A7A5A" : "#B83A20", marginTop: 10, animation: "fadeInUp 0.3s ease-out" }}>
+                <p style={{ fontSize: 14, lineHeight: 1.6, color: isCorrect ? "#2A7A5A" : "#B83A20", marginTop: 10, animation: "fadeInUp 0.3s ease-out" }}>
                   {lang === "zh" ? s.expZh : s.expEn}
                 </p>
               )}
@@ -177,7 +176,7 @@ function SpotTheSearch({ lang }) {
               {score}/{scenarios.length} {lang === "zh" ? "正確" : "correct"} {score === 4 ? "🎉" : score >= 3 ? "👍" : "📚"}
             </span>
             <button onClick={() => { setAnswers({}); setShowResults(false); }}
-              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
+              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: "pointer" }}>
               {lang === "zh" ? "重試" : "Try Again"}
             </button>
           </div>
@@ -271,7 +270,7 @@ function BooleanVisualizer({ t, lang }) {
       <h3 style={{ fontSize: 20, fontWeight: 600, color: DARK, marginBottom: 8, textAlign: "center" }}>{t("c2boolTitle")}</h3>
       <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 24 }}>{t("c2boolDesc")}</p>
 
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(3, 1fr)", gap: 12, marginBottom: 20 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 210px), 1fr))", gap: 12, marginBottom: 20 }}>
         {operators.map((op, i) => (
           <div key={op.op} onClick={() => setActiveOp(activeOp === i ? null : i)}
             style={{ background: activeOp === i ? `${op.color}0A` : "#FAFAF7", border: `2px solid ${activeOp === i ? op.color : LIGHT_BORDER}`, borderRadius: 14, padding: "16px 12px", textAlign: "center", cursor: "pointer", transition: "all 0.3s" }}>
@@ -286,11 +285,11 @@ function BooleanVisualizer({ t, lang }) {
         {activeOp !== null ? (
           <>
             <div style={{ fontSize: 14, fontWeight: 600, color: operators[activeOp].color, marginBottom: 6 }}>{t(operators[activeOp].titleKey)}</div>
-            <div style={{ fontSize: 13.5, lineHeight: 1.6, color: MUTED, marginBottom: 8 }}>{t(operators[activeOp].descKey)}</div>
-            <div style={{ background: `${operators[activeOp].color}0D`, borderRadius: 8, padding: "8px 12px", fontSize: 13, color: operators[activeOp].color, fontWeight: 500, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t(operators[activeOp].exampleKey)}</div>
+            <div style={{ fontSize: 14, lineHeight: 1.6, color: MUTED, marginBottom: 8 }}>{t(operators[activeOp].descKey)}</div>
+            <div style={{ background: `${operators[activeOp].color}0D`, borderRadius: 8, padding: "8px 12px", fontSize: 14, color: operators[activeOp].color, fontWeight: 500, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{t(operators[activeOp].exampleKey)}</div>
           </>
         ) : (
-          <div style={{ fontSize: 13, color: "#B0AFAA", textAlign: "center", paddingTop: 12 }}>{t("c2boolClickHint")}</div>
+          <div style={{ fontSize: 14, color: "#B0AFAA", textAlign: "center", paddingTop: 12 }}>{t("c2boolClickHint")}</div>
         )}
       </div>
     </div>
@@ -349,7 +348,7 @@ function BooleanComboBuilder({ lang }) {
         {scenarios.map((sc, i) => (
           <button key={sc.id} onClick={() => setActiveScenario(i)}
             style={{
-              padding: "8px 16px", borderRadius: 10, fontSize: 13, fontWeight: 600,
+              padding: "8px 16px", borderRadius: 10, fontSize: 14, fontWeight: 600,
               background: activeScenario === i ? `${PURPLE}12` : "transparent",
               border: `1.5px solid ${activeScenario === i ? PURPLE : LIGHT_BORDER}`,
               color: activeScenario === i ? PURPLE : MUTED,
@@ -361,7 +360,7 @@ function BooleanComboBuilder({ lang }) {
       </div>
 
       {/* Generated syntax */}
-      <div style={{ background: "#FAFAF7", borderRadius: 10, padding: "14px 18px", fontSize: 13, lineHeight: 2.0, color: DARK, overflowX: "auto" }}>
+      <div style={{ background: "#FAFAF7", borderRadius: 10, padding: "14px 18px", fontSize: 14, lineHeight: 2.0, color: DARK, overflowX: "auto" }}>
         {s.groups.map((g, gi) => (
           <div key={gi}>
             {gi > 0 && <div><span style={{ color: GREEN, fontWeight: 700 }}>AND</span></div>}
@@ -374,7 +373,7 @@ function BooleanComboBuilder({ lang }) {
                   </span>
                 ))}
               </span>)
-              <span style={{ fontSize: 11, color: "#B0AFAA", marginLeft: 8 }}>
+              <span style={{ fontSize: 13, color: "#B0AFAA", marginLeft: 8 }}>
                 ← {lang === "zh" ? (s.conceptsZh[gi]) : (s.conceptsEn[gi])}
               </span>
             </div>
@@ -382,7 +381,7 @@ function BooleanComboBuilder({ lang }) {
         ))}
       </div>
 
-      <p style={{ fontSize: 13, color: MUTED, marginTop: 12, lineHeight: 1.6 }}>
+      <p style={{ fontSize: 14, color: MUTED, marginTop: 12, lineHeight: 1.6 }}>
         {lang === "zh"
           ? "核心原則：用 OR 連接每組概念內的同義詞（橫向擴大），用 AND 連接不同概念（縱向聚焦）。"
           : "Core principle: use OR to connect synonyms within each concept (expand horizontally), use AND between concepts (focus vertically)."}
@@ -478,11 +477,11 @@ function MeSHTreeExplorer({ lang }) {
             marginBottom: 4,
           }}>
           {hasChildren && (
-            <span style={{ fontSize: 12, color: PURPLE, fontWeight: 700, width: 16, textAlign: "center", transition: "transform 0.2s", transform: isExpanded ? "rotate(90deg)" : "rotate(0)" }}>
+            <span style={{ fontSize: 13, color: PURPLE, fontWeight: 700, width: 16, textAlign: "center", transition: "transform 0.2s", transform: isExpanded ? "rotate(90deg)" : "rotate(0)" }}>
               ▶
             </span>
           )}
-          {!hasChildren && <span style={{ width: 16, textAlign: "center", fontSize: 10, color: "#C0BFB9" }}>●</span>}
+          {!hasChildren && <span style={{ width: 16, textAlign: "center", fontSize: 13, color: "#C0BFB9" }}>●</span>}
           <span style={{ fontSize: 14, color: DARK, fontWeight: depth === 0 ? 600 : 400 }}>
             {lang === "zh" ? node.labelZh : node.labelEn}
           </span>
@@ -507,7 +506,7 @@ function MeSHTreeExplorer({ lang }) {
       </div>
 
       {/* Concept cards */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 10 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 10 }}>
         {concepts.map(c => {
           const isActive = activeInfo === c.id;
           return (
@@ -521,7 +520,7 @@ function MeSHTreeExplorer({ lang }) {
                 {lang === "zh" ? c.iconZh : c.iconEn}
               </div>
               {isActive && (
-                <p style={{ fontSize: 13, lineHeight: 1.65, color: MUTED, animation: "fadeInUp 0.3s ease-out" }}>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED, animation: "fadeInUp 0.3s ease-out" }}>
                   {lang === "zh" ? c.descZh : c.descEn}
                 </p>
               )}
@@ -598,7 +597,7 @@ function PrismaFlowDiagram({ t, lang }) {
                     {isActive ? <span style={{ filter: "brightness(10)" }}>{step.icon}</span> : step.icon}
                   </div>
                   <div style={{ flex: 1 }}>
-                    <div style={{ fontSize: 13, fontWeight: 700, color: isActive ? step.color : MUTED, marginBottom: 2 }}>{t(step.labelKey)}</div>
+                    <div style={{ fontSize: 14, fontWeight: 700, color: isActive ? step.color : MUTED, marginBottom: 2 }}>{t(step.labelKey)}</div>
                     <div style={{ fontSize: 22, fontWeight: 800, color: isActive ? step.color : "#C0BFB9", transition: "color 0.5s" }}>{nums}</div>
                   </div>
                 </div>
@@ -606,7 +605,7 @@ function PrismaFlowDiagram({ t, lang }) {
                   <div style={{
                     width: 140, display: "flex", alignItems: "center", justifyContent: "center",
                     background: isActive ? "#FDEEEB" : "#F5F5F3", border: `1.5px dashed ${isActive ? "#D94B2E66" : LIGHT_BORDER}`,
-                    borderRadius: 10, padding: "8px 12px", fontSize: 12, color: isActive ? "#B83A20" : "#C0BFB9",
+                    borderRadius: 10, padding: "8px 12px", fontSize: 13, color: isActive ? "#B83A20" : "#C0BFB9",
                     transition: "all 0.5s", textAlign: "center", lineHeight: 1.4,
                   }}>
                     {t(`c2prisma${step.id.charAt(0).toUpperCase() + step.id.slice(1)}Excl`)}
@@ -614,7 +613,7 @@ function PrismaFlowDiagram({ t, lang }) {
                 )}
               </div>
               {activeStep === i && animPhase !== "running" && (
-                <div style={{ margin: "10px 0 0", padding: "12px 16px", background: `${step.color}06`, borderRadius: 10, border: `1px solid ${step.color}18`, fontSize: 13.5, lineHeight: 1.65, color: MUTED, animation: "fadeInUp 0.3s ease-out" }}>
+                <div style={{ margin: "10px 0 0", padding: "12px 16px", background: `${step.color}06`, borderRadius: 10, border: `1px solid ${step.color}18`, fontSize: 14, lineHeight: 1.65, color: MUTED, animation: "fadeInUp 0.3s ease-out" }}>
                   {t(step.descKey)}
                 </div>
               )}
@@ -630,7 +629,7 @@ function PrismaFlowDiagram({ t, lang }) {
             {t("c2prismaResetBtn")}
           </button>
         )}
-        {animPhase === "running" && <span style={{ fontSize: 13, color: PURPLE, fontWeight: 500 }}>{t("c2prismaRunning")}</span>}
+        {animPhase === "running" && <span style={{ fontSize: 14, color: PURPLE, fontWeight: 500 }}>{t("c2prismaRunning")}</span>}
       </div>
     </div>
   );
@@ -705,7 +704,7 @@ function ScreeningDrill({ lang }) {
 
       {/* PICO reference */}
       <div style={{ background: `${PURPLE}08`, border: `1px solid ${PURPLE}1A`, borderRadius: 12, padding: "12px 16px", marginBottom: 20 }}>
-        <p style={{ fontSize: 13, color: PURPLE, lineHeight: 1.6, fontWeight: 500 }}>
+        <p style={{ fontSize: 14, color: PURPLE, lineHeight: 1.6, fontWeight: 500 }}>
           {lang === "zh" ? pico.zh : pico.en}
         </p>
       </div>
@@ -728,7 +727,7 @@ function ScreeningDrill({ lang }) {
               <h4 style={{ fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 6 }}>
                 {lang === "zh" ? a.titleZh : a.titleEn}
               </h4>
-              <p style={{ fontSize: 13, lineHeight: 1.6, color: MUTED, marginBottom: 12 }}>
+              <p style={{ fontSize: 14, lineHeight: 1.6, color: MUTED, marginBottom: 12 }}>
                 {lang === "zh" ? a.snippetZh : a.snippetEn}
               </p>
               <div style={{ display: "flex", gap: 8 }}>
@@ -741,7 +740,7 @@ function ScreeningDrill({ lang }) {
                   return (
                     <button key={opt} onClick={() => handleDecision(a.id, opt)}
                       style={{
-                        flex: 1, padding: "8px 12px", borderRadius: 10, fontSize: 13, fontWeight: 600,
+                        flex: 1, padding: "8px 12px", borderRadius: 10, fontSize: 14, fontWeight: 600,
                         background: isThis ? `${optColor}15` : "transparent",
                         border: `1.5px solid ${isThis ? optColor : LIGHT_BORDER}`,
                         color: isThis ? optColor : MUTED,
@@ -753,7 +752,7 @@ function ScreeningDrill({ lang }) {
                 })}
               </div>
               {revealed && (
-                <p style={{ fontSize: 13, lineHeight: 1.6, color: isCorrect ? "#2A7A5A" : "#B83A20", marginTop: 10, animation: "fadeInUp 0.3s ease-out" }}>
+                <p style={{ fontSize: 14, lineHeight: 1.6, color: isCorrect ? "#2A7A5A" : "#B83A20", marginTop: 10, animation: "fadeInUp 0.3s ease-out" }}>
                   {lang === "zh" ? a.expZh : a.expEn}
                 </p>
               )}
@@ -774,7 +773,7 @@ function ScreeningDrill({ lang }) {
               {score}/{abstracts.length} {lang === "zh" ? "正確" : "correct"} {score === 4 ? "🎉" : score >= 3 ? "👍" : "📚"}
             </span>
             <button onClick={() => { setDecisions({}); setShowResults(false); }}
-              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
+              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: "pointer" }}>
               {lang === "zh" ? "重試" : "Try Again"}
             </button>
           </div>
@@ -818,7 +817,7 @@ function GreyLitHunt({ lang }) {
   return (
     <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "28px 22px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
       <h3 style={{ fontSize: 18, fontWeight: 600, color: DARK, marginBottom: 6, textAlign: "center" }}>
-        {lang === "zh" ? "灰色文獻大搜索" : "Grey Literature Scavenger Hunt"}
+        {lang === "zh" ? "灰色文獻大搜尋" : "Grey Literature Scavenger Hunt"}
       </h3>
       <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 20 }}>
         {lang === "zh" ? "以下哪些是灰色文獻來源？點選所有正確答案" : "Which of these are grey literature sources? Select all that apply."}
@@ -846,7 +845,7 @@ function GreyLitHunt({ lang }) {
                 <div style={{
                   width: 20, height: 20, borderRadius: 6, border: `2px solid ${isSel ? PURPLE : LIGHT_BORDER}`,
                   background: isSel ? PURPLE : "transparent", display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: 12, color: "#FFF", flexShrink: 0, transition: "all 0.2s",
+                  fontSize: 13, color: "#FFF", flexShrink: 0, transition: "all 0.2s",
                 }}>
                   {isSel && "✓"}
                 </div>
@@ -854,13 +853,13 @@ function GreyLitHunt({ lang }) {
                   {lang === "zh" ? s.labelZh : s.labelEn}
                 </span>
                 {revealed && (
-                  <span style={{ fontSize: 12, marginLeft: "auto", fontWeight: 600, color: s.correct ? GREEN : "#D94B2E" }}>
+                  <span style={{ fontSize: 13, marginLeft: "auto", fontWeight: 600, color: s.correct ? GREEN : "#D94B2E" }}>
                     {s.correct ? "✓" : "✗"}
                   </span>
                 )}
               </div>
               {revealed && (
-                <p style={{ fontSize: 12, lineHeight: 1.5, color: MUTED, marginLeft: 28, animation: "fadeInUp 0.3s ease-out" }}>
+                <p style={{ fontSize: 13, lineHeight: 1.5, color: MUTED, marginLeft: 28, animation: "fadeInUp 0.3s ease-out" }}>
                   {lang === "zh" ? s.descZh : s.descEn}
                 </p>
               )}
@@ -880,7 +879,7 @@ function GreyLitHunt({ lang }) {
               {score}/{sources.length} {lang === "zh" ? "正確" : "correct"} {score === sources.length ? "🎉" : score >= 6 ? "👍" : "📚"}
             </span>
             <button onClick={() => { setSelected(new Set()); setShowResults(false); }}
-              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
+              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: "pointer" }}>
               {lang === "zh" ? "重試" : "Try Again"}
             </button>
           </div>
@@ -890,114 +889,11 @@ function GreyLitHunt({ lang }) {
   );
 }
 
-// ═══ AI WORKSHOP: BOOLEAN QUERY CHECKER ═══
-function AIBooleanChecker({ t, lang, user }) {
-  const [query, setQuery, queryMeta] = useWorkshopField(user, "course2_ai_boolean", "query", "");
-  const [feedback, setFeedback] = useState(null);
-  const [loading, setLoading] = useState(false);
-
-  const abortRef = useRef(null);
-  useEffect(() => () => { abortRef.current?.abort(); }, []);
-
-  const status = queryMeta?.status;
-  const statusText =
-    !user ? t("wkSaveSync")
-    : status === "saving" ? t("wkSaveSaving")
-    : status === "saved" ? t("wkSaveSaved")
-    : status === "error" ? t("wkSaveError")
-    : "";
-
-  const checkQuery = async () => {
-    if (!query.trim()) return;
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-
-    setLoading(true);
-    setFeedback(null);
-
-    const systemPrompt = lang === "zh"
-      ? `你是一位系統性文獻搜尋策略審查助手。學生會給你一串 PubMed 搜尋語法，請用繁體中文審查並給予具體改善建議。回覆格式：
-1. 判斷整體品質（優秀/良好/需改善）
-2. 指出缺少的同義詞或 MeSH 詞
-3. 檢查 AND/OR/NOT 的使用是否正確
-4. 評估搜尋範圍是否太寬或太窄
-5. 給出改善後的搜尋語法
-保持簡潔，不要使用 Markdown 格式。用純文字和換行。`
-      : `You are a systematic review search strategy reviewer. The student gives you a PubMed search string. Review it and give specific improvement suggestions. Reply in English. Format:
-1. Rate overall quality (Excellent/Good/Needs Improvement)
-2. Identify missing synonyms or MeSH terms
-3. Check if AND/OR/NOT usage is correct
-4. Assess if scope is too broad or too narrow
-5. Provide an improved search string
-Be concise. Don't use Markdown formatting. Use plain text with line breaks.`;
-
-    try {
-      const response = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system: systemPrompt, userMessage: query }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        setFeedback(t("c2aiError"));
-        return;
-      }
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(item => item.text || "").join("") || t("c2aiNoResult");
-      setFeedback(text);
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      setFeedback(t("c2aiError"));
-    } finally {
-      if (abortRef.current === controller) {
-        abortRef.current = null;
-        setLoading(false);
-      }
-    }
-  };
-
-  return (
-    <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "32px 24px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", marginBottom: 12, gap: 12 }}>
-        <label htmlFor="boolean-query" style={{ fontSize: 15, fontWeight: 600, color: DARK, margin: 0 }}>{t("c2aiInstructions")}</label>
-        {statusText && <span style={{ fontSize: 11, color: status === "error" ? CORAL : MUTED }}>{statusText}</span>}
-      </div>
-      <textarea
-        id="boolean-query"
-        value={query}
-        onChange={(e) => { setQuery(e.target.value); setFeedback(null); }}
-        placeholder={t("c2aiBPlaceholder")}
-        rows={4}
-        style={{ width: "100%", padding: "12px 16px", borderRadius: 12, border: `1.5px solid ${LIGHT_BORDER}`, fontSize: 14, lineHeight: 1.6, color: DARK, background: "#FAFAF7", resize: "vertical", outline: "none", transition: "border-color 0.2s", fontFamily: "'Noto Sans TC', 'Outfit', monospace", boxSizing: "border-box", marginBottom: 12 }}
-      />
-      <button type="button" onClick={checkQuery} disabled={!query.trim() || loading}
-        style={{
-          background: query.trim() ? PURPLE : "#E8E6E1", border: "none", color: query.trim() ? "#FFF" : MUTED,
-          padding: "13px 28px", borderRadius: 10, fontSize: 14, fontWeight: 600,
-          cursor: query.trim() ? "pointer" : "default", transition: "all 0.2s", width: "100%",
-          boxShadow: query.trim() ? `0 2px 12px ${PURPLE}33` : "none",
-        }}>
-        {loading ? t("c2aiBLoading") : t("c2aiBBtn")}
-      </button>
-
-      {feedback && (
-        <div style={{ marginTop: 16, padding: "18px 20px", borderRadius: 14, background: `${PURPLE}06`, border: `1.5px solid ${PURPLE}22`, fontSize: 14, lineHeight: 1.7, color: DARK, whiteSpace: "pre-wrap", animation: "fadeInUp 0.3s ease-out" }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: PURPLE, marginBottom: 8 }}>{t("c2aiBResult")}</div>
-          {feedback}
-        </div>
-      )}
-    </div>
-  );
-}
-
-
 // ═══ SCREENING TIP CARDS (2×2, click-to-expand) ═══
 function ScreeningTipCards({ t }) {
   const [open, setOpen] = useState(null);
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 14 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 14 }}>
       {[1, 2, 3, 4].map(n => {
         const isOpen = open === n;
         return (
@@ -1011,12 +907,12 @@ function ScreeningTipCards({ t }) {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ width: 28, height: 28, borderRadius: 8, background: `${PURPLE}15`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: PURPLE, flexShrink: 0 }}>{n}</div>
+              <div style={{ width: 28, height: 28, borderRadius: 8, background: `${PURPLE}15`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: PURPLE, flexShrink: 0 }}>{n}</div>
               <h4 style={{ fontSize: 15, fontWeight: 600, color: DARK, flex: 1 }}>{t(`c2tip${n}Title`)}</h4>
               <span style={{ fontSize: 20, color: PURPLE, fontWeight: 300, lineHeight: 1, transition: "transform 0.3s", transform: isOpen ? "rotate(45deg)" : "rotate(0)", display: "inline-block" }}>+</span>
             </div>
             {isOpen && (
-              <p style={{ fontSize: 13.5, lineHeight: 1.65, color: MUTED, marginTop: 14 }}>{t(`c2tip${n}Desc`)}</p>
+              <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED, marginTop: 14 }}>{t(`c2tip${n}Desc`)}</p>
             )}
           </div>
         );
@@ -1035,7 +931,7 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
 
   // Track which section is in view
   useEffect(() => {
-    const sectionIds = ["hero", "s1", "s2", "s3", "s3b", "s4", "s5", "s6", "s7", "game", "ai-workshop"];
+    const sectionIds = ["hero", "s1", "s2", "s3", "s3b", "s4", "s5", "s6", "s7", "game"];
     const observers = [];
     sectionIds.forEach(id => {
       const el = document.getElementById(id);
@@ -1060,7 +956,6 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
     { id: "s6", num: 7, label: lang === "zh" ? "灰色文獻" : "Grey Literature" },
     { id: "s7", num: 8, label: lang === "zh" ? "搜尋策略陷阱" : "Strategy Pitfalls" },
     { id: "game", num: 9, label: lang === "zh" ? "恐龍食物救援" : "Dino Food Rescue" },
-    { id: "ai-workshop", num: 10, label: lang === "zh" ? "AI 工作坊" : "AI Workshops" },
   ];
 
   return (
@@ -1085,7 +980,7 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
         padding: "20px 16px 20px 20px",
         display: "flex", flexDirection: "column", gap: 2,
       }}>
-        <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: PURPLE, marginBottom: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+        <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: PURPLE, marginBottom: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
           {lang === "zh" ? "課程大綱" : "Contents"}
         </div>
         {catalogItems.map((item) => {
@@ -1099,13 +994,13 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
               borderLeft: `2.5px solid ${isActive ? PURPLE : "transparent"}`,
             }}>
               <span style={{
-                fontSize: 11, fontWeight: 700, color: isActive ? PURPLE : "#C0BFB9",
+                fontSize: 13, fontWeight: 700, color: isActive ? PURPLE : "#C0BFB9",
                 fontFamily: "'Noto Sans TC', 'Outfit', sans-serif",
                 minWidth: 16, textAlign: "right",
                 transition: "color 0.25s",
               }}>{item.num}</span>
               <span style={{
-                fontSize: 12.5, fontWeight: isActive ? 600 : 400,
+                fontSize: 13, fontWeight: isActive ? 600 : 400,
                 color: isActive ? DARK : MUTED,
                 fontFamily: "'Noto Sans TC', 'Outfit', sans-serif",
                 textAlign: "left", lineHeight: 1.35,
@@ -1158,14 +1053,14 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
               <div style={{ background: "#FDEEEB", border: `1px solid ${CORAL}22`, borderRadius: 16, padding: "24px 22px", height: "100%" }}>
                 <h4 style={{ fontSize: 15, fontWeight: 600, color: CORAL, marginBottom: 10 }}>{t("c2s1Bad")}</h4>
                 <p style={{ fontSize: 17, fontWeight: 600, color: "#B83A20", marginBottom: 10, fontStyle: "italic" }}>{t("c2s1BadEx")}</p>
-                <p style={{ fontSize: 13.5, lineHeight: 1.65, color: MUTED }}>{t("c2s1BadWhy")}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED }}>{t("c2s1BadWhy")}</p>
               </div>
             </FadeIn>
             <FadeIn delay={0.2}>
               <div style={{ background: "#E6F5F0", border: `1px solid #3DA87A22`, borderRadius: 16, padding: "24px 22px", height: "100%" }}>
                 <h4 style={{ fontSize: 15, fontWeight: 600, color: "#2A7A5A", marginBottom: 10 }}>{t("c2s1Good")}</h4>
                 <p style={{ fontSize: 15, fontWeight: 600, color: "#2A7A5A", marginBottom: 10, lineHeight: 1.5 }}>{t("c2s1GoodEx")}</p>
-                <p style={{ fontSize: 13.5, lineHeight: 1.65, color: MUTED }}>{t("c2s1GoodWhy")}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED }}>{t("c2s1GoodWhy")}</p>
               </div>
             </FadeIn>
           </div>
@@ -1274,7 +1169,7 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
               {
                 badZh: "限制語言為「只搜英文文獻」", badEn: "Restricting to English-only articles",
                 goodZh: "不限制語言，或至少說明語言限制的理由", goodEn: "No language restriction, or justify any restriction applied",
-                expZh: "語言限制可能排除重要的非英語研究，造成偏倚。除非有資源限制，否則應搜尋所有語言。",
+                expZh: "語言限制可能排除重要的非英語研究，造成偏誤。除非有資源限制，否則應搜尋所有語言。",
                 expEn: "Language restrictions may exclude important non-English studies, causing bias. Search all languages unless resource constraints require otherwise.",
               },
               {
@@ -1299,14 +1194,14 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
               <FadeIn key={i} delay={i * 0.05 + 0.15}>
                 <div style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, borderRadius: 14, padding: "22px 20px", height: "100%" }}>
                   <div style={{ background: "#FDEEEB", borderRadius: 10, padding: "10px 14px", marginBottom: 10 }}>
-                    <span style={{ fontSize: 12, fontWeight: 600, color: CORAL }}>❌ </span>
-                    <span style={{ fontSize: 13, color: "#B83A20" }}>{lang === "zh" ? trap.badZh : trap.badEn}</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: CORAL }}>❌ </span>
+                    <span style={{ fontSize: 14, color: "#B83A20" }}>{lang === "zh" ? trap.badZh : trap.badEn}</span>
                   </div>
                   <div style={{ background: "#E6F5F0", borderRadius: 10, padding: "10px 14px", marginBottom: 10 }}>
-                    <span style={{ fontSize: 12, fontWeight: 600, color: GREEN }}>✅ </span>
-                    <span style={{ fontSize: 13, color: "#2A7A5A" }}>{lang === "zh" ? trap.goodZh : trap.goodEn}</span>
+                    <span style={{ fontSize: 13, fontWeight: 600, color: GREEN }}>✅ </span>
+                    <span style={{ fontSize: 14, color: "#2A7A5A" }}>{lang === "zh" ? trap.goodZh : trap.goodEn}</span>
                   </div>
-                  <p style={{ fontSize: 13, lineHeight: 1.6, color: MUTED }}>{lang === "zh" ? trap.expZh : trap.expEn}</p>
+                  <p style={{ fontSize: 14, lineHeight: 1.6, color: MUTED }}>{lang === "zh" ? trap.expZh : trap.expEn}</p>
                 </div>
               </FadeIn>
             ))}
@@ -1323,17 +1218,6 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
         </div>
       </section>
 
-      {/* AI WORKSHOP — Boolean Query Checker */}
-      <section id="ai-workshop" style={{ padding: "80px 24px", background: LIGHT_BG }}>
-        <div style={{ maxWidth: 880, margin: "0 auto" }}>
-          <FadeIn><SectionLabel text={t("c2aiLabel")} /><SectionTitle>{t("c2aiSectionTitle")}</SectionTitle></FadeIn>
-          <FadeIn delay={0.1}><Paragraph style={{ marginBottom: 32 }}>
-            {t("c2aiBDesc")}
-          </Paragraph></FadeIn>
-          <FadeIn delay={0.15}><AIBooleanChecker t={t} lang={lang} user={user} /></FadeIn>
-        </div>
-      </section>
-
       </div>{/* end .main-content */}
 
       <CourseNotes user={user} courseId={2} courseTitle={t("hubC2Title")} lang={lang} />
@@ -1342,24 +1226,24 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>
         {onNavigate && (
           <div style={{ marginBottom: 24, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-            <button onClick={() => onNavigate("course1")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("course1")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "← 回到 Course 1" : "← Back to Course 1"}
             </button>
-            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "課程總覽" : "Course Hub"}
             </button>
-            <button onClick={() => onNavigate("course3")} style={{ background: PURPLE, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s", boxShadow: `0 2px 12px ${PURPLE}33` }}
+            <button onClick={() => onNavigate("course3")} style={{ background: PURPLE, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s", boxShadow: `0 2px 12px ${PURPLE}33` }}
               onMouseEnter={(e) => { e.target.style.transform = "translateY(-1px)"; }}
               onMouseLeave={(e) => { e.target.style.transform = "translateY(0)"; }}>
               {lang === "zh" ? "前往 Course 3：數據萃取 →" : "Next: Course 3 — Data Extraction →"}
             </button>
           </div>
         )}
-        <p style={{ fontSize: 13, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c2Label")}: {t("c2Subtitle")}</p>
+        <p style={{ fontSize: 14, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c2Label")}: {t("c2Subtitle")}</p>
         <div style={{ marginTop: 12, fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: 14, color: TEAL, fontWeight: 600 }}>統合分析 101</div>
       </footer>
     </div>

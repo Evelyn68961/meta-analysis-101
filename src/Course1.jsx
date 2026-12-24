@@ -3,7 +3,6 @@ import { useI18n } from "./i18n";
 import SiteNav from "./SiteNav";
 import CuteDino from "./CuteDino";
 import DinoEggHatch, { DragonEgg } from "./DinoEggHatch";
-import { useWorkshopField, resetWorkshop } from "./useWorkshopField";
 import CourseNotes from "./CourseNotes";
 
 // ═══ DESIGN TOKENS (matching existing site) ═══
@@ -36,7 +35,7 @@ function SectionLabel({ text }) {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
       <div style={{ width: 24, height: 2, background: TEAL, borderRadius: 1 }} />
-      <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: TEAL }}>{text}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: TEAL }}>{text}</span>
     </div>
   );
 }
@@ -69,9 +68,9 @@ function PicoCard({ letter, color, title, desc, example, tip, delay = 0 }) {
           <div style={{ marginTop: 16 }}>
             <p style={{ fontSize: 14, lineHeight: 1.7, color: MUTED, marginBottom: 14 }}>{desc}</p>
             <div style={{ background: `${color}08`, border: `1px solid ${color}18`, borderRadius: 10, padding: "10px 14px", marginBottom: 10 }}>
-              <span style={{ fontSize: 13, color, fontWeight: 600 }}>{example}</span>
+              <span style={{ fontSize: 14, color, fontWeight: 600 }}>{example}</span>
             </div>
-            <p style={{ fontSize: 12.5, color: `${MUTED}BB`, fontStyle: "italic", lineHeight: 1.6 }}>💡 {tip}</p>
+            <p style={{ fontSize: 13, color: `${MUTED}BB`, fontStyle: "italic", lineHeight: 1.6 }}>💡 {tip}</p>
           </div>
         )}
       </div>
@@ -86,14 +85,14 @@ function TrapCard({ number, title, bad, good, delay = 0 }) {
     <FadeIn delay={delay}>
       <div onClick={() => setOpen(!open)} style={{ background: CARD_BG, border: `1px solid ${open ? `${CORAL}44` : LIGHT_BORDER}`, borderRadius: 14, padding: "22px 20px", height: "100%", cursor: "pointer", transition: "all 0.3s", boxShadow: open ? `0 4px 20px ${CORAL}0D` : "none" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-          <div style={{ width: 28, height: 28, borderRadius: 8, background: `${CORAL}15`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: CORAL, flexShrink: 0 }}>{number}</div>
+          <div style={{ width: 28, height: 28, borderRadius: 8, background: `${CORAL}15`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: CORAL, flexShrink: 0 }}>{number}</div>
           <h4 style={{ fontSize: 15, fontWeight: 600, color: DARK, flex: 1 }}>{title}</h4>
           <span style={{ fontSize: 16, color: open ? CORAL : "#C0BFB9", transform: open ? "rotate(45deg)" : "rotate(0)", transition: "transform 0.3s", fontWeight: 300 }}>+</span>
         </div>
         {open && (
           <div style={{ marginTop: 14 }}>
-            <div style={{ background: "#FDF2F0", borderRadius: 8, padding: "8px 12px", marginBottom: 8, fontSize: 13, color: "#B83A20", lineHeight: 1.6 }}>✗ {bad}</div>
-            <div style={{ background: "#E6F5F0", borderRadius: 8, padding: "8px 12px", fontSize: 13, color: "#2A7A5A", lineHeight: 1.6 }}>✓ {good}</div>
+            <div style={{ background: "#FDF2F0", borderRadius: 8, padding: "8px 12px", marginBottom: 8, fontSize: 14, color: "#B83A20", lineHeight: 1.6 }}>✗ {bad}</div>
+            <div style={{ background: "#E6F5F0", borderRadius: 8, padding: "8px 12px", fontSize: 14, color: "#2A7A5A", lineHeight: 1.6 }}>✓ {good}</div>
           </div>
         )}
       </div>
@@ -253,18 +252,18 @@ function PicoBuilder({ t, lang }) {
             const userCorrect = selections[f] === fd.correct;
             return (
               <div key={f} style={{ display: "flex", gap: 10, marginBottom: 10, alignItems: "flex-start" }}>
-                <div style={{ minWidth: 26, height: 26, borderRadius: 7, background: m.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 12, fontWeight: 700, color: m.color, flexShrink: 0 }}>
+                <div style={{ minWidth: 26, height: 26, borderRadius: 7, background: m.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: m.color, flexShrink: 0 }}>
                   {userCorrect ? "\u2713" : m.letter}
                 </div>
                 <div>
-                  <p style={{ fontSize: 13.5, lineHeight: 1.6, color: userCorrect ? "#2A7A5A" : DARK, fontWeight: userCorrect ? 500 : 400, margin: 0 }}>{fd.options[fd.correct]}</p>
-                  {!userCorrect && (<p style={{ fontSize: 12, color: CORAL, marginTop: 4, lineHeight: 1.5 }}>{lang === "zh" ? "你選的：" : "You chose: "}{fd.options[selections[f]]}</p>)}
+                  <p style={{ fontSize: 14, lineHeight: 1.6, color: userCorrect ? "#2A7A5A" : DARK, fontWeight: userCorrect ? 500 : 400, margin: 0 }}>{fd.options[fd.correct]}</p>
+                  {!userCorrect && (<p style={{ fontSize: 13, color: CORAL, marginTop: 4, lineHeight: 1.5 }}>{lang === "zh" ? "你選的：" : "You chose: "}{fd.options[selections[f]]}</p>)}
                 </div>
               </div>
             );
           })}
         </div>
-        <button onClick={reset} style={{ background: "transparent", border: "1.5px solid " + TEAL, color: TEAL, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer" }}>
+        <button onClick={reset} style={{ background: "transparent", border: "1.5px solid " + TEAL, color: TEAL, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer" }}>
           {lang === "zh" ? "換一個情境 \u21BB" : "Try another scenario \u21BB"}
         </button>
       </div>
@@ -275,7 +274,7 @@ function PicoBuilder({ t, lang }) {
   return (
     <div style={{ background: CARD_BG, borderRadius: 20, border: "1px solid " + LIGHT_BORDER, padding: "32px 24px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-        <span style={{ fontSize: 12, color: MUTED }}>{sc.title}</span>
+        <span style={{ fontSize: 13, color: MUTED }}>{sc.title}</span>
         <div style={{ display: "flex", gap: 6 }}>
           {fields.map((f, i) => {
             const m = fieldMeta[f];
@@ -290,7 +289,7 @@ function PicoBuilder({ t, lang }) {
         <div style={{ width: 44, height: 44, borderRadius: 12, background: meta.color + "15", display: "flex", alignItems: "center", justifyContent: "center", fontSize: 22, fontWeight: 800, color: meta.color }}>{meta.letter}</div>
         <div>
           <h3 style={{ fontSize: 18, fontWeight: 700, color: DARK, margin: 0 }}>{lang === "zh" ? meta.labelZh : meta.labelEn}</h3>
-          <p style={{ fontSize: 13, color: MUTED, margin: 0 }}>{lang === "zh" ? "選擇最恰當的定義" : "Pick the most appropriate definition"}</p>
+          <p style={{ fontSize: 14, color: MUTED, margin: 0 }}>{lang === "zh" ? "選擇最恰當的定義" : "Pick the most appropriate definition"}</p>
         </div>
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 10, marginBottom: 18 }}>
@@ -302,14 +301,14 @@ function PicoBuilder({ t, lang }) {
           }
           return (
             <button key={idx} onClick={() => handleOptionSelect(idx)} style={{ background: bg, border: "1.5px solid " + border, borderRadius: 12, padding: "13px 16px", textAlign: "left", fontSize: 14, color: col, cursor: answered ? "default" : "pointer", transition: "all 0.2s", fontWeight: fw, lineHeight: 1.5 }}>
-              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 24, height: 24, borderRadius: "50%", border: "1.5px solid " + border, fontSize: 12, fontWeight: 600, marginRight: 10, background: answered && idx === fieldData.correct ? "#3DA87A" : "transparent", color: answered && idx === fieldData.correct ? "#FFF" : col }}>{String.fromCharCode(65 + idx)}</span>
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 24, height: 24, borderRadius: "50%", border: "1.5px solid " + border, fontSize: 13, fontWeight: 600, marginRight: 10, background: answered && idx === fieldData.correct ? "#3DA87A" : "transparent", color: answered && idx === fieldData.correct ? "#FFF" : col }}>{String.fromCharCode(65 + idx)}</span>
               {opt}
             </button>
           );
         })}
       </div>
       {answered && (
-        <div style={{ background: isCorrect ? "#E6F5F0" : "#FDEEEB", borderRadius: 12, padding: "14px 18px", marginBottom: 16, fontSize: 13.5, lineHeight: 1.65, color: MUTED, border: "1px solid " + (isCorrect ? "#3DA87A33" : "#D94B2E33") }}>
+        <div style={{ background: isCorrect ? "#E6F5F0" : "#FDEEEB", borderRadius: 12, padding: "14px 18px", marginBottom: 16, fontSize: 14, lineHeight: 1.65, color: MUTED, border: "1px solid " + (isCorrect ? "#3DA87A33" : "#D94B2E33") }}>
           <strong style={{ color: isCorrect ? "#2A7A5A" : "#B83A20" }}>{isCorrect ? (lang === "zh" ? "\u2705 正確！" : "\u2705 Correct!") : (lang === "zh" ? "\u274C 不太對" : "\u274C Not quite")}</strong>{" "}
           {lang === "zh" ? fieldData.explanationZh : fieldData.explanationEn}
         </div>
@@ -326,639 +325,6 @@ function PicoBuilder({ t, lang }) {
 }
 
 
-// ═══ AI PICO WORKSHOP ═══
-function AIPicoWorkshop({ t, lang, user }) {
-  const WK = "course1_pico";
-  const [scenario, setScenario, scenarioMeta] = useWorkshopField(user, WK, "scenario", "A");
-  const [inputs, setInputs] = useWorkshopField(user, WK, "inputs", { p: "", i: "", c: "", o: "" });
-  const [feedback, setFeedback] = useWorkshopField(user, WK, "feedback", { p: null, i: null, c: null, o: null });
-  const [overallFeedback, setOverallFeedback] = useWorkshopField(user, WK, "overallFeedback", null);
-  const [loading, setLoading] = useState({ p: false, i: false, c: false, o: false });
-  const [overallLoading, setOverallLoading] = useState(false);
-
-  // Per-field abort controllers so re-clicking the same field's "AI Check"
-  // cancels the in-flight request (preventing stale-response overwrites),
-  // while concurrent checks on different fields still run in parallel.
-  const fieldAbortRefs = useRef({ p: null, i: null, c: null, o: null });
-  const overallAbortRef = useRef(null);
-  useEffect(() => () => {
-    Object.values(fieldAbortRefs.current).forEach(c => c?.abort());
-    overallAbortRef.current?.abort();
-  }, []);
-
-  const scenarioContext = {
-    A: { en: "SGLT2 inhibitors for heart failure (HFrEF)", zh: "SGLT2 抑制劑治療心衰竭 (HFrEF)" },
-    B: { en: "Prolonged β-lactam infusion in critically ill ICU patients", zh: "延長輸注 β-lactam 抗生素治療重症 ICU 患者" },
-    C: { en: "Cognitive behavioral therapy (CBT) for major depressive disorder", zh: "認知行為治療 (CBT) 治療重度憂鬱症" },
-  };
-
-  const picoLabels = {
-    p: { letter: "P", en: "Population", zh: "族群", color: CORAL },
-    i: { letter: "I", en: "Intervention", zh: "介入", color: "#7B68C8" },
-    c: { letter: "C", en: "Comparison", zh: "對照", color: "#D4A843" },
-    o: { letter: "O", en: "Outcome", zh: "結果", color: "#5B9E5F" },
-  };
-
-  const handleScenarioChange = (s) => {
-    setScenario(s);
-    setInputs({ p: "", i: "", c: "", o: "" });
-    setFeedback({ p: null, i: null, c: null, o: null });
-    setOverallFeedback(null);
-  };
-
-  const checkField = async (field) => {
-    if (!inputs[field].trim()) return;
-    // Abort any in-flight request for THIS field; leave other fields alone.
-    fieldAbortRefs.current[field]?.abort();
-    const controller = new AbortController();
-    fieldAbortRefs.current[field] = controller;
-
-    setLoading(prev => ({ ...prev, [field]: true }));
-    setFeedback(prev => ({ ...prev, [field]: null }));
-
-    const label = picoLabels[field];
-    const scenarioText = scenarioContext[scenario][lang === "zh" ? "zh" : "en"];
-
-    const systemPrompt = lang === "zh"
-      ? `你是一位統合分析教學助手。學生正在練習為以下研究主題撰寫 PICO：「${scenarioText}」。請用繁體中文回答。
-請評估學生寫的 ${label.letter}（${label.zh}）是否恰當。回覆要簡短（2-3句），包含：
-1. 一個表情符號開頭：✅ 好的、⚠️ 需改進、或 💡 建議
-2. 具體說明哪裡好或哪裡需要改進
-3. 如果需要改進，給一個具體的修改建議
-不要重複學生的答案。不要使用 Markdown 格式。`
-      : `You are a meta-analysis teaching assistant. The student is practicing PICO for: "${scenarioText}". Reply in English.
-Evaluate their ${label.letter} (${label.en}). Keep it brief (2-3 sentences):
-1. Start with: ✅ Good, ⚠️ Needs improvement, or 💡 Suggestion
-2. Be specific about what's good or needs work
-3. If improvement needed, give a concrete suggestion
-Don't repeat the student's answer. Don't use Markdown formatting.`;
-
-    try {
-      const response = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system: systemPrompt,
-          userMessage: `${label.letter} (${lang === "zh" ? label.zh : label.en}): ${inputs[field]}`,
-        }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        setFeedback(prev => ({ ...prev, [field]: t("wkErrUnavailable") }));
-        return;
-      }
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(item => item.text || "").join("") || t("wkErrNoResult");
-      setFeedback(prev => ({ ...prev, [field]: text }));
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      setFeedback(prev => ({ ...prev, [field]: t("wkErrConnection") }));
-    } finally {
-      // Only clear loading if this controller is still the active one.
-      // If a newer click superseded us, that newer call owns the loading flag.
-      if (fieldAbortRefs.current[field] === controller) {
-        fieldAbortRefs.current[field] = null;
-        setLoading(prev => ({ ...prev, [field]: false }));
-      }
-    }
-  };
-
-  const checkOverall = async () => {
-    const filled = Object.values(inputs).every(v => v.trim());
-    if (!filled) return;
-    overallAbortRef.current?.abort();
-    const controller = new AbortController();
-    overallAbortRef.current = controller;
-
-    setOverallLoading(true);
-    setOverallFeedback(null);
-
-    const scenarioText = scenarioContext[scenario][lang === "zh" ? "zh" : "en"];
-
-    const systemPrompt = lang === "zh"
-      ? `你是一位統合分析教學助手。學生為以下主題撰寫了完整的 PICO：「${scenarioText}」。請用繁體中文回答。
-請給出整體評估（3-5句），包含：
-1. 整體評分：🏆 優秀、👍 良好、📝 需修改
-2. PICO 各元素之間的邏輯連貫性
-3. 這個 PICO 是否足夠精確到可以用來搜尋文獻
-4. 一個最重要的改進建議
-不要使用 Markdown 格式。`
-      : `You are a meta-analysis teaching assistant. The student wrote a complete PICO for: "${scenarioText}". Reply in English.
-Give an overall assessment (3-5 sentences):
-1. Rating: 🏆 Excellent, 👍 Good, or 📝 Needs revision
-2. Logical coherence between PICO elements
-3. Whether this PICO is precise enough for a literature search
-4. One key improvement suggestion
-Don't use Markdown formatting.`;
-
-    const picoText = `P: ${inputs.p}\nI: ${inputs.i}\nC: ${inputs.c}\nO: ${inputs.o}`;
-
-    try {
-      const response = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system: systemPrompt,
-          userMessage: picoText,
-        }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        setOverallFeedback(t("wkErrUnavailable"));
-        return;
-      }
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(item => item.text || "").join("") || t("wkErrNoResult");
-      setOverallFeedback(text);
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      setOverallFeedback(t("wkErrConnection"));
-    } finally {
-      if (overallAbortRef.current === controller) {
-        overallAbortRef.current = null;
-        setOverallLoading(false);
-      }
-    }
-  };
-
-  const allFilled = Object.values(inputs).every(v => v.trim());
-
-  const handleReset = () => {
-    setScenario("A");
-    setInputs({ p: "", i: "", c: "", o: "" });
-    setFeedback({ p: null, i: null, c: null, o: null });
-    setOverallFeedback(null);
-    if (user) resetWorkshop(user, WK);
-  };
-
-  const status = scenarioMeta?.status;
-  const statusText =
-    !user ? t("wkSaveSync")
-    : status === "saving" ? t("wkSaveSaving")
-    : status === "saved" ? t("wkSaveSaved")
-    : status === "error" ? t("wkSaveError")
-    : "";
-
-  return (
-    <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "32px 24px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
-      {/* Save status + reset */}
-      <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16, fontSize: 12, color: MUTED }}>
-        <span>{statusText}</span>
-        <button type="button" onClick={handleReset} style={{ background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", textDecoration: "underline" }}>
-          {t("wkResetShort")}
-        </button>
-      </div>
-      {/* Scenario selector */}
-      <h4 style={{ fontSize: 14, fontWeight: 600, color: MUTED, marginBottom: 12 }}>{t("c1aiScenario")}</h4>
-      <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 28 }}>
-        {["A", "B", "C"].map(s => (
-          <button type="button" key={s} onClick={() => handleScenarioChange(s)} style={{ background: scenario === s ? `${TEAL}0D` : "#FAFAF7", border: `1.5px solid ${scenario === s ? TEAL + "44" : LIGHT_BORDER}`, borderRadius: 12, padding: "12px 16px", textAlign: "left", fontSize: 14, color: scenario === s ? TEAL : DARK, fontWeight: scenario === s ? 600 : 400, cursor: "pointer", transition: "all 0.2s" }}>
-            {t(`c1scenario${s}`)}
-          </button>
-        ))}
-      </div>
-
-      {/* PICO fields with AI check */}
-      {["p", "i", "c", "o"].map(field => {
-        const label = picoLabels[field];
-        const inputId = `pico-ws-${field}`;
-        return (
-          <div key={field} style={{ marginBottom: 20 }}>
-            <label htmlFor={inputId} style={{ fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 6, display: "flex", alignItems: "center", gap: 8 }}>
-              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22, borderRadius: 6, background: `${label.color}15`, fontSize: 11, fontWeight: 700, color: label.color }}>{label.letter}</span>
-              {t(`c1s4Your${field.toUpperCase()}`)}
-            </label>
-            <div style={{ display: "flex", gap: 8, marginTop: 6 }}>
-              <textarea
-                id={inputId}
-                value={inputs[field]}
-                onChange={(e) => { setInputs(prev => ({ ...prev, [field]: e.target.value })); setFeedback(prev => ({ ...prev, [field]: null })); }}
-                placeholder={t(`c1s4Placeholder${field.toUpperCase()}`)}
-                style={{ flex: 1, padding: "10px 14px", borderRadius: 10, border: `1.5px solid ${LIGHT_BORDER}`, fontSize: 14, lineHeight: 1.6, color: DARK, background: "#FAFAF7", resize: "vertical", minHeight: 48, outline: "none", transition: "border-color 0.2s", boxSizing: "border-box" }}
-              />
-              <button
-                type="button"
-                onClick={() => checkField(field)}
-                disabled={!inputs[field].trim() || loading[field]}
-                style={{
-                  background: inputs[field].trim() ? `${label.color}12` : "#F5F5F3",
-                  border: `1.5px solid ${inputs[field].trim() ? label.color + "33" : LIGHT_BORDER}`,
-                  color: inputs[field].trim() ? label.color : "#CCC",
-                  borderRadius: 10, padding: "0 14px", fontSize: 12, fontWeight: 600,
-                  cursor: inputs[field].trim() ? "pointer" : "default",
-                  transition: "all 0.2s", whiteSpace: "nowrap", alignSelf: "flex-start", marginTop: 0, minHeight: 48,
-                }}
-              >
-                {loading[field] ? t("wkAiCheckLoading") : t("wkAiCheckBtn")}
-              </button>
-            </div>
-            {/* Inline AI feedback */}
-            {feedback[field] && (
-              <div style={{
-                marginTop: 8, padding: "12px 16px", borderRadius: 10,
-                background: feedback[field].startsWith("✅") ? "#E6F5F0" : feedback[field].startsWith("⚠️") ? "#FFF8E6" : `${TEAL}06`,
-                border: `1px solid ${feedback[field].startsWith("✅") ? "#3DA87A22" : feedback[field].startsWith("⚠️") ? "#D4A84322" : TEAL + "18"}`,
-                fontSize: 13.5, lineHeight: 1.65, color: MUTED,
-                animation: "fadeInUp 0.3s ease-out",
-              }}>
-                {feedback[field]}
-              </div>
-            )}
-          </div>
-        );
-      })}
-
-      {/* Overall check button */}
-      <div style={{ borderTop: `1px solid ${LIGHT_BORDER}`, paddingTop: 20, marginTop: 8 }}>
-        <button
-          type="button"
-          onClick={checkOverall}
-          disabled={!allFilled || overallLoading}
-          style={{
-            background: allFilled ? TEAL : "#E8E6E1",
-            border: "none", color: allFilled ? "#FFF" : MUTED,
-            padding: "13px 28px", borderRadius: 10, fontSize: 14, fontWeight: 600,
-            cursor: allFilled ? "pointer" : "default",
-            transition: "all 0.2s", width: "100%",
-            boxShadow: allFilled ? `0 2px 12px ${TEAL}33` : "none",
-          }}
-        >
-          {overallLoading ? t("wkAiOverallLoading") : t("wkAiOverallBtn")}
-        </button>
-      </div>
-
-      {/* Overall feedback */}
-      {overallFeedback && (
-        <div style={{
-          marginTop: 16, padding: "18px 20px", borderRadius: 14,
-          background: overallFeedback.includes("🏆") ? `${TEAL}08` : overallFeedback.includes("👍") ? "#F0FAF5" : "#FFFAF0",
-          border: `1.5px solid ${overallFeedback.includes("🏆") ? TEAL + "22" : overallFeedback.includes("👍") ? "#3DA87A22" : "#D4A84322"}`,
-          fontSize: 14, lineHeight: 1.7, color: DARK,
-          animation: "fadeInUp 0.3s ease-out",
-        }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: TEAL, marginBottom: 8 }}>{t("wkAiOverallTitle")}</div>
-          {overallFeedback}
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ═══ AI PICO FREESTYLE ═══
-function AIPicoFreestyle({ t, lang }) {
-  const [topic, setTopic] = useState("");
-  const [topicFeedback, setTopicFeedback] = useState(null);
-  const [topicLoading, setTopicLoading] = useState(false);
-  const [inputs, setInputs] = useState({ p: "", i: "", c: "", o: "" });
-  const [feedback, setFeedback] = useState({ p: null, i: null, c: null, o: null });
-  const [loading, setLoading] = useState({ p: false, i: false, c: false, o: false });
-  const [overallFeedback, setOverallFeedback] = useState(null);
-  const [overallLoading, setOverallLoading] = useState(false);
-
-  const topicAbortRef = useRef(null);
-  const fieldAbortRefs = useRef({ p: null, i: null, c: null, o: null });
-  const overallAbortRef = useRef(null);
-  useEffect(() => () => {
-    topicAbortRef.current?.abort();
-    Object.values(fieldAbortRefs.current).forEach(c => c?.abort());
-    overallAbortRef.current?.abort();
-  }, []);
-
-  const picoLabels = {
-    p: { letter: "P", en: "Population", zh: "族群", color: CORAL },
-    i: { letter: "I", en: "Intervention", zh: "介入", color: "#7B68C8" },
-    c: { letter: "C", en: "Comparison", zh: "對照", color: "#D4A843" },
-    o: { letter: "O", en: "Outcome", zh: "結果", color: "#5B9E5F" },
-  };
-
-  const resetAll = () => {
-    setTopic("");
-    setTopicFeedback(null);
-    setInputs({ p: "", i: "", c: "", o: "" });
-    setFeedback({ p: null, i: null, c: null, o: null });
-    setOverallFeedback(null);
-  };
-
-  const checkTopic = async () => {
-    if (!topic.trim()) return;
-    topicAbortRef.current?.abort();
-    const controller = new AbortController();
-    topicAbortRef.current = controller;
-
-    setTopicLoading(true);
-    setTopicFeedback(null);
-
-    const systemPrompt = lang === "zh"
-      ? `你是一位統合分析教學助手。學生想練習為自己的研究主題撰寫 PICO。請用繁體中文回答。
-請評估學生提出的研究主題是否適合做統合分析。回覆要簡短（2-4句），包含：
-1. 一個表情符號開頭：✅ 適合、⚠️ 需調整、或 💡 建議
-2. 這個主題是否夠具體，能形成可搜尋的研究問題
-3. 如果太廣泛或太模糊，給一個具體的聚焦建議
-4. 如果合適，鼓勵學生開始寫 PICO
-不要使用 Markdown 格式。`
-      : `You are a meta-analysis teaching assistant. The student wants to practice writing PICO for their own research topic. Reply in English.
-Evaluate whether the topic is suitable for a meta-analysis. Keep it brief (2-4 sentences):
-1. Start with: ✅ Suitable, ⚠️ Needs adjustment, or 💡 Suggestion
-2. Whether the topic is specific enough to form a searchable research question
-3. If too broad or vague, give a concrete suggestion to narrow it down
-4. If suitable, encourage the student to start writing their PICO
-Don't use Markdown formatting.`;
-
-    try {
-      const response = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system: systemPrompt,
-          userMessage: topic,
-        }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        setTopicFeedback(t("wkErrUnavailable"));
-        return;
-      }
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(item => item.text || "").join("") || t("wkErrNoResult");
-      setTopicFeedback(text);
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      setTopicFeedback(t("wkErrConnection"));
-    } finally {
-      if (topicAbortRef.current === controller) {
-        topicAbortRef.current = null;
-        setTopicLoading(false);
-      }
-    }
-  };
-
-  const checkField = async (field) => {
-    if (!inputs[field].trim() || !topic.trim()) return;
-    fieldAbortRefs.current[field]?.abort();
-    const controller = new AbortController();
-    fieldAbortRefs.current[field] = controller;
-
-    setLoading(prev => ({ ...prev, [field]: true }));
-    setFeedback(prev => ({ ...prev, [field]: null }));
-
-    const label = picoLabels[field];
-
-    const systemPrompt = lang === "zh"
-      ? `你是一位統合分析教學助手。學生正在為自己的研究主題撰寫 PICO。
-研究主題：「${topic}」
-請用繁體中文回答。請評估學生寫的 ${label.letter}（${label.zh}）是否恰當。回覆要簡短（2-3句），包含：
-1. 一個表情符號開頭：✅ 好的、⚠️ 需改進、或 💡 建議
-2. 具體說明哪裡好或哪裡需要改進
-3. 如果需要改進，給一個具體的修改建議
-不要重複學生的答案。不要使用 Markdown 格式。`
-      : `You are a meta-analysis teaching assistant. The student is writing PICO for their own research topic. Reply in English.
-Research topic: "${topic}"
-Evaluate their ${label.letter} (${label.en}). Keep it brief (2-3 sentences):
-1. Start with: ✅ Good, ⚠️ Needs improvement, or 💡 Suggestion
-2. Be specific about what's good or needs work
-3. If improvement needed, give a concrete suggestion
-Don't repeat the student's answer. Don't use Markdown formatting.`;
-
-    try {
-      const response = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system: systemPrompt,
-          userMessage: `${label.letter} (${lang === "zh" ? label.zh : label.en}): ${inputs[field]}`,
-        }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        setFeedback(prev => ({ ...prev, [field]: t("wkErrUnavailable") }));
-        return;
-      }
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(item => item.text || "").join("") || t("wkErrNoResult");
-      setFeedback(prev => ({ ...prev, [field]: text }));
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      setFeedback(prev => ({ ...prev, [field]: t("wkErrConnection") }));
-    } finally {
-      if (fieldAbortRefs.current[field] === controller) {
-        fieldAbortRefs.current[field] = null;
-        setLoading(prev => ({ ...prev, [field]: false }));
-      }
-    }
-  };
-
-  const checkOverall = async () => {
-    const filled = Object.values(inputs).every(v => v.trim());
-    if (!filled || !topic.trim()) return;
-    overallAbortRef.current?.abort();
-    const controller = new AbortController();
-    overallAbortRef.current = controller;
-
-    setOverallLoading(true);
-    setOverallFeedback(null);
-
-    const systemPrompt = lang === "zh"
-      ? `你是一位統合分析教學助手。學生為自己的研究主題撰寫了完整的 PICO。
-研究主題：「${topic}」
-請用繁體中文回答。請給出整體評估（3-5句），包含：
-1. 整體評分：🏆 優秀、👍 良好、📝 需修改
-2. PICO 各元素之間的邏輯連貫性
-3. 這個 PICO 是否足夠精確到可以用來搜尋文獻
-4. 一個最重要的改進建議
-不要使用 Markdown 格式。`
-      : `You are a meta-analysis teaching assistant. The student wrote a complete PICO for their own research topic. Reply in English.
-Research topic: "${topic}"
-Give an overall assessment (3-5 sentences):
-1. Rating: 🏆 Excellent, 👍 Good, or 📝 Needs revision
-2. Logical coherence between PICO elements
-3. Whether this PICO is precise enough for a literature search
-4. One key improvement suggestion
-Don't use Markdown formatting.`;
-
-    const picoText = `P: ${inputs.p}\nI: ${inputs.i}\nC: ${inputs.c}\nO: ${inputs.o}`;
-
-    try {
-      const response = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          system: systemPrompt,
-          userMessage: picoText,
-        }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        setOverallFeedback(t("wkErrUnavailable"));
-        return;
-      }
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(item => item.text || "").join("") || t("wkErrNoResult");
-      setOverallFeedback(text);
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      setOverallFeedback(t("wkErrConnection"));
-    } finally {
-      if (overallAbortRef.current === controller) {
-        overallAbortRef.current = null;
-        setOverallLoading(false);
-      }
-    }
-  };
-
-  const allFilled = Object.values(inputs).every(v => v.trim()) && topic.trim();
-
-  return (
-    <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "32px 24px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
-      {/* Topic input */}
-      <label htmlFor="pico-fs-topic" style={{ fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 8, display: "block" }}>{t("c1freeTopic")}</label>
-      <p style={{ fontSize: 13, color: MUTED, marginBottom: 12, lineHeight: 1.6 }}>{t("c1freeTopicHint")}</p>
-      <div style={{ display: "flex", gap: 8, marginBottom: 8 }}>
-        <textarea
-          id="pico-fs-topic"
-          value={topic}
-          onChange={(e) => { setTopic(e.target.value); setTopicFeedback(null); }}
-          placeholder={t("c1freeTopicPlaceholder")}
-          style={{ flex: 1, padding: "12px 14px", borderRadius: 10, border: `1.5px solid ${LIGHT_BORDER}`, fontSize: 14, lineHeight: 1.6, color: DARK, background: "#FAFAF7", resize: "vertical", minHeight: 56, outline: "none", transition: "border-color 0.2s", boxSizing: "border-box" }}
-        />
-        <button
-          type="button"
-          onClick={checkTopic}
-          disabled={!topic.trim() || topicLoading}
-          style={{
-            background: topic.trim() ? `${TEAL}12` : "#F5F5F3",
-            border: `1.5px solid ${topic.trim() ? TEAL + "33" : LIGHT_BORDER}`,
-            color: topic.trim() ? TEAL : "#CCC",
-            borderRadius: 10, padding: "0 14px", fontSize: 12, fontWeight: 600,
-            cursor: topic.trim() ? "pointer" : "default",
-            transition: "all 0.2s", whiteSpace: "nowrap", alignSelf: "flex-start", minHeight: 56,
-          }}
-        >
-          {topicLoading ? t("wkAiCheckLoading") : t("c1freeTopicCheck")}
-        </button>
-      </div>
-      {/* Topic feedback */}
-      {topicFeedback && (
-        <div style={{
-          marginBottom: 20, padding: "12px 16px", borderRadius: 10,
-          background: topicFeedback.startsWith("✅") ? "#E6F5F0" : topicFeedback.startsWith("⚠️") ? "#FFF8E6" : `${TEAL}06`,
-          border: `1px solid ${topicFeedback.startsWith("✅") ? "#3DA87A22" : topicFeedback.startsWith("⚠️") ? "#D4A84322" : TEAL + "18"}`,
-          fontSize: 13.5, lineHeight: 1.65, color: MUTED,
-          animation: "fadeInUp 0.3s ease-out",
-        }}>
-          {topicFeedback}
-        </div>
-      )}
-
-      {/* Divider before PICO fields */}
-      {topic.trim() && (
-        <>
-          <div style={{ borderTop: `1px solid ${LIGHT_BORDER}`, margin: "20px 0", position: "relative" }}>
-            <span style={{ position: "absolute", top: -10, left: 20, background: CARD_BG, padding: "0 10px", fontSize: 12, fontWeight: 600, color: TEAL }}>{t("c1freeNowPico")}</span>
-          </div>
-
-          {/* PICO fields */}
-          {["p", "i", "c", "o"].map(field => {
-            const label = picoLabels[field];
-            const inputId = `pico-fs-${field}`;
-            return (
-              <div key={field} style={{ marginBottom: 20 }}>
-                <label htmlFor={inputId} style={{ fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 6, display: "flex", alignItems: "center", gap: 8 }}>
-                  <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 22, height: 22, borderRadius: 6, background: `${label.color}15`, fontSize: 11, fontWeight: 700, color: label.color }}>{label.letter}</span>
-                  {t(`c1s4Your${field.toUpperCase()}`)}
-                </label>
-                <div style={{ display: "flex", gap: 8, marginTop: 6 }}>
-                  <textarea
-                    id={inputId}
-                    value={inputs[field]}
-                    onChange={(e) => { setInputs(prev => ({ ...prev, [field]: e.target.value })); setFeedback(prev => ({ ...prev, [field]: null })); }}
-                    placeholder={t(`c1freePlaceholder${field.toUpperCase()}`)}
-                    style={{ flex: 1, padding: "10px 14px", borderRadius: 10, border: `1.5px solid ${LIGHT_BORDER}`, fontSize: 14, lineHeight: 1.6, color: DARK, background: "#FAFAF7", resize: "vertical", minHeight: 48, outline: "none", transition: "border-color 0.2s", boxSizing: "border-box" }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => checkField(field)}
-                    disabled={!inputs[field].trim() || loading[field]}
-                    style={{
-                      background: inputs[field].trim() ? `${label.color}12` : "#F5F5F3",
-                      border: `1.5px solid ${inputs[field].trim() ? label.color + "33" : LIGHT_BORDER}`,
-                      color: inputs[field].trim() ? label.color : "#CCC",
-                      borderRadius: 10, padding: "0 14px", fontSize: 12, fontWeight: 600,
-                      cursor: inputs[field].trim() ? "pointer" : "default",
-                      transition: "all 0.2s", whiteSpace: "nowrap", alignSelf: "flex-start", minHeight: 48,
-                    }}
-                  >
-                    {loading[field] ? t("wkAiCheckLoading") : t("wkAiCheckBtn")}
-                  </button>
-                </div>
-                {feedback[field] && (
-                  <div style={{
-                    marginTop: 8, padding: "12px 16px", borderRadius: 10,
-                    background: feedback[field].startsWith("✅") ? "#E6F5F0" : feedback[field].startsWith("⚠️") ? "#FFF8E6" : `${TEAL}06`,
-                    border: `1px solid ${feedback[field].startsWith("✅") ? "#3DA87A22" : feedback[field].startsWith("⚠️") ? "#D4A84322" : TEAL + "18"}`,
-                    fontSize: 13.5, lineHeight: 1.65, color: MUTED,
-                    animation: "fadeInUp 0.3s ease-out",
-                  }}>
-                    {feedback[field]}
-                  </div>
-                )}
-              </div>
-            );
-          })}
-
-          {/* Overall check */}
-          <div style={{ borderTop: `1px solid ${LIGHT_BORDER}`, paddingTop: 20, marginTop: 8 }}>
-            <button
-              type="button"
-              onClick={checkOverall}
-              disabled={!allFilled || overallLoading}
-              style={{
-                background: allFilled ? TEAL : "#E8E6E1",
-                border: "none", color: allFilled ? "#FFF" : MUTED,
-                padding: "13px 28px", borderRadius: 10, fontSize: 14, fontWeight: 600,
-                cursor: allFilled ? "pointer" : "default",
-                transition: "all 0.2s", width: "100%",
-                boxShadow: allFilled ? `0 2px 12px ${TEAL}33` : "none",
-              }}
-            >
-              {overallLoading ? t("wkAiOverallLoading") : t("wkAiOverallBtn")}
-            </button>
-          </div>
-
-          {overallFeedback && (
-            <div style={{
-              marginTop: 16, padding: "18px 20px", borderRadius: 14,
-              background: overallFeedback.includes("🏆") ? `${TEAL}08` : overallFeedback.includes("👍") ? "#F0FAF5" : "#FFFAF0",
-              border: `1.5px solid ${overallFeedback.includes("🏆") ? TEAL + "22" : overallFeedback.includes("👍") ? "#3DA87A22" : "#D4A84322"}`,
-              fontSize: 14, lineHeight: 1.7, color: DARK,
-              animation: "fadeInUp 0.3s ease-out",
-            }}>
-              <div style={{ fontSize: 13, fontWeight: 600, color: TEAL, marginBottom: 8 }}>{t("wkAiOverallTitle")}</div>
-              {overallFeedback}
-            </div>
-          )}
-        </>
-      )}
-
-      {/* Reset button */}
-      {(topic.trim() || Object.values(inputs).some(v => v.trim())) && (
-        <div style={{ marginTop: 16, textAlign: "center" }}>
-          <button type="button" onClick={resetAll} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer", transition: "all 0.2s" }}
-            onMouseEnter={(e) => { e.target.style.borderColor = CORAL; e.target.style.color = CORAL; }}
-            onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
-            {t("wkStartOver")}
-          </button>
-        </div>
-      )}
-    </div>
-  );
-}
-
-// ═══ MAIN COURSE COMPONENT ═══
 export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
   const { t, lang, toggleLang } = useI18n();
   const [activeSection, setActiveSection] = useState("hero");
@@ -968,7 +334,7 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
 
   // Track which section is in view
   useEffect(() => {
-    const sectionIds = ["hero", "s1", "s2", "s3", "s4", "s5", "game", "ai-workshop", "ai-freestyle"];
+    const sectionIds = ["hero", "s1", "s2", "s3", "s4", "s5", "game"];
     const observers = [];
     sectionIds.forEach(id => {
       const el = document.getElementById(id);
@@ -990,8 +356,6 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
     { id: "s4", num: 4, label: lang === "zh" ? "常見錯誤" : "Common Mistakes" },
     { id: "s5", num: 5, label: lang === "zh" ? "互動練習" : "PICO Builder" },
     { id: "game", num: 6, label: lang === "zh" ? "恐龍孵化挑戰" : "Dino Egg Hatch" },
-    { id: "ai-workshop", num: 7, label: lang === "zh" ? "AI 工作坊" : "AI Workshop" },
-    { id: "ai-freestyle", num: 8, label: lang === "zh" ? "自由練習" : "My Own PICO" },
   ];
 
   return (
@@ -1027,7 +391,7 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
         padding: "20px 16px 20px 20px",
         display: "flex", flexDirection: "column", gap: 2,
       }}>
-        <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: CORAL, marginBottom: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+        <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: CORAL, marginBottom: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
           {lang === "zh" ? "課程大綱" : "Contents"}
         </div>
         {catalogItems.map((item) => {
@@ -1041,13 +405,13 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
               borderLeft: `2.5px solid ${isActive ? CORAL : "transparent"}`,
             }}>
               <span style={{
-                fontSize: 11, fontWeight: 700, color: isActive ? CORAL : "#C0BFB9",
+                fontSize: 13, fontWeight: 700, color: isActive ? CORAL : "#C0BFB9",
                 fontFamily: "'Noto Sans TC', 'Outfit', sans-serif",
                 minWidth: 16, textAlign: "right",
                 transition: "color 0.25s",
               }}>{item.num}</span>
               <span style={{
-                fontSize: 12.5, fontWeight: isActive ? 600 : 400,
+                fontSize: 13, fontWeight: isActive ? 600 : 400,
                 color: isActive ? DARK : MUTED,
                 fontFamily: "'Noto Sans TC', 'Outfit', sans-serif",
                 textAlign: "left", lineHeight: 1.35,
@@ -1102,14 +466,14 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
               <div style={{ background: "#FDEEEB", border: `1px solid ${CORAL}22`, borderRadius: 16, padding: "24px 22px", height: "100%" }}>
                 <h4 style={{ fontSize: 15, fontWeight: 600, color: CORAL, marginBottom: 10 }}>{t("c1s1Bad")}</h4>
                 <p style={{ fontSize: 17, fontWeight: 600, color: "#B83A20", marginBottom: 10, fontStyle: "italic" }}>{t("c1s1BadEx")}</p>
-                <p style={{ fontSize: 13.5, lineHeight: 1.65, color: MUTED }}>{t("c1s1BadWhy")}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED }}>{t("c1s1BadWhy")}</p>
               </div>
             </FadeIn>
             <FadeIn delay={0.2}>
               <div style={{ background: "#E6F5F0", border: `1px solid #3DA87A22`, borderRadius: 16, padding: "24px 22px", height: "100%" }}>
                 <h4 style={{ fontSize: 15, fontWeight: 600, color: "#2A7A5A", marginBottom: 10 }}>{t("c1s1Good")}</h4>
                 <p style={{ fontSize: 15, fontWeight: 600, color: "#2A7A5A", marginBottom: 10, lineHeight: 1.5 }}>{t("c1s1GoodEx")}</p>
-                <p style={{ fontSize: 13.5, lineHeight: 1.65, color: MUTED }}>{t("c1s1GoodWhy")}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED }}>{t("c1s1GoodWhy")}</p>
               </div>
             </FadeIn>
           </div>
@@ -1148,9 +512,9 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
               {sCardOpen && (
                 <div style={{ marginTop: 16 }}>
                   <p style={{ fontSize: 14.5, lineHeight: 1.7, color: MUTED, marginBottom: 16 }}>{t("c1sDesc")}</p>
-                  <p style={{ fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 10 }}>{t("c1sOptions")}</p>
+                  <p style={{ fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 10 }}>{t("c1sOptions")}</p>
                   {[{ text: t("c1sRCT"), color: "#2A7A5A", bg: "#E6F5F0" }, { text: t("c1sCohort"), color: "#7B68C8", bg: "#F0EDF8" }, { text: t("c1sCaseControl"), color: "#D4A843", bg: "#FDF8EC" }, { text: t("c1sAny"), color: MUTED, bg: "#F5F5F3" }].map((item, i) => (
-                    <div key={i} style={{ background: item.bg, borderRadius: 8, padding: "8px 14px", marginBottom: 6, fontSize: 13.5, color: item.color, fontWeight: 500, lineHeight: 1.5 }}>{item.text}</div>
+                    <div key={i} style={{ background: item.bg, borderRadius: 8, padding: "8px 14px", marginBottom: 6, fontSize: 14, color: item.color, fontWeight: 500, lineHeight: 1.5 }}>{item.text}</div>
                   ))}
                 </div>
               )}
@@ -1193,25 +557,7 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
       <section id="game" style={{ padding: "80px 24px", background: LIGHT_BG }}>
         <div style={{ maxWidth: 880, margin: "0 auto" }}>
           <FadeIn><SectionLabel text={t("c1gameLabel")} /></FadeIn>
-          <FadeIn delay={0.1}><DinoEggHatch t={t} lang={lang} user={user} onNext={() => document.getElementById("ai-workshop")?.scrollIntoView({ behavior: "smooth" })} /></FadeIn>
-        </div>
-      </section>
-
-      {/* AI PICO WORKSHOP */}
-      <section id="ai-workshop" style={{ padding: "80px 24px", background: "#F1F0EC" }}>
-        <div style={{ maxWidth: 880, margin: "0 auto" }}>
-          <FadeIn><SectionLabel text={t("c1aiLabel")} /><SectionTitle>{t("c1aiTitle")}</SectionTitle></FadeIn>
-          <FadeIn delay={0.1}><Paragraph style={{ marginBottom: 32 }}>{t("c1aiDesc")}</Paragraph></FadeIn>
-          <FadeIn delay={0.15}><AIPicoWorkshop t={t} lang={lang} user={user} /></FadeIn>
-        </div>
-      </section>
-
-      {/* AI FREESTYLE PICO */}
-      <section id="ai-freestyle" style={{ padding: "80px 24px", background: LIGHT_BG }}>
-        <div style={{ maxWidth: 880, margin: "0 auto" }}>
-          <FadeIn><SectionLabel text={t("c1freeLabel")} /><SectionTitle>{t("c1freeTitle")}</SectionTitle></FadeIn>
-          <FadeIn delay={0.1}><Paragraph style={{ marginBottom: 32 }}>{t("c1freeDesc")}</Paragraph></FadeIn>
-          <FadeIn delay={0.15}><AIPicoFreestyle t={t} lang={lang} /></FadeIn>
+          <FadeIn delay={0.1}><DinoEggHatch t={t} lang={lang} user={user} onNext={() => onNavigate?.("course2")} /></FadeIn>
         </div>
       </section>
 
@@ -1223,24 +569,24 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>
         {onNavigate && (
           <div style={{ marginBottom: 24, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-            <button onClick={() => onNavigate("course0")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("course0")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "← 回到 Course 0" : "← Back to Course 0"}
             </button>
-            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "課程總覽" : "Course Hub"}
             </button>
-            <button onClick={() => onNavigate("course2")} style={{ background: TEAL, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s", boxShadow: `0 2px 12px ${TEAL}33` }}
+            <button onClick={() => onNavigate("course2")} style={{ background: TEAL, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s", boxShadow: `0 2px 12px ${TEAL}33` }}
               onMouseEnter={(e) => { e.target.style.transform = "translateY(-1px)"; }}
               onMouseLeave={(e) => { e.target.style.transform = "translateY(0)"; }}>
               {lang === "zh" ? "前往 Course 2：文獻搜尋 →" : "Next: Course 2 — Literature Search →"}
             </button>
           </div>
         )}
-        <p style={{ fontSize: 13, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c1Label")}: {t("c1Subtitle")}</p>
+        <p style={{ fontSize: 14, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c1Label")}: {t("c1Subtitle")}</p>
         <div style={{ marginTop: 12, fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: 14, color: TEAL, fontWeight: 600 }}>統合分析 101</div>
       </footer>
     </div>

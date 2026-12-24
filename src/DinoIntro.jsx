@@ -39,7 +39,7 @@ const DINOS = [
     personality: { en: "Calm & Deep", zh: "沉穩深邃" },
     skill: { en: "Literature Search", zh: "文獻檢索" },
     loreEn: "Azure dives deep beneath the surface of medical literature, navigating vast oceans of databases with grace. No hidden study escapes Azure's long, sweeping searches. Patient and methodical, Azure ensures your systematic review misses nothing.",
-    loreZh: "蒼瀾龍能深潛至醫學文獻的海底，優雅地穿梭於浩瀚的資料庫之間。沒有任何隱藏的研究能逃過蒼瀾龍的廣泛搜索。耐心而有系統，蒼瀾龍確保你的系統性綜論不遺漏任何重要研究。",
+    loreZh: "蒼瀾龍能深潛至醫學文獻的海底，優雅地穿梭於浩瀚的資料庫之間。沒有任何隱藏的研究能逃過蒼瀾龍的廣泛搜尋。耐心而有系統，蒼瀾龍確保你的系統性綜論不遺漏任何重要研究。",
     stats: { power: 40, wisdom: 95, speed: 50, charm: 75 },
   },
   {
@@ -59,7 +59,7 @@ const DINOS = [
     color: "#E74C3C",
     element: { en: "🔥 Fire", zh: "🔥 火" },
     personality: { en: "Steady & Protective", zh: "穩重守護" },
-    skill: { en: "Risk of Bias Assessment", zh: "偏差風險評估" },
+    skill: { en: "Risk of Bias Assessment", zh: "偏誤風險評估" },
     loreEn: "With a shield-like frill and three sturdy horns, Blaze stands guard against bias and methodological flaws. Nothing gets past Blaze's defences — every study is scrutinised from allocation concealment to blinding. Blaze protects the integrity of your evidence.",
     loreZh: "頭上的盾狀頸盾與三根堅固的角讓焰角龍堅守防線，抵禦偏差與方法學上的缺陷。沒有什麼能突破焰角龍的防禦——從分配隱藏到盲法，每項研究都被嚴格審查。焰角龍守護著你的證據完整性。",
     stats: { power: 80, wisdom: 85, speed: 30, charm: 55 },
@@ -72,7 +72,7 @@ const DINOS = [
     personality: { en: "Gentle & Analytical", zh: "溫柔嚴謹" },
     skill: { en: "Heterogeneity Analysis", zh: "異質性分析" },
     loreEn: "Thistle's colourful back plates aren't just for show — each one represents a different subgroup in the analysis. Gentle but precise, Thistle excels at I² statistics and subgroup analyses, revealing why studies sometimes disagree with one another.",
-    loreZh: "紫棘龍背上的彩色骨板不只是裝飾——每一片都代表分析中的不同亞組。溫柔但精確，紫棘龍擅長 I² 統計量與亞組分析，揭示為何研究之間有時會產生不一致的結果。",
+    loreZh: "紫棘龍背上的彩色骨板不只是裝飾——每一片都代表分析中的不同次族群。溫柔但精確，紫棘龍擅長 I² 統計量與次族群分析，揭示為何研究之間有時會產生不一致的結果。",
     stats: { power: 45, wisdom: 90, speed: 40, charm: 90 },
   },
   {
@@ -109,7 +109,7 @@ function StatBar({ label, value, color }) {
   }, [value]);
   return (
     <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 6 }}>
-      <div style={{ width: 60, fontSize: 11, fontWeight: 600, color: MUTED, textAlign: "right", letterSpacing: 0.5 }}>{label}</div>
+      <div style={{ width: 60, fontSize: 13, fontWeight: 600, color: MUTED, textAlign: "right", letterSpacing: 0.5 }}>{label}</div>
       <div style={{ flex: 1, height: 8, background: "#F1F0EC", borderRadius: 4, overflow: "hidden" }}>
         <div style={{
           width: `${width}%`, height: "100%", borderRadius: 4,
@@ -117,7 +117,7 @@ function StatBar({ label, value, color }) {
           transition: "width 0.8s cubic-bezier(0.22,1,0.36,1)",
         }} />
       </div>
-      <div style={{ width: 28, fontSize: 11, fontWeight: 700, color: DARK, textAlign: "right" }}>{value}</div>
+      <div style={{ width: 28, fontSize: 13, fontWeight: 700, color: DARK, textAlign: "right" }}>{value}</div>
     </div>
   );
 }
@@ -191,7 +191,7 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
         <div style={{ textAlign: "center", marginBottom: 32 }}>
           <div style={{
             display: "inline-block", padding: "4px 14px", borderRadius: 20,
-            background: `${TEAL}0D`, color: TEAL, fontSize: 12, fontWeight: 600,
+            background: `${TEAL}0D`, color: TEAL, fontSize: 13, fontWeight: 600,
             letterSpacing: 1.2, textTransform: "uppercase", marginBottom: 12,
           }}>
             {isZh ? "🦕 恐龍圖鑑" : "🦕 Dino Codex"}
@@ -236,7 +236,7 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
                     : <DragonEgg color={d.color} size={52} state="idle" delay={0} />}
                 </div>
                 <div style={{
-                  fontSize: 11, fontWeight: 700, color: isLocked ? MUTED : (isActive ? d.color : MUTED),
+                  fontSize: 13, fontWeight: 700, color: isLocked ? MUTED : (isActive ? d.color : MUTED),
                   marginTop: 4, transition: "color 0.2s",
                 }}>
                   {isLocked ? "???" : isHatched ? (isZh ? d.nameZh : d.nameEn) : "???"}
@@ -316,7 +316,7 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
                 <div style={{
                   position: "absolute", top: 16, right: 16,
                   background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`,
-                  borderRadius: 8, padding: "4px 10px", fontSize: 11, fontWeight: 600, color: MUTED,
+                  borderRadius: 8, padding: "4px 10px", fontSize: 13, fontWeight: 600, color: MUTED,
                 }}>
                   {isZh ? dino.element.zh : dino.element.en}
                 </div>
@@ -340,7 +340,7 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
                 <div style={{
                   marginTop: 8, display: "inline-block",
                   background: `${dino.color}15`, color: dino.color,
-                  padding: "4px 14px", borderRadius: 20, fontSize: 12, fontWeight: 600,
+                  padding: "4px 14px", borderRadius: 20, fontSize: 13, fontWeight: 600,
                 }}>
                   {isZh ? dino.personality.zh : dino.personality.en}
                 </div>
@@ -352,7 +352,7 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
                 <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 20 }}>
                   <div style={{
                     background: `${dino.color}0A`, border: `1px solid ${dino.color}22`,
-                    borderRadius: 8, padding: "6px 12px", fontSize: 12, fontWeight: 600, color: DARK,
+                    borderRadius: 8, padding: "6px 12px", fontSize: 13, fontWeight: 600, color: DARK,
                   }}>
                     🎯 {isZh ? `技能：${dino.skill.zh}` : `Skill: ${dino.skill.en}`}
                   </div>
@@ -371,7 +371,7 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
 
                 {/* Stats */}
                 <div style={{
-                  fontSize: 11, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase",
+                  fontSize: 13, fontWeight: 700, letterSpacing: 1.5, textTransform: "uppercase",
                   color: TEAL, marginBottom: 12,
                 }}>
                   {isZh ? "能力值" : "Stats"}
@@ -390,7 +390,7 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
           <div style={{ textAlign: "center" }}>
             <button onClick={() => onNavigate("profile")} style={{
               background: "none", border: `1.5px solid ${LIGHT_BORDER}`, borderRadius: 10,
-              padding: "10px 24px", fontSize: 13, fontWeight: 600, color: MUTED,
+              padding: "10px 24px", fontSize: 14, fontWeight: 600, color: MUTED,
               cursor: "pointer", fontFamily: FONT, transition: "all 0.2s",
             }}
               onMouseEnter={e => { e.currentTarget.style.borderColor = TEAL; e.currentTarget.style.color = TEAL; }}

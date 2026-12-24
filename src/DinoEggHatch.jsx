@@ -180,7 +180,7 @@ export default function DinoEggHatch({ t, lang, onNext, user }) {
           })}
         </div>
         {availableDinos.length < 7 && (
-          <p style={{ fontSize: 12, color: MUTED, marginTop: 12 }}>
+          <p style={{ fontSize: 13, color: MUTED, marginTop: 12 }}>
             {lang === "zh" ? "🔒 先在課程 0 收集龍蛋來解鎖" : "🔒 Collect eggs in Course 0 to unlock"}
           </p>
         )}
@@ -232,10 +232,10 @@ export default function DinoEggHatch({ t, lang, onNext, user }) {
     <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "32px 24px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
       {/* Status bar */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 16 }}>
-        <span style={{ fontSize: 13, color: MUTED, fontWeight: 500 }}>{t("c1gameQ", current + 1)}</span>
+        <span style={{ fontSize: 14, color: MUTED, fontWeight: 500 }}>{t("c1gameQ", current + 1)}</span>
         <div style={{ display: "flex", gap: 8, alignItems: "center" }}>
-          <span style={{ fontSize: 12, color: "#3DA87A" }}>☀️ {correctCount}</span>
-          <span style={{ fontSize: 12, color: CORAL }}>❄️ {wrongCount}/3</span>
+          <span style={{ fontSize: 13, color: "#3DA87A" }}>☀️ {correctCount}</span>
+          <span style={{ fontSize: 13, color: CORAL }}>❄️ {wrongCount}/3</span>
         </div>
       </div>
 
@@ -326,7 +326,7 @@ export default function DinoEggHatch({ t, lang, onNext, user }) {
             </div>
           ))}
         </div>
-        <div style={{ fontSize: 11, color: MUTED, marginTop: 6 }}>
+        <div style={{ fontSize: 13, color: MUTED, marginTop: 6 }}>
           {lang === "zh"
             ? `☀️ ${eggStage}/5 孵化   ❄️ ${iceStage}/3 凍結`
             : `☀️ ${eggStage}/5 hatch   ❄️ ${iceStage}/3 freeze`}
@@ -346,7 +346,7 @@ export default function DinoEggHatch({ t, lang, onNext, user }) {
           }
           return (
             <button key={idx} onClick={() => handleSelect(idx)} style={{ background: bg, border: `1.5px solid ${border}`, borderRadius: 12, padding: "12px 16px", textAlign: "left", fontSize: 14, color: col, cursor: answered ? "default" : "pointer", transition: "all 0.2s", fontWeight: answered && idx === q.correct ? 600 : 400, lineHeight: 1.5 }}>
-              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 24, height: 24, borderRadius: "50%", border: `1.5px solid ${border}`, fontSize: 12, fontWeight: 600, marginRight: 10, background: answered && idx === q.correct ? "#3DA87A" : "transparent", color: answered && idx === q.correct ? "#FFF" : col }}>{String.fromCharCode(65 + idx)}</span>
+              <span style={{ display: "inline-flex", alignItems: "center", justifyContent: "center", width: 24, height: 24, borderRadius: "50%", border: `1.5px solid ${border}`, fontSize: 13, fontWeight: 600, marginRight: 10, background: answered && idx === q.correct ? "#3DA87A" : "transparent", color: answered && idx === q.correct ? "#FFF" : col }}>{String.fromCharCode(65 + idx)}</span>
               {opt}
             </button>
           );
@@ -357,7 +357,7 @@ export default function DinoEggHatch({ t, lang, onNext, user }) {
       {answered && (
         <div style={{
           background: isCorrect ? "#FFF8E6" : "#EDF6FC", borderRadius: 12,
-          padding: "14px 18px", marginBottom: 16, fontSize: 13.5, lineHeight: 1.65, color: MUTED,
+          padding: "14px 18px", marginBottom: 16, fontSize: 14, lineHeight: 1.65, color: MUTED,
           border: `1px solid ${isCorrect ? "#FFB34733" : "#9ED8EA33"}`,
         }}>
           <strong style={{ color: isCorrect ? "#C8860A" : "#4A90B8" }}>

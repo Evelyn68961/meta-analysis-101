@@ -171,7 +171,7 @@ function GameProgress({ correctCount, wrongCount }) {
             background: i < correctCount ? "#FFB800" : "#F0EDE8",
             border: `2px solid ${i < correctCount ? "#E6A600" : "#D8D5CE"}`,
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 10, transition: "all 0.3s",
+            fontSize: 13, transition: "all 0.3s",
           }}>
             {i < correctCount ? "🔥" : ""}
           </div>
@@ -185,7 +185,7 @@ function GameProgress({ correctCount, wrongCount }) {
             background: i < wrongCount ? ICE_BLUE : "#F0EDE8",
             border: `2px solid ${i < wrongCount ? "#7BB8D0" : "#D8D5CE"}`,
             display: "flex", alignItems: "center", justifyContent: "center",
-            fontSize: 10, transition: "all 0.3s",
+            fontSize: 13, transition: "all 0.3s",
           }}>
             {i < wrongCount ? "❄" : ""}
           </div>
@@ -380,10 +380,10 @@ export default function DinoHomeSave({ t, lang, user }) {
         </h3>
         <p style={{ fontSize: 15, color: MUTED, maxWidth: 480, margin: "0 auto 8px", lineHeight: 1.6 }}>
           {lang === "zh"
-            ? "暴風雪來襲！恐龍的家快被凍住了！在 10 秒內答對數據萃取與偏倚風險的問題，讓壁爐的火焰燃燒，保住恐龍溫暖的家！"
+            ? "暴風雪來襲！恐龍的家快被凍住了！在 10 秒內答對數據萃取與偏誤風險的問題，讓壁爐的火焰燃燒，保住恐龍溫暖的家！"
             : "A blizzard is coming! Dino's home is freezing! Answer data extraction & risk of bias questions within 10 seconds to keep the fireplace burning and save dino's warm home!"}
         </p>
-        <p style={{ fontSize: 13, color: MUTED, maxWidth: 400, margin: "0 auto 8px", lineHeight: 1.5 }}>
+        <p style={{ fontSize: 14, color: MUTED, maxWidth: 400, margin: "0 auto 8px", lineHeight: 1.5 }}>
           {lang === "zh"
             ? "🔥 答對 5 題 → 家被拯救！　❄ 答錯 3 題 → 家被凍住！"
             : "🔥 5 correct → Home saved!　❄ 3 wrong → Home frozen!"}
@@ -401,14 +401,14 @@ export default function DinoHomeSave({ t, lang, user }) {
                 {unlocked ? (
                   <>
                     <CuteDino color={c} size={56} index={i} />
-                    <div style={{ fontSize: 11, fontWeight: 600, color: c, marginTop: 2 }}>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: c, marginTop: 2 }}>
                       {lang === "zh" ? DINO_NAMES_ZH[i] : DINO_NAMES_EN[i]}
                     </div>
                   </>
                 ) : (
                   <>
                     <div style={{ width: 56, height: 56, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 28, opacity: 0.4 }}>🔒</div>
-                    <div style={{ fontSize: 11, fontWeight: 600, color: MUTED, marginTop: 2 }}>???</div>
+                    <div style={{ fontSize: 13, fontWeight: 600, color: MUTED, marginTop: 2 }}>???</div>
                   </>
                 )}
               </div>
@@ -416,7 +416,7 @@ export default function DinoHomeSave({ t, lang, user }) {
           })}
         </div>
         {availableDinos.length < 7 && (
-          <p style={{ fontSize: 12, color: MUTED, marginTop: 12 }}>
+          <p style={{ fontSize: 13, color: MUTED, marginTop: 12 }}>
             {lang === "zh" ? "🔒 先在課程 2 拯救食物來解鎖" : "🔒 Rescue food in Course 2 to unlock"}
           </p>
         )}
@@ -519,7 +519,7 @@ export default function DinoHomeSave({ t, lang, user }) {
 
         {/* Question counter + timer display */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 10 }}>
-          <span style={{ fontSize: 13, color: MUTED, fontWeight: 500 }}>
+          <span style={{ fontSize: 14, color: MUTED, fontWeight: 500 }}>
             {lang === "zh" ? `第 ${current + 1} / ${questions.length} 題` : `Q ${current + 1} / ${questions.length}`}
           </span>
           {!answered && (
@@ -559,7 +559,7 @@ export default function DinoHomeSave({ t, lang, user }) {
                   display: "inline-flex", alignItems: "center", justifyContent: "center",
                   width: 22, height: 22, borderRadius: "50%",
                   border: `1.5px solid ${answered && idx === q.correct ? "#3DA87A" : border}`,
-                  fontSize: 11, fontWeight: 600, marginRight: 10,
+                  fontSize: 13, fontWeight: 600, marginRight: 10,
                   background: answered && idx === q.correct ? "#3DA87A" : "transparent",
                   color: answered && idx === q.correct ? "#FFF" : col,
                 }}>
@@ -575,7 +575,7 @@ export default function DinoHomeSave({ t, lang, user }) {
         {timedOut && !isCorrect && answered && (
           <div style={{
             background: "#FDEEEB", borderRadius: 12, padding: "14px 16px",
-            marginBottom: 14, fontSize: 13.5, lineHeight: 1.65, color: MUTED,
+            marginBottom: 14, fontSize: 14, lineHeight: 1.65, color: MUTED,
             border: "1px solid #D94B2E33",
             animation: "fadeInUp 0.3s ease-out",
           }}>
@@ -598,7 +598,7 @@ export default function DinoHomeSave({ t, lang, user }) {
         {answered && !isCorrect && !timedOut && (
           <div style={{
             background: "#FDEEEB", borderRadius: 12, padding: "14px 16px",
-            marginBottom: 14, fontSize: 13.5, lineHeight: 1.65, color: MUTED,
+            marginBottom: 14, fontSize: 14, lineHeight: 1.65, color: MUTED,
             border: "1px solid #D94B2E33",
             animation: "fadeInUp 0.3s ease-out",
           }}>
@@ -621,7 +621,7 @@ export default function DinoHomeSave({ t, lang, user }) {
         {answered && isCorrect && (
           <div style={{
             background: "#FFF8EE", borderRadius: 12, padding: "14px 16px",
-            marginBottom: 14, fontSize: 13.5, lineHeight: 1.65, color: MUTED,
+            marginBottom: 14, fontSize: 14, lineHeight: 1.65, color: MUTED,
             border: `1px solid ${GOLD}33`,
             animation: "fadeInUp 0.3s ease-out",
           }}>

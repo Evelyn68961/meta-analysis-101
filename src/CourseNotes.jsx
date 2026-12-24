@@ -48,21 +48,12 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
   const [, force] = useState(0);
   const [emailState, setEmailState] = useState("idle"); // idle | sending | sent | error
   const [emailError, setEmailError] = useState("");
-  const [emailTo, setEmailTo] = useState("");
 
   const contentRef = useRef("");
   const dirtyRef = useRef(false);
   const timerRef = useRef(null);
 
   contentRef.current = content;
-
-  // Auto-fill recipient with the signed-in user's email (only if the user
-  // hasn't already typed something).
-  useEffect(() => {
-    if (user?.email) {
-      setEmailTo((prev) => (prev ? prev : user.email));
-    }
-  }, [user]);
 
   const persistLocal = useCallback((text) => {
     try {
@@ -202,16 +193,17 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
       // Flush any pending edits first so the email matches what's saved.
       if (timerRef.current) clearTimeout(timerRef.current);
       await flush();
-      await emailNotes({ content, courseTitle, lang, to: emailTo });
+      const { data } = await supabase.auth.getSession();
+      await emailNotes({ content, courseTitle, lang, accessToken: data?.session?.access_token });
       setEmailState("sent");
       setTimeout(() => setEmailState((s) => (s === "sent" ? "idle" : s)), 4000);
     } catch (err) {
       setEmailState("error");
       setEmailError(err?.message || (lang === "zh" ? "寄送失敗" : "Send failed"));
     }
-  }, [content, courseTitle, lang, flush, emailState, emailTo]);
+  }, [content, courseTitle, lang, flush, emailState]);
 
-  const emailLooksValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(emailTo.trim());
+  const canEmail = !!user?.email;
 
   const statusLabel =
     !hydrated                  ? (lang === "zh" ? "載入中…" : "Loading…")
@@ -242,7 +234,7 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
         cursor: "pointer",
         zIndex: 2147483000,
         fontFamily: FONT,
-        fontSize: 12,
+        fontSize: 13,
         fontWeight: 600,
         letterSpacing: 1,
         writingMode: "vertical-rl",
@@ -293,7 +285,7 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
         {/* Header */}
         <div style={{ padding: "16px 20px", borderBottom: `1px solid ${LIGHT_BORDER}`, display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <div>
-            <div style={{ fontSize: 11, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: TEAL }}>
+            <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: TEAL }}>
               {lang === "zh" ? "我的筆記" : "My Notes"}
             </div>
             <div style={{ fontSize: 14, fontWeight: 600, color: DARK, marginTop: 2 }}>{courseTitle}</div>
@@ -328,7 +320,7 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
         />
 
         {/* Status */}
-        <div style={{ padding: "8px 20px", borderTop: `1px solid ${LIGHT_BORDER}`, fontSize: 11, color: MUTED, minHeight: 30, display: "flex", alignItems: "center" }}>
+        <div style={{ padding: "8px 20px", borderTop: `1px solid ${LIGHT_BORDER}`, fontSize: 13, color: MUTED, minHeight: 30, display: "flex", alignItems: "center" }}>
           {statusLabel}
         </div>
 
@@ -336,7 +328,7 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
         {emailState !== "idle" && (
           <div style={{
             padding: "6px 20px",
-            fontSize: 11,
+            fontSize: 13,
             color: emailState === "error" ? "#B23A48" : emailState === "sent" ? TEAL : MUTED,
             background: emailState === "error" ? "#FDECEE" : emailState === "sent" ? "#E8F4F5" : "transparent",
           }}>
@@ -346,26 +338,11 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
           </div>
         )}
 
-        {/* Email input — full width on its own row */}
-        <div style={{ padding: "12px 16px 0", borderTop: `1px solid ${LIGHT_BORDER}` }}>
-          <input
-            type="email"
-            value={emailTo}
-            onChange={(e) => setEmailTo(e.target.value)}
-            placeholder={lang === "zh" ? "your@email.com" : "your@email.com"}
-            style={{
-              width: "100%",
-              boxSizing: "border-box",
-              padding: "9px 11px",
-              borderRadius: 8,
-              border: `1px solid ${LIGHT_BORDER}`,
-              fontSize: 13,
-              fontFamily: FONT,
-              color: DARK,
-              outline: "none",
-              background: "#FFF",
-            }}
-          />
+        {/* Where the email goes: always the signed-in user's own address */}
+        <div style={{ padding: "12px 16px 0", borderTop: `1px solid ${LIGHT_BORDER}`, fontSize: 14, lineHeight: 1.6, color: MUTED, wordBreak: "break-word" }}>
+          {canEmail
+            ? (lang === "zh" ? `寄到：${user.email}` : `Send to: ${user.email}`)
+            : (lang === "zh" ? "登入後可把筆記寄到自己的信箱；不登入也能直接下載。" : "Sign in to email notes to yourself, or download them without signing in.")}
         </div>
 
         {/* Action row — downloads on left, Send fills the rest */}
@@ -382,8 +359,8 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
           >.docx</button>
           <button
             onClick={handleEmail}
-            disabled={!content.trim() || !emailLooksValid || emailState === "sending"}
-            style={btnPrimary(!!content.trim() && emailLooksValid && emailState !== "sending")}
+            disabled={!content.trim() || !canEmail || emailState === "sending"}
+            style={btnPrimary(!!content.trim() && canEmail && emailState !== "sending")}
           >
             {emailState === "sending"
               ? (lang === "zh" ? "寄送中…" : "Sending…")
@@ -419,7 +396,7 @@ function btnPrimary(enabled) {
     border: "none",
     background: enabled ? TEAL : "#E8E6E1",
     color: enabled ? "#FFF" : MUTED,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: 600,
     cursor: enabled ? "pointer" : "default",
     fontFamily: FONT,
@@ -433,7 +410,7 @@ function btnSecondary(enabled) {
     border: `1.5px solid ${enabled ? TEAL + "55" : LIGHT_BORDER}`,
     background: "transparent",
     color: enabled ? TEAL : MUTED,
-    fontSize: 13,
+    fontSize: 14,
     fontWeight: 600,
     cursor: enabled ? "pointer" : "default",
     fontFamily: FONT,

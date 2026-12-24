@@ -113,7 +113,7 @@ function CourseHub({ onNavigate, user, onLogin, onLogout }) {
       <section style={{ paddingTop: 100, paddingBottom: 48, textAlign: "center", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, opacity: 0.25, backgroundImage: "radial-gradient(circle, #C8C6C0 0.8px, transparent 0.8px)", backgroundSize: "28px 28px", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, padding: "0 24px", maxWidth: 680, margin: "0 auto" }}>
-          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, fontSize: 12, color: TEAL, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>{t("hubBadge")}</div>
+          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, fontSize: 13, color: TEAL, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>{t("hubBadge")}</div>
           <h1 style={{ fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: "clamp(32px, 6vw, 56px)", fontWeight: 900, lineHeight: 1.08, marginBottom: 16, color: DARK }}>
             {t("hubTitle1")}
             <span style={{ background: `linear-gradient(135deg, ${TEAL}, #3AAFB8)`, WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>{t("hubTitle2")}</span>
@@ -132,7 +132,7 @@ function CourseHub({ onNavigate, user, onLogin, onLogout }) {
           <div style={{ width: 40, height: 40, borderRadius: 12, background: `${TEAL}12`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: TEAL }}>Pre</div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 600, color: DARK }}>{t("hubPrecourse")}</div>
-            <div style={{ fontSize: 12, color: MUTED }}>{t("hubPrecourseDesc")}</div>
+            <div style={{ fontSize: 13, color: MUTED }}>{t("hubPrecourseDesc")}</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 40, paddingLeft: 20, borderLeft: `2px solid ${TEAL}22` }}>
@@ -144,7 +144,7 @@ function CourseHub({ onNavigate, user, onLogin, onLogout }) {
           <div style={{ width: 40, height: 40, borderRadius: 12, background: `${CORAL}12`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, fontWeight: 700, color: CORAL }}>I</div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 600, color: DARK }}>{t("hubSection1")}</div>
-            <div style={{ fontSize: 12, color: MUTED }}>{t("hubSection1Desc")}</div>
+            <div style={{ fontSize: 13, color: MUTED }}>{t("hubSection1Desc")}</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 12, paddingLeft: 20, borderLeft: `2px solid ${CORAL}22` }}>
@@ -169,7 +169,7 @@ function CourseHub({ onNavigate, user, onLogin, onLogout }) {
           <div style={{ width: 40, height: 40, borderRadius: 12, background: `${"#2E86C1"}12`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 15, fontWeight: 700, color: "#2E86C1" }}>II</div>
           <div>
             <div style={{ fontSize: 14, fontWeight: 600, color: DARK }}>{t("hubSection2")}</div>
-            <div style={{ fontSize: 12, color: MUTED }}>{t("hubSection2Desc")}</div>
+            <div style={{ fontSize: 13, color: MUTED }}>{t("hubSection2Desc")}</div>
           </div>
         </div>
         <div style={{ display: "flex", flexDirection: "column", gap: 12, marginBottom: 12, paddingLeft: 20, borderLeft: `2px solid ${"#2E86C1"}22` }}>
@@ -192,7 +192,7 @@ function CourseHub({ onNavigate, user, onLogin, onLogout }) {
 
       {/* FOOTER */}
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG }}>
-        <p style={{ fontSize: 13, color: "#B0AFAA", lineHeight: 1.8 }}>{t("hubFooter")}</p>
+        <p style={{ fontSize: 14, color: "#B0AFAA", lineHeight: 1.8 }}>{t("hubFooter")}</p>
         <div style={{ marginTop: 12, fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: 14, color: TEAL, fontWeight: 600 }}>統合分析 101</div>
       </footer>
     </div>
@@ -232,19 +232,19 @@ function CourseCard({ course, t, onNavigate }) {
         </div>
         <div style={{ flex: 1 }}>
           <div style={{ display: "flex", alignItems: "center", gap: 8, marginBottom: 4 }}>
-            <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase", color: course.color }}>
+            <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase", color: course.color }}>
               {label}
             </span>
             {!available && (
-              <span style={{ fontSize: 10, fontWeight: 600, color: MUTED, background: "#F1F0EC", padding: "2px 8px", borderRadius: 4 }}>
+              <span style={{ fontSize: 13, fontWeight: 600, color: MUTED, background: "#F1F0EC", padding: "2px 8px", borderRadius: 4 }}>
                 {t("hubComingSoon")}
               </span>
             )}
           </div>
           <h3 style={{ fontSize: 16, fontWeight: 600, color: DARK, marginBottom: 4, lineHeight: 1.3 }}>{t(course.titleKey)}</h3>
-          <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.5 }}>{t(course.descKey)}</p>
+          <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.5 }}>{t(course.descKey)}</p>
           {available && (
-            <div style={{ marginTop: 8, fontSize: 12, color: course.color, fontWeight: 500 }}>
+            <div style={{ marginTop: 8, fontSize: 13, color: course.color, fontWeight: 500 }}>
               🎮 {t(course.gameKey)}
             </div>
           )}
@@ -287,7 +287,7 @@ function CheckpointCard({ emoji, titleKey, descKey, color, t, onClick }) {
         </div>
         <div style={{ flex: 1 }}>
           <h3 style={{ fontSize: 15, fontWeight: 600, color, marginBottom: 2, lineHeight: 1.3 }}>{t(titleKey)}</h3>
-          <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.5 }}>{t(descKey)}</p>
+          <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.5 }}>{t(descKey)}</p>
         </div>
         <div style={{ fontSize: 16, color: hovered ? color : "#C0BFB9", transition: "color 0.3s", flexShrink: 0 }}>→</div>
       </div>

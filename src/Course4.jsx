@@ -36,7 +36,7 @@ function SectionLabel({ text }) {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
       <div style={{ width: 24, height: 2, background: BLUE, borderRadius: 1 }} />
-      <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: BLUE }}>{text}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: BLUE }}>{text}</span>
     </div>
   );
 }
@@ -99,7 +99,7 @@ function EffectSizeCards({ lang }) {
     },
     {
       key: "smd", icon: "📐",
-      en: "SMD (Cohen's d)", zh: "標準化均差 (SMD)",
+      en: "SMD (Cohen's d)", zh: "標準化平均差 (SMD)",
       tagEn: "Continuous, different scales", tagZh: "連續性、不同量表",
       descEn: <>Standardizes the mean difference in SD units.<br />Needed when studies use different scales for the same concept.</>,
       descZh: <>將均差標準化為 SD 倍數。<br />當不同研究用不同量表測量同一概念時使用。</>,
@@ -112,7 +112,7 @@ function EffectSizeCards({ lang }) {
   ];
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 16 }}>
       {cards.map((c) => {
         const isActive = active === c.key;
         return (
@@ -125,7 +125,7 @@ function EffectSizeCards({ lang }) {
             }}>
             <div style={{ fontSize: 32, marginBottom: 10 }}>{c.icon}</div>
             <h4 style={{ fontSize: 18, fontWeight: 700, color: isActive ? BLUE : DARK, marginBottom: 6, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{c[lang]}</h4>
-            <div style={{ display: "inline-block", fontSize: 12, fontWeight: 600, padding: "3px 10px", borderRadius: 6, background: `${BLUE}0D`, color: BLUE, marginBottom: 12, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+            <div style={{ display: "inline-block", fontSize: 13, fontWeight: 600, padding: "3px 10px", borderRadius: 6, background: `${BLUE}0D`, color: BLUE, marginBottom: 12, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
               {lang === "zh" ? c.tagZh : c.tagEn}
             </div>
             {isActive && (
@@ -139,7 +139,7 @@ function EffectSizeCards({ lang }) {
                 <div style={{ fontSize: 14, color: GREEN, lineHeight: 1.6, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
                   💊 {lang === "zh" ? c.exZh : c.exEn}
                 </div>
-                <div style={{ fontSize: 13, color: MUTED, marginTop: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+                <div style={{ fontSize: 14, color: MUTED, marginTop: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
                   {lang === "zh" ? `無效線：${c.nullVal}` : `Line of no effect: ${c.nullVal}`}
                 </div>
               </div>
@@ -177,18 +177,18 @@ function WeightingDemo({ lang }) {
       <h3 style={{ fontSize: 18, fontWeight: 600, color: DARK, marginBottom: 6, textAlign: "center" }}>
         {lang === "zh" ? "⚖ 反變異數加權 (Inverse-Variance Weighting) 示範" : "⚖ Inverse-Variance Weighting Demo"}
       </h3>
-      <p style={{ fontSize: 13, color: MUTED, textAlign: "center", marginBottom: 20 }}>
+      <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 20 }}>
         {lang === "zh" ? "看看加權如何改變合併結果" : "See how weighting changes the pooled result"}
       </p>
 
       {/* Toggle */}
       <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 24 }}>
         <button onClick={() => setShowWeighted(true)}
-          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${showWeighted ? BLUE : LIGHT_BORDER}`, background: showWeighted ? `${BLUE}0D` : "transparent", color: showWeighted ? BLUE : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
+          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${showWeighted ? BLUE : LIGHT_BORDER}`, background: showWeighted ? `${BLUE}0D` : "transparent", color: showWeighted ? BLUE : MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
           {lang === "zh" ? "加權平均" : "Weighted Average"}
         </button>
         <button onClick={() => setShowWeighted(false)}
-          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${!showWeighted ? CORAL : LIGHT_BORDER}`, background: !showWeighted ? `${CORAL}0D` : "transparent", color: !showWeighted ? CORAL : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
+          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${!showWeighted ? CORAL : LIGHT_BORDER}`, background: !showWeighted ? `${CORAL}0D` : "transparent", color: !showWeighted ? CORAL : MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
           {lang === "zh" ? "簡單平均" : "Simple Average"}
         </button>
       </div>
@@ -200,7 +200,7 @@ function WeightingDemo({ lang }) {
           const sqSize = Math.max(12, Math.sqrt(parseFloat(weight)) * 8);
           return (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 12 }}>
-              <div style={{ width: 140, fontSize: 12, fontWeight: 500, color: DARK, textAlign: "right" }}>{s.label}</div>
+              <div style={{ width: 140, fontSize: 13, fontWeight: 500, color: DARK, textAlign: "right" }}>{s.label}</div>
               <div style={{ flex: 1, position: "relative", height: 40, display: "flex", alignItems: "center" }}>
                 <div style={{ position: "absolute", left: 0, right: 0, height: 1, background: LIGHT_BORDER }} />
                 {/* CI line */}
@@ -208,13 +208,13 @@ function WeightingDemo({ lang }) {
                 {/* Square */}
                 <div style={{ position: "absolute", left: `${(s.es + 0.5) / 2 * 100}%`, transform: "translate(-50%, -50%)", top: "50%", width: sqSize, height: sqSize, background: BLUE, borderRadius: 2, transition: "all 0.4s" }} />
               </div>
-              <div style={{ width: 60, fontSize: 12, color: MUTED, textAlign: "left" }}>{weight}%</div>
+              <div style={{ width: 60, fontSize: 13, color: MUTED, textAlign: "left" }}>{weight}%</div>
             </div>
           );
         })}
         {/* Pooled */}
         <div style={{ display: "flex", alignItems: "center", gap: 12, paddingTop: 8, borderTop: `1px dashed ${LIGHT_BORDER}` }}>
-          <div style={{ width: 140, fontSize: 12, fontWeight: 700, color: BLUE, textAlign: "right" }}>
+          <div style={{ width: 140, fontSize: 13, fontWeight: 700, color: BLUE, textAlign: "right" }}>
             {lang === "zh" ? "合併效應" : "Pooled Effect"}
           </div>
           <div style={{ flex: 1, position: "relative", height: 30, display: "flex", alignItems: "center" }}>
@@ -225,11 +225,11 @@ function WeightingDemo({ lang }) {
               width: 14, height: 14, background: BLUE, transition: "all 0.5s ease",
             }} />
           </div>
-          <div style={{ width: 60, fontSize: 13, fontWeight: 700, color: BLUE, textAlign: "left" }}>{pooled.toFixed(2)}</div>
+          <div style={{ width: 60, fontSize: 14, fontWeight: 700, color: BLUE, textAlign: "left" }}>{pooled.toFixed(2)}</div>
         </div>
       </div>
 
-      <div style={{ background: `${BLUE}08`, borderRadius: 10, padding: "12px 16px", fontSize: 13, color: BLUE, lineHeight: 1.6 }}>
+      <div style={{ background: `${BLUE}08`, borderRadius: 10, padding: "12px 16px", fontSize: 14, color: BLUE, lineHeight: 1.6 }}>
         {showWeighted
           ? (lang === "zh"
             ? `🗳 大型研究 (n=3000) 獲得 ${pct2}% 的權重，主導了合併結果（更接近 0.30）。小型研究 (n=30) 只有 ${pct1}%。`
@@ -248,18 +248,35 @@ function WeightingDemo({ lang }) {
 function FixedRandomToggle({ lang }) {
   const [model, setModel] = useState("random"); // "fixed" | "random"
 
-  // Simulated 5-study data under each model
-  const studies = [
-    { label: "Chen 2020", fe: { es: 0.35, lo: 0.10, hi: 0.60, w: 28 }, re: { es: 0.35, lo: 0.05, hi: 0.65, w: 22 } },
-    { label: "Patel 2021", fe: { es: 0.50, lo: 0.20, hi: 0.80, w: 18 }, re: { es: 0.50, lo: 0.15, hi: 0.85, w: 19 } },
-    { label: "Kim 2019",   fe: { es: 0.15, lo: -0.15, hi: 0.45, w: 22 }, re: { es: 0.15, lo: -0.20, hi: 0.50, w: 21 } },
-    { label: "Jones 2022", fe: { es: 0.60, lo: 0.25, hi: 0.95, w: 12 }, re: { es: 0.60, lo: 0.20, hi: 1.00, w: 18 } },
-    { label: "Liu 2020",   fe: { es: 0.25, lo: 0.05, hi: 0.45, w: 20 }, re: { es: 0.25, lo: -0.00, hi: 0.50, w: 20 } },
+  // Simulated 5-study data. A study's own estimate and CI are the same under both
+  // models; only the weights and the pooled result change (DerSimonian-Laird tau²).
+  const raw = [
+    { label: "Chen 2020",  es: 0.35, se: 0.13 },
+    { label: "Patel 2021", es: 0.50, se: 0.15 },
+    { label: "Kim 2019",   es: 0.05, se: 0.15 },
+    { label: "Jones 2022", es: 0.70, se: 0.18 },
+    { label: "Liu 2020",   es: 0.20, se: 0.08 },
   ];
-  const pooled = { fixed: { es: 0.33, lo: 0.20, hi: 0.46 }, random: { es: 0.37, lo: 0.15, hi: 0.59 } };
+  const sum = (arr) => arr.reduce((x, y) => x + y, 0);
+  const pool = (tau2) => {
+    const w = raw.map((r) => 1 / (r.se ** 2 + tau2));
+    const total = sum(w);
+    const es = sum(raw.map((r, i) => w[i] * r.es)) / total;
+    const half = 1.96 / Math.sqrt(total);
+    return { w, total, es, lo: es - half, hi: es + half };
+  };
+  const feFit = pool(0);
+  const q = sum(raw.map((r, i) => feFit.w[i] * (r.es - feFit.es) ** 2));
+  const c = feFit.total - sum(feFit.w.map((x) => x ** 2)) / feFit.total;
+  const tau2 = Math.max(0, (q - (raw.length - 1)) / c);
+  const pooled = { fixed: feFit, random: pool(tau2) };
   const p = pooled[model];
+  const studies = raw.map((r, i) => ({
+    label: r.label, es: r.es, lo: r.es - 1.96 * r.se, hi: r.es + 1.96 * r.se, w: (100 * p.w[i]) / p.total,
+  }));
+  const ciText = (m) => `${pooled[m].lo.toFixed(2)}–${pooled[m].hi.toFixed(2)}`;
 
-  const scaleX = (val) => 50 + val * 40; // maps effect size to % position
+  const scaleX = (val) => 22 + val * 65; // maps effect size to % position
   const nullX = scaleX(0);
 
   return (
@@ -267,47 +284,50 @@ function FixedRandomToggle({ lang }) {
       <h3 style={{ fontSize: 18, fontWeight: 600, color: DARK, marginBottom: 6, textAlign: "center" }}>
         {lang === "zh" ? "🔄 固定效應 vs 隨機效應" : "🔄 Fixed vs Random Effects"}
       </h3>
-      <p style={{ fontSize: 13, color: MUTED, textAlign: "center", marginBottom: 20 }}>
-        {lang === "zh" ? "切換模型，觀察 CI 的變化" : "Toggle models and watch the CI change"}
+      <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 20 }}>
+        {lang === "zh" ? "切換模型，看權重和合併結果的 CI 怎麼變（各研究自己的 CI 不會變）" : "Switch models and watch the weights and the pooled CI change (each study's own CI stays the same)"}
       </p>
 
       <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 24 }}>
         <button onClick={() => setModel("fixed")}
-          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${model === "fixed" ? BLUE : LIGHT_BORDER}`, background: model === "fixed" ? `${BLUE}0D` : "transparent", color: model === "fixed" ? BLUE : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
+          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${model === "fixed" ? BLUE : LIGHT_BORDER}`, background: model === "fixed" ? `${BLUE}0D` : "transparent", color: model === "fixed" ? BLUE : MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
           {lang === "zh" ? "固定效應" : "Fixed Effect"}
         </button>
         <button onClick={() => setModel("random")}
-          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${model === "random" ? CORAL : LIGHT_BORDER}`, background: model === "random" ? `${CORAL}0D` : "transparent", color: model === "random" ? CORAL : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
+          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${model === "random" ? CORAL : LIGHT_BORDER}`, background: model === "random" ? `${CORAL}0D` : "transparent", color: model === "random" ? CORAL : MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
           {lang === "zh" ? "隨機效應" : "Random Effects"}
         </button>
       </div>
 
       {/* Mini forest plot */}
-      <div style={{ position: "relative", paddingTop: 8 }}>
+      <div style={{ position: "relative", paddingTop: 16 }}>
         {/* Null line */}
-        <div style={{ position: "absolute", left: `${nullX}%`, top: 0, bottom: 0, width: 1, background: `${MUTED}44`, zIndex: 0 }} />
-        <div style={{ position: "absolute", left: `${nullX}%`, top: -2, transform: "translateX(-50%)", fontSize: 10, color: MUTED }}>0</div>
+        {/* Same left/right insets as the study rows, so 0 lines up with the data */}
+        <div style={{ position: "absolute", left: 100, right: 60, top: 0, bottom: 0, pointerEvents: "none" }}>
+          <div style={{ position: "absolute", left: `${nullX}%`, top: 14, bottom: 0, width: 1, background: `${MUTED}66` }} />
+          <div style={{ position: "absolute", left: `${nullX}%`, top: -8, transform: "translateX(-50%)", fontSize: 14, color: MUTED }}>0</div>
+        </div>
 
         {studies.map((s, i) => {
-          const d = s[model === "fixed" ? "fe" : "re"];
-          const sqSize = Math.max(10, Math.sqrt(d.w) * 3.2);
+          const d = s;
+          const sqSize = Math.max(8, Math.sqrt(d.w) * 3);
           return (
             <div key={i} style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10, height: 28 }}>
-              <div style={{ width: 90, fontSize: 12, fontWeight: 500, color: DARK, textAlign: "right" }}>{s.label}</div>
+              <div style={{ width: 90, fontSize: 13, fontWeight: 500, color: DARK, textAlign: "right" }}>{s.label}</div>
               <div style={{ flex: 1, position: "relative", height: 28 }}>
                 {/* CI line */}
                 <div style={{ position: "absolute", left: `${scaleX(d.lo)}%`, width: `${scaleX(d.hi) - scaleX(d.lo)}%`, top: "50%", height: 2, background: model === "fixed" ? BLUE : CORAL, borderRadius: 1, transform: "translateY(-50%)", transition: "all 0.4s" }} />
                 {/* Square */}
                 <div style={{ position: "absolute", left: `${scaleX(d.es)}%`, top: "50%", transform: "translate(-50%, -50%)", width: sqSize, height: sqSize, background: model === "fixed" ? BLUE : CORAL, borderRadius: 2, transition: "all 0.4s" }} />
               </div>
-              <div style={{ width: 50, fontSize: 11, color: MUTED, textAlign: "left" }}>{d.w}%</div>
+              <div style={{ width: 50, fontSize: 13, color: MUTED, textAlign: "left" }}>{d.w.toFixed(1)}%</div>
             </div>
           );
         })}
 
         {/* Pooled diamond row */}
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginTop: 6, paddingTop: 10, borderTop: `1px dashed ${LIGHT_BORDER}`, height: 32 }}>
-          <div style={{ width: 90, fontSize: 12, fontWeight: 700, color: model === "fixed" ? BLUE : CORAL, textAlign: "right" }}>
+          <div style={{ width: 90, fontSize: 13, fontWeight: 700, color: model === "fixed" ? BLUE : CORAL, textAlign: "right" }}>
             {lang === "zh" ? "合併效應" : "Pooled"}
           </div>
           <div style={{ flex: 1, position: "relative", height: 28 }}>
@@ -318,21 +338,21 @@ function FixedRandomToggle({ lang }) {
               </svg>
             </div>
           </div>
-          <div style={{ width: 50, fontSize: 12, fontWeight: 700, color: model === "fixed" ? BLUE : CORAL, textAlign: "left" }}>
+          <div style={{ width: 50, fontSize: 13, fontWeight: 700, color: model === "fixed" ? BLUE : CORAL, textAlign: "left" }}>
             {p.es.toFixed(2)}
           </div>
         </div>
       </div>
 
       {/* Explanation */}
-      <div style={{ background: model === "fixed" ? `${BLUE}08` : `${CORAL}08`, borderRadius: 10, padding: "12px 16px", marginTop: 20, fontSize: 13, lineHeight: 1.6, color: model === "fixed" ? BLUE : CORAL, transition: "all 0.3s" }}>
+      <div style={{ background: model === "fixed" ? `${BLUE}08` : `${CORAL}08`, borderRadius: 10, padding: "12px 16px", marginTop: 20, fontSize: 14, lineHeight: 1.6, color: model === "fixed" ? BLUE : CORAL, transition: "all 0.3s" }}>
         {model === "fixed"
           ? (lang === "zh"
-            ? "固定效應：假設所有研究測量同一個真實效應。CI 較窄 (0.20–0.46)。大型研究主導權重。"
-            : "Fixed effect: assumes one true effect across all studies. CI is narrower (0.20–0.46). Large studies dominate weights.")
+            ? `固定效應：假設所有研究測量同一個真實效應。合併 CI 較窄（${ciText("fixed")}），精確度最高的研究主導權重。`
+            : `Fixed effect: assumes one true effect across all studies. The pooled CI is narrower (${ciText("fixed")}) and the most precise study dominates the weights.`)
           : (lang === "zh"
-            ? "隨機效應：假設真實效應在不同研究間有所不同。CI 較寬 (0.15–0.59)，反映研究間的額外不確定性。小型研究獲得相對更多權重。"
-            : "Random effects: assumes true effects vary across studies. CI is wider (0.15–0.59), reflecting additional between-study uncertainty. Small studies get relatively more weight.")
+            ? `隨機效應：假設真實效應在不同研究間有所不同。合併 CI 較寬（${ciText("random")}），反映研究間的額外不確定性；小型研究分到的權重變多。`
+            : `Random effects: assumes true effects vary across studies. The pooled CI is wider (${ciText("random")}), reflecting between-study uncertainty, and small studies get relatively more weight.`)
         }
       </div>
     </div>
@@ -382,21 +402,21 @@ function ForestPlotAnatomy({ lang }) {
         {activeTooltip ? (
           <>
             <div style={{ fontSize: 14, fontWeight: 600, color: BLUE, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", marginBottom: 4 }}>{explanations[activeTooltip].title[lang]}</div>
-            <div style={{ fontSize: 13.5, lineHeight: 1.6, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{explanations[activeTooltip].text[lang]}</div>
+            <div style={{ fontSize: 14, lineHeight: 1.6, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{explanations[activeTooltip].text[lang]}</div>
           </>
         ) : (
-          <div style={{ fontSize: 13, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", textAlign: "center", paddingTop: 8 }}>
+          <div style={{ fontSize: 14, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", textAlign: "center", paddingTop: 8 }}>
             {lang === "zh" ? "👆 點擊圖中的各元素查看說明" : "👆 Click on elements in the plot to learn more"}
           </div>
         )}
       </div>
-      <div style={{ display: "flex", justifyContent: "space-between", marginLeft: 120, marginRight: 8, marginBottom: 6, fontSize: 10, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+      <div style={{ display: "flex", justifyContent: "space-between", marginLeft: 120, marginRight: 8, marginBottom: 6, fontSize: 13, color: "#B0AFAA", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
         <span>{lang === "zh" ? "← 有利治療" : "← Favors treatment"}</span><span>{lang === "zh" ? "有利對照 →" : "Favors control →"}</span>
       </div>
       <div style={{ position: "relative" }}>
         {studies.map((s, i) => (
           <div key={i} style={{ display: "flex", alignItems: "center", height: 40, padding: "0 4px" }}>
-            <div style={{ width: 116, fontSize: 13, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{s.name}</div>
+            <div style={{ width: 116, fontSize: 14, color: MUTED, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{s.name}</div>
             <div style={{ flex: 1, position: "relative", height: "100%" }}>
               <div onClick={() => setActiveTooltip(activeTooltip === "center" ? null : "center")} style={{ position: "absolute", left: `${toX(1)}%`, top: 0, bottom: 0, width: 0, borderLeft: activeTooltip === "center" ? `2px solid ${CORAL}` : "1px dashed #CCC", cursor: "pointer", zIndex: 5, padding: "0 5px", borderLeftClip: "content-box", transition: "all 0.3s" }} />
               <div onClick={() => setActiveTooltip(activeTooltip === "line" ? null : "line")} style={{ position: "absolute", left: `${toX(s.ci[0])}%`, width: `${toX(s.ci[1]) - toX(s.ci[0])}%`, top: "50%", height: activeTooltip === "line" ? 3 : 2, background: activeTooltip === "line" ? CORAL : BLUE, transform: "translateY(-50%)", cursor: "pointer", transition: "all 0.3s", borderRadius: 1 }} />
@@ -405,7 +425,7 @@ function ForestPlotAnatomy({ lang }) {
           </div>
         ))}
         <div style={{ display: "flex", alignItems: "center", height: 44, marginTop: 4, borderTop: `1px solid ${LIGHT_BORDER}`, paddingTop: 8 }}>
-          <div style={{ width: 116, fontSize: 13, fontWeight: 700, color: BLUE, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{lang === "zh" ? "合併" : "Pooled"}</div>
+          <div style={{ width: 116, fontSize: 14, fontWeight: 700, color: BLUE, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{lang === "zh" ? "合併" : "Pooled"}</div>
           <div style={{ flex: 1, position: "relative", height: "100%" }}>
             <div style={{ position: "absolute", left: `${toX(1)}%`, top: 0, bottom: 0, width: 0, borderLeft: "1px dashed #CCC" }} />
             <svg onClick={() => setActiveTooltip(activeTooltip === "diamond" ? null : "diamond")} style={{ position: "absolute", left: `${toX(pooled.ci[0])}%`, top: "50%", width: `${toX(pooled.ci[1]) - toX(pooled.ci[0])}%`, height: 22, transform: "translateY(-50%)", overflow: "visible", cursor: "pointer" }} viewBox="0 0 100 22" preserveAspectRatio="none">
@@ -415,7 +435,7 @@ function ForestPlotAnatomy({ lang }) {
         </div>
       </div>
       <div style={{ position: "relative", marginLeft: 120, marginRight: 8, marginTop: 10, height: 16 }}>
-        {[0.3, 0.5, 0.7, 1.0, 1.3, 1.6].map((v) => <span key={v} style={{ position: "absolute", left: `${toX(v)}%`, transform: "translateX(-50%)", fontSize: 10, color: "#C0BFB9", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{v === 1.0 ? "1" : v.toFixed(1)}</span>)}
+        {[0.3, 0.5, 0.7, 1.0, 1.3, 1.6].map((v) => <span key={v} style={{ position: "absolute", left: `${toX(v)}%`, transform: "translateX(-50%)", fontSize: 13, color: "#C0BFB9", fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>{v === 1.0 ? "1" : v.toFixed(1)}</span>)}
       </div>
     </div>
   );
@@ -490,7 +510,7 @@ function ForestPlotExercise({ lang }) {
       </div>
 
       <h4 style={{ fontSize: 15, fontWeight: 700, color: DARK, marginBottom: 8 }}>{current[lang === "zh" ? "titleZh" : "titleEn"]}</h4>
-      <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.6, marginBottom: 16, background: "#F8F7F4", borderRadius: 10, padding: "12px 16px" }}>
+      <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.6, marginBottom: 16, background: "#F8F7F4", borderRadius: 10, padding: "12px 16px" }}>
         {current[lang === "zh" ? "descZh" : "descEn"]}
       </p>
       <p style={{ fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 12 }}>
@@ -511,7 +531,7 @@ function ForestPlotExercise({ lang }) {
               disabled={showResult}
               style={{
                 background: bg, border: `1.5px solid ${border}`, borderRadius: 10,
-                padding: "12px 16px", textAlign: "left", fontSize: 13, fontWeight: 500,
+                padding: "12px 16px", textAlign: "left", fontSize: 14, fontWeight: 500,
                 color, cursor: showResult ? "default" : "pointer", transition: "all 0.2s",
               }}>
               {opt}
@@ -522,7 +542,7 @@ function ForestPlotExercise({ lang }) {
 
       {showResult && (
         <div style={{ background: selectedAnswer === current.correct ? "#E6F5F0" : "#FDEEEB", borderRadius: 10, padding: "12px 16px", marginBottom: 16, animation: "fadeInCard 0.3s ease-out" }}>
-          <p style={{ fontSize: 13, lineHeight: 1.6, color: selectedAnswer === current.correct ? "#2A7A5A" : RED }}>
+          <p style={{ fontSize: 14, lineHeight: 1.6, color: selectedAnswer === current.correct ? "#2A7A5A" : RED }}>
             {selectedAnswer === current.correct ? "✅ " : "❌ "}{current[lang === "zh" ? "expZh" : "expEn"]}
           </p>
         </div>
@@ -604,7 +624,7 @@ function CommonPitfalls({ lang }) {
   ];
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 16 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 16 }}>
       {pitfalls.map((p, i) => {
         const isActive = active === i;
         return (
@@ -689,7 +709,7 @@ export default function Course4({ onNavigate, user, onLogin, onLogout }) {
         padding: "20px 16px 20px 20px",
         display: "flex", flexDirection: "column", gap: 2,
       }}>
-        <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: BLUE, marginBottom: 10 }}>
+        <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: BLUE, marginBottom: 10 }}>
           {lang === "zh" ? "課程大綱" : "Contents"}
         </div>
         {catalogItems.map((item) => {
@@ -701,8 +721,8 @@ export default function Course4({ onNavigate, user, onLogin, onLogout }) {
               padding: "8px 10px", borderRadius: 8, transition: "all 0.25s",
               borderLeft: `2.5px solid ${isActive ? BLUE : "transparent"}`,
             }}>
-              <span style={{ fontSize: 11, fontWeight: 700, color: isActive ? BLUE : "#C0BFB9", minWidth: 16, textAlign: "right", transition: "color 0.25s" }}>{item.num}</span>
-              <span style={{ fontSize: 12.5, fontWeight: isActive ? 600 : 400, color: isActive ? DARK : MUTED, textAlign: "left", lineHeight: 1.35, transition: "all 0.25s" }}>{item.label}</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: isActive ? BLUE : "#C0BFB9", minWidth: 16, textAlign: "right", transition: "color 0.25s" }}>{item.num}</span>
+              <span style={{ fontSize: 13, fontWeight: isActive ? 600 : 400, color: isActive ? DARK : MUTED, textAlign: "left", lineHeight: 1.35, transition: "all 0.25s" }}>{item.label}</span>
             </button>
           );
         })}
@@ -724,7 +744,7 @@ export default function Course4({ onNavigate, user, onLogin, onLogout }) {
       <section id="hero" style={{ paddingTop: 90, paddingBottom: 48, textAlign: "center", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, opacity: 0.15, backgroundImage: `radial-gradient(circle, ${BLUE}55 0.8px, transparent 0.8px)`, backgroundSize: "28px 28px", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, padding: "0 24px", maxWidth: 680, margin: "0 auto" }}>
-          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${BLUE}0D`, border: `1px solid ${BLUE}22`, fontSize: 12, color: BLUE, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>{t("c4Label")}</div>
+          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${BLUE}0D`, border: `1px solid ${BLUE}22`, fontSize: 13, color: BLUE, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>{t("c4Label")}</div>
           <h1 style={{ fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: "clamp(28px, 5vw, 48px)", fontWeight: 900, lineHeight: 1.15, marginBottom: 16, color: DARK }}>
             {t("c4Title")}
           </h1>
@@ -845,22 +865,22 @@ export default function Course4({ onNavigate, user, onLogin, onLogout }) {
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>
         {onNavigate && (
           <div style={{ marginBottom: 24, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-            <button onClick={() => onNavigate("course3")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("course3")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "← 回到 Course 3" : "← Back to Course 3"}
             </button>
-            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "課程總覽" : "Course Hub"}
             </button>
-            <button onClick={() => onNavigate("course5")} style={{ ...btnPrimary, padding: "10px 22px", fontSize: 13 }}>
-              {lang === "zh" ? "Course 5：異質性與發表偏倚 →" : "Course 5: Heterogeneity →"}
+            <button onClick={() => onNavigate("course5")} style={{ ...btnPrimary, padding: "10px 22px", fontSize: 14 }}>
+              {lang === "zh" ? "Course 5：異質性與發表偏差 →" : "Course 5: Heterogeneity →"}
             </button>
           </div>
         )}
-        <p style={{ fontSize: 13, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c4Label")}: {t("c4Subtitle")}</p>
+        <p style={{ fontSize: 14, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c4Label")}: {t("c4Subtitle")}</p>
         <div style={{ marginTop: 12, fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: 14, color: TEAL, fontWeight: 600 }}>統合分析 101</div>
       </footer>
     </div>

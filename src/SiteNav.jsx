@@ -34,7 +34,7 @@ function CourseDropdown({ onNavigate, t, currentCourse }) {
         onClick={() => setOpen(!open)}
         style={{
           background: "none", border: "none", color: open ? TEAL : MUTED,
-          padding: "6px 10px", borderRadius: 8, fontSize: 13,
+          padding: "6px 10px", borderRadius: 8, fontSize: 14,
           cursor: "pointer", fontFamily: FONT,
           fontWeight: 500, transition: "color 0.2s",
           display: "flex", alignItems: "center", gap: 4,
@@ -44,7 +44,7 @@ function CourseDropdown({ onNavigate, t, currentCourse }) {
       >
         {t("navCourses")}
         <span style={{
-          fontSize: 10, transition: "transform 0.2s", display: "inline-block",
+          fontSize: 13, transition: "transform 0.2s", display: "inline-block",
           transform: open ? "rotate(180deg)" : "rotate(0)",
         }}>▼</span>
       </button>
@@ -75,14 +75,14 @@ function CourseDropdown({ onNavigate, t, currentCourse }) {
               >
                 <span style={{ fontSize: 16, width: 24, textAlign: "center" }}>{c.emoji}</span>
                 <div>
-                  <span style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase", color: c.color, fontFamily: FONT }}>
+                  <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase", color: c.color, fontFamily: FONT }}>
                     Course {c.num}
                   </span>
-                  <div style={{ fontSize: 12.5, fontWeight: isActive ? 600 : 400, color: isActive ? DARK : MUTED, lineHeight: 1.3, fontFamily: FONT }}>
+                  <div style={{ fontSize: 13, fontWeight: isActive ? 600 : 400, color: isActive ? DARK : MUTED, lineHeight: 1.3, fontFamily: FONT }}>
                     {t(c.titleKey)}
                   </div>
                 </div>
-                {isActive && <span style={{ marginLeft: "auto", fontSize: 11, color: c.color }}>●</span>}
+                {isActive && <span style={{ marginLeft: "auto", fontSize: 13, color: c.color }}>●</span>}
               </button>
             );
           })}
@@ -94,7 +94,7 @@ function CourseDropdown({ onNavigate, t, currentCourse }) {
               width: "100%", padding: "10px 12px", border: "none",
               background: "transparent", borderRadius: 8, cursor: "pointer",
               transition: "background 0.15s", textAlign: "left",
-              fontSize: 12.5, fontWeight: 500, color: TEAL, fontFamily: FONT,
+              fontSize: 13, fontWeight: 500, color: TEAL, fontFamily: FONT,
             }}
             onMouseEnter={(e) => (e.currentTarget.style.background = "#F8F7F4")}
             onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
@@ -135,8 +135,8 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
         background: "rgba(248,247,244,0.92)", backdropFilter: "blur(16px)",
         borderBottom: `1px solid ${LIGHT_BORDER}`,
       }}>
-        {/* LEFT */}
-        <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
+        {/* LEFT — may shrink, so the menu button always stays on screen */}
+        <div style={{ display: "flex", alignItems: "center", gap: 6, minWidth: 0, flex: "0 1 auto" }}>
           {isInCourse && onNavigate && (
             <button onClick={() => onNavigate("hub")} style={{
               background: "none", border: "none", cursor: "pointer", color: MUTED,
@@ -160,10 +160,11 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
             <>
               <span style={{ color: LIGHT_BORDER, fontSize: 14, margin: "0 2px" }}>/</span>
               <span style={{
-                fontSize: 11, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase",
+                fontSize: 13, fontWeight: 600, letterSpacing: 1, textTransform: "uppercase",
                 color: courseColor || TEAL, background: `${courseColor || TEAL}0D`,
                 padding: "3px 8px", borderRadius: 5, border: `1px solid ${courseColor || TEAL}22`,
                 whiteSpace: "nowrap", fontFamily: FONT,
+                minWidth: 0, overflow: "hidden", textOverflow: "ellipsis",
               }}>{courseLabel}</span>
             </>
           )}
@@ -177,7 +178,7 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
             onClick={() => onNavigate("about")}
             style={{
               background: "none", border: "none", color: MUTED,
-              padding: "6px 10px", borderRadius: 8, fontSize: 13,
+              padding: "6px 10px", borderRadius: 8, fontSize: 14,
               cursor: "pointer", fontFamily: FONT,
               fontWeight: 500, transition: "color 0.2s",
             }}
@@ -197,13 +198,13 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
                 onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
               >
                 <img src={user.user_metadata?.avatar_url || user.user_metadata?.picture} alt="" style={{ width: 26, height: 26, borderRadius: "50%" }} />
-                <span style={{ fontSize: 12, color: DARK, fontWeight: 500, maxWidth: 100, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: FONT }}>
+                <span style={{ fontSize: 13, color: DARK, fontWeight: 500, maxWidth: 100, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: FONT }}>
                   {user.user_metadata?.full_name || user.user_metadata?.name || "User"}
                 </span>
               </div>
               <button onClick={onLogout} style={{
                 background: "none", border: `1px solid ${LIGHT_BORDER}`, color: MUTED,
-                padding: "3px 8px", borderRadius: 6, fontSize: 11, cursor: "pointer", transition: "all 0.2s", fontFamily: FONT,
+                padding: "3px 8px", borderRadius: 6, fontSize: 13, cursor: "pointer", transition: "all 0.2s", fontFamily: FONT,
               }}
                 onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#E8734A"; e.currentTarget.style.color = "#E8734A"; }}
                 onMouseLeave={(e) => { e.currentTarget.style.borderColor = LIGHT_BORDER; e.currentTarget.style.color = MUTED; }}
@@ -212,20 +213,20 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
           ) : (
             <button onClick={onLogin} style={{
               background: TEAL, border: "none", color: "#FFF",
-              padding: "5px 12px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+              padding: "5px 12px", borderRadius: 8, fontSize: 13, fontWeight: 600,
               cursor: "pointer", display: "flex", alignItems: "center", gap: 5,
               transition: "all 0.2s", boxShadow: `0 2px 8px ${TEAL}22`, fontFamily: FONT,
             }}
               onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-1px)")}
               onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
             >
-              <span style={{ fontSize: 13 }}>G</span> {t("navLoginSave")}
+              <span style={{ fontSize: 14 }}>G</span> {t("navLoginSave")}
             </button>
           )}
 
           <button onClick={toggleLang} style={{
             background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, color: TEAL,
-            padding: "5px 12px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+            padding: "5px 12px", borderRadius: 8, fontSize: 13, fontWeight: 600,
             cursor: "pointer", letterSpacing: 0.5, transition: "all 0.2s", marginLeft: 2, fontFamily: FONT,
           }}
             onMouseEnter={(e) => { e.currentTarget.style.background = TEAL; e.currentTarget.style.color = "#FFF"; }}
@@ -252,7 +253,7 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
           padding: "16px 20px", display: "flex", flexDirection: "column", gap: 2, overflowY: "auto",
           fontFamily: FONT,
         }}>
-          <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: TEAL, padding: "8px 4px" }}>
+          <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: TEAL, padding: "8px 4px" }}>
             {t("navCourses")}
           </div>
           {COURSES.map((c) => (
@@ -264,8 +265,8 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
             }}>
               <span style={{ fontSize: 16 }}>{c.emoji}</span>
               <div>
-                <span style={{ fontSize: 10, fontWeight: 600, color: c.color, letterSpacing: 1, textTransform: "uppercase" }}>Course {c.num}</span>
-                <div style={{ fontSize: 13, color: courseId === c.id ? DARK : MUTED }}>{t(c.titleKey)}</div>
+                <span style={{ fontSize: 13, fontWeight: 600, color: c.color, letterSpacing: 1, textTransform: "uppercase" }}>Course {c.num}</span>
+                <div style={{ fontSize: 14, color: courseId === c.id ? DARK : MUTED }}>{t(c.titleKey)}</div>
               </div>
             </button>
           ))}

@@ -541,8 +541,8 @@ export const course1Questions = [
     id: "c1-037", category: 3,
     zh: {
       q: "在統合分析中，如果不同研究用了不同的對照組（有的用安慰劑、有的用積極對照），應該怎麼處理？",
-      opts: ["全部混在一起分析沒關係", "應做次群組分析，分別分析安慰劑對照和積極對照的研究", "只選其中一種對照的研究", "放棄這個統合分析"],
-      exp: "不同對照組會影響效果估計值。分成次群組分析可以避免因混合不同對照而引入偏差。",
+      opts: ["全部混在一起分析沒關係", "應做次族群分析，分別分析安慰劑對照和積極對照的研究", "只選其中一種對照的研究", "放棄這個統合分析"],
+      exp: "不同對照組會影響效果估計值。分成次族群分析可以避免因混合不同對照而引入偏差。",
     },
     en: {
       q: "In a meta-analysis, if studies used different comparators (some placebo, some active), what should you do?",
@@ -802,7 +802,7 @@ export const course1Questions = [
     zh: {
       q: "在統合分析中，將 RCT 和觀察性研究混合分析會有什麼問題？",
       opts: ["沒有問題，資料越多越好", "可能引入偏差，因為觀察性研究的證據等級較低且混雜因子較多", "只會影響計算速度", "觀察性研究的結果一定比 RCT 差"],
-      exp: "RCT 和觀察性研究的證據等級不同，混合分析可能因觀察性研究的混雜因子而引入偏差。通常建議分開分析或做次群組分析。",
+      exp: "RCT 和觀察性研究的證據等級不同，混合分析可能因觀察性研究的混雜因子而引入偏差。通常建議分開分析或做次族群分析。",
     },
     en: {
       q: "What problem arises from mixing RCTs and observational studies in a meta-analysis?",

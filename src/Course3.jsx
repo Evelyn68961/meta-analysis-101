@@ -36,7 +36,7 @@ function SectionLabel({ text }) {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
       <div style={{ width: 24, height: 2, background: GOLD, borderRadius: 1 }} />
-      <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: GOLD }}>{text}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: GOLD }}>{text}</span>
     </div>
   );
 }
@@ -75,12 +75,12 @@ function ExtractionTableDemo({ lang }) {
       <h3 style={{ fontSize: 18, fontWeight: 600, color: DARK, marginBottom: 8, textAlign: "center" }}>
         {lang === "zh" ? "📋 標準化數據擷取表格" : "📋 Standardized Data Extraction Form"}
       </h3>
-      <p style={{ fontSize: 13, color: MUTED, textAlign: "center", marginBottom: 20 }}>
+      <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 20 }}>
         {lang === "zh" ? "點擊每個欄位，看看該填什麼" : "Click each column to see what goes in it"}
       </p>
 
       {/* Column headers */}
-      <div style={{ display: "grid", gridTemplateColumns: "repeat(4, 1fr)", gap: 8, marginBottom: 12 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(110px, 1fr))", gap: 8, marginBottom: 12 }}>
         {columns.map((col) => (
           <button key={col.key} onClick={() => setActiveCol(activeCol === col.key ? null : col.key)}
             style={{
@@ -90,7 +90,7 @@ function ExtractionTableDemo({ lang }) {
               cursor: "pointer", transition: "all 0.2s",
             }}>
             <div style={{ fontSize: 24, marginBottom: 6 }}>{col.icon}</div>
-            <div style={{ fontSize: 12, fontWeight: 600, color: activeCol === col.key ? GOLD : MUTED, lineHeight: 1.35 }}>
+            <div style={{ fontSize: 13, fontWeight: 600, color: activeCol === col.key ? GOLD : MUTED, lineHeight: 1.35 }}>
               {col[lang]}
             </div>
           </button>
@@ -109,14 +109,14 @@ function ExtractionTableDemo({ lang }) {
           return (
             <>
               <div style={{ fontSize: 14, fontWeight: 600, color: GOLD, marginBottom: 6 }}>{col.icon} {col[lang]}</div>
-              <div style={{ fontSize: 13.5, lineHeight: 1.6, color: MUTED, marginBottom: 8 }}>{col.desc[lang]}</div>
-              <div style={{ background: `${GOLD}0D`, borderRadius: 8, padding: "8px 12px", fontSize: 13, color: DARK, fontWeight: 500 }}>
+              <div style={{ fontSize: 14, lineHeight: 1.6, color: MUTED, marginBottom: 8 }}>{col.desc[lang]}</div>
+              <div style={{ background: `${GOLD}0D`, borderRadius: 8, padding: "8px 12px", fontSize: 14, color: DARK, fontWeight: 500 }}>
                 {lang === "zh" ? "範例：" : "Example: "}{col.example[lang]}
               </div>
             </>
           );
         })() : (
-          <div style={{ fontSize: 13, color: "#B0AFAA", textAlign: "center", paddingTop: 12 }}>
+          <div style={{ fontSize: 14, color: "#B0AFAA", textAlign: "center", paddingTop: 12 }}>
             {lang === "zh" ? "👆 點擊上方欄位查看詳細說明" : "👆 Click a column above to see details"}
           </div>
         )}
@@ -131,7 +131,7 @@ function OutcomeTracksDemo({ lang }) {
 
   return (
     <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "28px 20px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginBottom: 16 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 12, marginBottom: 16 }}>
         {/* Dichotomous track */}
         <div onClick={() => setActiveTrack(activeTrack === "dich" ? null : "dich")}
           style={{
@@ -143,7 +143,7 @@ function OutcomeTracksDemo({ lang }) {
           <h4 style={{ fontSize: 14, fontWeight: 700, color: activeTrack === "dich" ? "#2A7A5A" : DARK, marginBottom: 6 }}>
             {lang === "zh" ? "二分類結果" : "Dichotomous"}
           </h4>
-          <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.5 }}>
             {lang === "zh" ? "是/否、死亡/存活" : "Yes/No, Death/Survival"}
           </p>
         </div>
@@ -158,7 +158,7 @@ function OutcomeTracksDemo({ lang }) {
           <h4 style={{ fontSize: 14, fontWeight: 700, color: activeTrack === "cont" ? "#9A7B2E" : DARK, marginBottom: 6 }}>
             {lang === "zh" ? "連續性結果" : "Continuous"}
           </h4>
-          <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.5 }}>
+          <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.5 }}>
             {lang === "zh" ? "均值、分數、測量值" : "Means, scores, measurements"}
           </p>
         </div>
@@ -176,7 +176,7 @@ function OutcomeTracksDemo({ lang }) {
               <div>{lang === "zh" ? "對照組：" : "Control: "}<strong style={{ color: CORAL }}>22</strong> / <strong>100</strong>{lang === "zh" ? "（事件/總人數）" : " (events/total)"}</div>
             </div>
           </div>
-          <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.6 }}>
+          <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.6 }}>
             {lang === "zh" ? "→ 可計算勝算比 (OR)、風險比 (RR)、風險差 (RD)" : "→ Enables calculation of OR, RR, RD"}
           </p>
         </div>
@@ -192,10 +192,10 @@ function OutcomeTracksDemo({ lang }) {
               <div>{lang === "zh" ? "對照組：" : "Control: "}<strong style={{ color: GOLD }}>Mean</strong>, <strong style={{ color: GOLD }}>SD</strong>, <strong>n</strong></div>
             </div>
           </div>
-          <p style={{ fontSize: 12, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
-            {lang === "zh" ? "→ 可計算均數差 (MD) 或標準化均數差 (SMD)" : "→ Enables MD or SMD calculation"}
+          <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>
+            {lang === "zh" ? "→ 可計算平均差 (MD) 或標準化平均差 (SMD)" : "→ Enables MD or SMD calculation"}
           </p>
-          <div style={{ background: `${GOLD}0D`, borderRadius: 8, padding: "8px 12px", fontSize: 12, color: "#9A7B2E" }}>
+          <div style={{ background: `${GOLD}0D`, borderRadius: 8, padding: "8px 12px", fontSize: 13, color: "#9A7B2E" }}>
             💡 {lang === "zh"
               ? "報告中位數/IQR？用 Wan/Luo 公式轉換為均值/SD"
               : "Median/IQR reported? Use Wan/Luo formulas to convert to mean/SD"}
@@ -263,10 +263,10 @@ function ExtractionDrill({ lang }) {
           const isCorrect = pickedOpt?.correct;
           return (
             <div key={study.id} style={{ background: "#FAFAF7", borderRadius: 14, padding: "18px", border: `1px solid ${LIGHT_BORDER}` }}>
-              <div style={{ fontSize: 12, fontWeight: 600, color: GOLD, marginBottom: 8 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: GOLD, marginBottom: 8 }}>
                 {lang === "zh" ? study.typeZh : study.typeEn}
               </div>
-              <p style={{ fontSize: 13, lineHeight: 1.65, color: DARK, marginBottom: 14 }}>
+              <p style={{ fontSize: 14, lineHeight: 1.65, color: DARK, marginBottom: 14 }}>
                 {lang === "zh" ? study.scenarioZh : study.scenarioEn}
               </p>
               <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -276,7 +276,7 @@ function ExtractionDrill({ lang }) {
                   return (
                     <button key={oi} onClick={() => handleAnswer(study.id, oi)}
                       style={{
-                        textAlign: "left", padding: "10px 14px", borderRadius: 10, fontSize: 13, fontWeight: 500,
+                        textAlign: "left", padding: "10px 14px", borderRadius: 10, fontSize: 14, fontWeight: 500,
                         background: revealed ? (opt.correct ? "#E6F5F0" : "#FDEEEB") : isThis ? `${GOLD}12` : "white",
                         border: `1.5px solid ${revealed ? (opt.correct ? GREEN + "66" : RED + "66") : isThis ? GOLD : LIGHT_BORDER}`,
                         color: DARK, cursor: showResults ? "default" : "pointer", transition: "all 0.2s",
@@ -287,7 +287,7 @@ function ExtractionDrill({ lang }) {
                 })}
               </div>
               {showResults && pickedOpt && (
-                <p style={{ fontSize: 13, lineHeight: 1.6, color: isCorrect ? "#2A7A5A" : "#B83A20", marginTop: 10, animation: "fadeInTrack 0.3s ease-out" }}>
+                <p style={{ fontSize: 14, lineHeight: 1.6, color: isCorrect ? "#2A7A5A" : "#B83A20", marginTop: 10, animation: "fadeInTrack 0.3s ease-out" }}>
                   {lang === "zh" ? pickedOpt.expZh : pickedOpt.expEn}
                 </p>
               )}
@@ -308,7 +308,7 @@ function ExtractionDrill({ lang }) {
               {score}/{studies.length} {lang === "zh" ? "正確" : "correct"} {score === studies.length ? "🎉" : "📚"}
             </span>
             <button onClick={() => { setAnswers({}); setShowResults(false); }}
-              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
+              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: "pointer" }}>
               {lang === "zh" ? "重試" : "Try Again"}
             </button>
           </div>
@@ -326,13 +326,13 @@ function RateThisStudy({ lang }) {
       correct: 1, expZh: "電腦隨機化良好，但分配隱藏不清楚引起疑慮。", expEn: "Computer randomization is good, but unclear allocation concealment raises concerns." },
     { key: "deviate", zh: "偏離預期介入措施", en: "Deviations from Intended Interventions", icon: "↔",
       infoZh: "雙盲設計，患者和研究者都不知道分組。退出率兩組相似（5% vs 6%）。", infoEn: "Double-blind design. Patients and investigators blinded. Dropout similar (5% vs 6%).",
-      correct: 0, expZh: "雙盲且退出率平衡——低偏倚風險。", expEn: "Double-blind with balanced dropout — low risk of bias." },
+      correct: 0, expZh: "雙盲且退出率平衡——低偏誤風險。", expEn: "Double-blind with balanced dropout — low risk of bias." },
     { key: "missing", zh: "缺失結果數據", en: "Missing Outcome Data", icon: "❓",
       infoZh: "研究完成率為 89%，僅分析完成試驗的受試者（completer analysis），未採用意向治療分析（ITT）。", infoEn: "89% completion rate. Used completer analysis, no ITT analysis performed.",
       correct: 2, expZh: "11% 的資料缺失且未採用 ITT 分析——屬高風險。未完成試驗的受試者，結果可能與完成者不同。", expEn: "11% missing without ITT — high risk. Dropouts may have had different outcomes." },
     { key: "measure", zh: "結果測量", en: "Outcome Measurement", icon: "📏",
       infoZh: "主要結果為實驗室檢驗值（HbA1c），由中央實驗室統一分析。", infoEn: "Primary outcome was lab value (HbA1c), analyzed by a central laboratory.",
-      correct: 0, expZh: "客觀指標由中央實驗室測量——低偏倚風險。", expEn: "Objective measure from central lab — low risk of bias." },
+      correct: 0, expZh: "客觀指標由中央實驗室測量——低偏誤風險。", expEn: "Objective measure from central lab — low risk of bias." },
     { key: "select", zh: "選擇性結果報告", en: "Selection of Reported Result", icon: "📝",
       infoZh: "試驗已預先註冊，但預先指定的次要結果之一（低血糖事件）在論文中未報告。", infoEn: "Trial was pre-registered, but one pre-specified secondary outcome (hypoglycemic events) was not reported in the paper.",
       correct: 1, expZh: "預先註冊結果未報告——引起選擇性報告的疑慮。", expEn: "Pre-registered outcome not reported — raises selective reporting concerns." },
@@ -358,13 +358,13 @@ function RateThisStudy({ lang }) {
   return (
     <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "28px 22px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)", marginTop: 24 }}>
       <h3 style={{ fontSize: 18, fontWeight: 600, color: DARK, marginBottom: 6, textAlign: "center" }}>
-        {lang === "zh" ? "評估這篇研究的偏倚風險" : "Rate This Study's Risk of Bias"}
+        {lang === "zh" ? "評估這篇研究的偏誤風險" : "Rate This Study's Risk of Bias"}
       </h3>
       <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 8 }}>
         {lang === "zh" ? "根據研究描述，為每個 RoB 2 領域指定風險等級" : "Based on the study description, assign a risk level to each RoB 2 domain"}
       </p>
       <div style={{ background: `${GOLD}08`, borderRadius: 10, padding: "10px 14px", marginBottom: 20, textAlign: "center" }}>
-        <span style={{ fontSize: 13, color: GOLD, fontWeight: 500 }}>
+        <span style={{ fontSize: 14, color: GOLD, fontWeight: 500 }}>
           {lang === "zh" ? "研究：Metformin vs 安慰劑對 T2DM 患者 HbA1c 的影響（RCT）" : "Study: Metformin vs Placebo on HbA1c in T2DM Patients (RCT)"}
         </span>
       </div>
@@ -384,7 +384,7 @@ function RateThisStudy({ lang }) {
                 <span style={{ fontSize: 18 }}>{d.icon}</span>
                 <span style={{ fontSize: 14, fontWeight: 600, color: DARK }}>{lang === "zh" ? d.zh : d.en}</span>
               </div>
-              <p style={{ fontSize: 13, lineHeight: 1.6, color: MUTED, marginBottom: 12 }}>
+              <p style={{ fontSize: 14, lineHeight: 1.6, color: MUTED, marginBottom: 12 }}>
                 {lang === "zh" ? d.infoZh : d.infoEn}
               </p>
               <div style={{ display: "flex", gap: 8 }}>
@@ -393,7 +393,7 @@ function RateThisStudy({ lang }) {
                   return (
                     <button key={lv.value} onClick={() => handleRate(d.key, lv.value)}
                       style={{
-                        flex: 1, padding: "7px 10px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+                        flex: 1, padding: "7px 10px", borderRadius: 8, fontSize: 13, fontWeight: 600,
                         background: isThis ? lv.bg : "white",
                         border: `1.5px solid ${isThis ? lv.color : LIGHT_BORDER}`,
                         color: isThis ? lv.color : MUTED,
@@ -405,7 +405,7 @@ function RateThisStudy({ lang }) {
                 })}
               </div>
               {revealed && (
-                <p style={{ fontSize: 12, lineHeight: 1.5, color: isCorrect ? "#2A7A5A" : "#B83A20", marginTop: 8, animation: "fadeInTrack 0.3s ease-out" }}>
+                <p style={{ fontSize: 13, lineHeight: 1.5, color: isCorrect ? "#2A7A5A" : "#B83A20", marginTop: 8, animation: "fadeInTrack 0.3s ease-out" }}>
                   {lang === "zh" ? d.expZh : d.expEn}
                 </p>
               )}
@@ -426,7 +426,7 @@ function RateThisStudy({ lang }) {
               {score}/{domains.length} {lang === "zh" ? "正確" : "correct"} {score === domains.length ? "🎉" : score >= 3 ? "👍" : "📚"}
             </span>
             <button onClick={() => { setRatings({}); setShowResults(false); }}
-              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 13, fontWeight: 500, cursor: "pointer" }}>
+              style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "8px 20px", borderRadius: 8, fontSize: 14, fontWeight: 500, cursor: "pointer" }}>
               {lang === "zh" ? "重試" : "Try Again"}
             </button>
           </div>
@@ -455,7 +455,7 @@ function RoBToolCards({ lang }) {
   ];
 
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 14 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 14 }}>
       {/* RoB 2 Card */}
       <div onClick={() => setActiveCard(activeCard === "rob2" ? null : "rob2")}
         style={{
@@ -471,7 +471,7 @@ function RoBToolCards({ lang }) {
         </p>
         {activeCard === "rob2" && (
           <div style={{ animation: "fadeInTrack 0.3s ease-out" }}>
-            <div style={{ fontSize: 13, fontWeight: 600, color: CORAL, marginBottom: 10 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: CORAL, marginBottom: 10 }}>
               {lang === "zh" ? "5 個評估領域：" : "5 Assessment Domains:"}
             </div>
             {rob2Domains.map((d, i) => (
@@ -487,7 +487,7 @@ function RoBToolCards({ lang }) {
                 { label: lang === "zh" ? "高" : "High", color: RED, bg: "#FDEEEB" },
               ].map((level) => (
                 <span key={level.label} style={{
-                  fontSize: 12, fontWeight: 600, color: level.color,
+                  fontSize: 13, fontWeight: 600, color: level.color,
                   background: level.bg, padding: "4px 10px", borderRadius: 6,
                 }}>{level.label}</span>
               ))}
@@ -511,7 +511,7 @@ function RoBToolCards({ lang }) {
         </p>
         {activeCard === "nos" && (
           <div style={{ animation: "fadeInTrack 0.3s ease-out" }}>
-            <div style={{ fontSize: 13, fontWeight: 600, color: GOLD, marginBottom: 10 }}>
+            <div style={{ fontSize: 14, fontWeight: 600, color: GOLD, marginBottom: 10 }}>
               {lang === "zh" ? "3 個評估類別（最高 9★）：" : "3 Categories (max 9★):"}
             </div>
             {nosCategories.map((cat, i) => (
@@ -558,19 +558,19 @@ function TrafficLightDemo({ lang }) {
   return (
     <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "24px 18px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
       <h4 style={{ fontSize: 15, fontWeight: 600, color: DARK, marginBottom: 14, textAlign: "center" }}>
-        {lang === "zh" ? "偏倚風險紅綠燈矩陣" : "Risk of Bias Traffic-Light Matrix"}
+        {lang === "zh" ? "偏誤風險紅綠燈矩陣" : "Risk of Bias Traffic-Light Matrix"}
       </h4>
 
       {/* Matrix table */}
       <div style={{ overflowX: "auto", marginBottom: 16 }}>
-        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 11 }}>
+        <table style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
           <thead>
             <tr>
               <th style={{ textAlign: "left", padding: "6px 8px", color: MUTED, fontWeight: 600 }}>
                 {lang === "zh" ? "研究" : "Study"}
               </th>
               {domains.map((d, i) => (
-                <th key={i} style={{ padding: "6px 4px", color: MUTED, fontWeight: 600, textAlign: "center", fontSize: 10 }}>{d}</th>
+                <th key={i} style={{ padding: "6px 4px", color: MUTED, fontWeight: 600, textAlign: "center", fontSize: 13 }}>{d}</th>
               ))}
               <th style={{ padding: "6px 8px", color: MUTED, fontWeight: 600, textAlign: "center" }}>
                 {lang === "zh" ? "整體" : "Overall"}
@@ -585,7 +585,7 @@ function TrafficLightDemo({ lang }) {
               return (
                 <tr key={si} style={{ opacity: excluded ? 0.3 : 1, transition: "opacity 0.3s", textDecoration: excluded ? "line-through" : "none" }}>
                   <td style={{ padding: "6px 8px", fontWeight: 500, color: DARK }}>
-                    {s.name} {highRisk && <span style={{ color: RED, fontSize: 10 }}>⚠</span>}
+                    {s.name} {highRisk && <span style={{ color: RED, fontSize: 13 }}>⚠</span>}
                   </td>
                   {s.ratings.map((r, ri) => (
                     <td key={ri} style={{ textAlign: "center", padding: "4px" }}>
@@ -621,24 +621,24 @@ function TrafficLightDemo({ lang }) {
             style={{
               background: excludeHighRisk ? RED : "#E8E6E1",
               border: "none", color: excludeHighRisk ? "#FFF" : MUTED,
-              padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+              padding: "6px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600,
               cursor: "pointer", transition: "all 0.2s",
             }}>
             {excludeHighRisk
               ? (lang === "zh" ? "✕ 恢復全部研究" : "✕ Restore All")
               : (lang === "zh" ? "🔍 排除高風險研究" : "🔍 Exclude High-Risk")}
           </button>
-          <span style={{ fontSize: 12, color: MUTED }}>
+          <span style={{ fontSize: 13, color: MUTED }}>
             {lang === "zh" ? "← 敏感性分析" : "← Sensitivity analysis"}
           </span>
         </div>
-        <div style={{ fontSize: 13, color: DARK, fontWeight: 500 }}>
+        <div style={{ fontSize: 14, color: DARK, fontWeight: 500 }}>
           {lang === "zh" ? "合併效應量：" : "Pooled effect: "}
           <strong style={{ color: excludeHighRisk ? CORAL : GOLD }}>
             {pooledEffect.toFixed(2)}
           </strong>
           {excludeHighRisk && (
-            <span style={{ fontSize: 12, color: CORAL, marginLeft: 8 }}>
+            <span style={{ fontSize: 13, color: CORAL, marginLeft: 8 }}>
               {lang === "zh"
                 ? `（排除高風險研究後，效應量從 ${fullPooledEffect.toFixed(2)} 變為 ${pooledEffect.toFixed(2)}）`
                 : ` (changed from ${fullPooledEffect.toFixed(2)} to ${pooledEffect.toFixed(2)} after excluding high-risk study)`}
@@ -661,7 +661,7 @@ function DualExtractionCards({ lang }) {
     { num: "4", titleZh: "試行校準", titleEn: "Pilot & Calibrate", descZh: "正式擷取前，先用 2-3 篇文獻進行試行，讓團隊統一擷取標準和判斷。", descEn: "Before formal extraction, pilot with 2-3 studies to calibrate the team's extraction standards and judgments." },
   ];
   return (
-    <div style={{ display: "grid", gridTemplateColumns: "repeat(2, 1fr)", gap: 14, marginBottom: 28 }}>
+    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 300px), 1fr))", gap: 14, marginBottom: 28 }}>
       {steps.map((step, i) => {
         const isOpen = open === i;
         return (
@@ -675,12 +675,12 @@ function DualExtractionCards({ lang }) {
             }}
           >
             <div style={{ display: "flex", alignItems: "center", gap: 10 }}>
-              <div style={{ width: 28, height: 28, borderRadius: 8, background: `${GOLD}15`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, fontWeight: 700, color: GOLD, flexShrink: 0 }}>{step.num}</div>
+              <div style={{ width: 28, height: 28, borderRadius: 8, background: `${GOLD}15`, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 14, fontWeight: 700, color: GOLD, flexShrink: 0 }}>{step.num}</div>
               <h4 style={{ fontSize: 15, fontWeight: 600, color: DARK, flex: 1 }}>{lang === "zh" ? step.titleZh : step.titleEn}</h4>
               <span style={{ fontSize: 20, color: GOLD, fontWeight: 300, lineHeight: 1, transition: "transform 0.3s", transform: isOpen ? "rotate(45deg)" : "rotate(0)", display: "inline-block" }}>+</span>
             </div>
             {isOpen && (
-              <p style={{ fontSize: 13.5, lineHeight: 1.65, color: MUTED, marginTop: 14 }}>{lang === "zh" ? step.descZh : step.descEn}</p>
+              <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED, marginTop: 14 }}>{lang === "zh" ? step.descZh : step.descEn}</p>
             )}
           </div>
         );
@@ -715,7 +715,7 @@ export default function Course3({ onNavigate, user, onLogin, onLogout }) {
     { id: "s1", num: 1, label: lang === "zh" ? "為什麼重要" : "Why It Matters" },
     { id: "s2", num: 2, label: lang === "zh" ? "擷取表格" : "Extraction Table" },
     { id: "s3", num: 3, label: lang === "zh" ? "擷取哪些數字" : "What Numbers" },
-    { id: "s4", num: 4, label: lang === "zh" ? "偏倚風險" : "Risk of Bias" },
+    { id: "s4", num: 4, label: lang === "zh" ? "偏誤風險" : "Risk of Bias" },
     { id: "s5", num: 5, label: lang === "zh" ? "評估工具" : "RoB Tools" },
     { id: "s6", num: 6, label: lang === "zh" ? "整合應用" : "Putting It Together" },
     { id: "s7", num: 7, label: lang === "zh" ? "雙人擷取" : "Dual Extraction" },
@@ -741,7 +741,7 @@ export default function Course3({ onNavigate, user, onLogin, onLogout }) {
         padding: "20px 16px 20px 20px",
         display: "flex", flexDirection: "column", gap: 2,
       }}>
-        <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: GOLD, marginBottom: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
+        <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: GOLD, marginBottom: 10, fontFamily: "'Noto Sans TC', 'Outfit', sans-serif" }}>
           {lang === "zh" ? "課程大綱" : "Contents"}
         </div>
         {catalogItems.map((item) => {
@@ -755,13 +755,13 @@ export default function Course3({ onNavigate, user, onLogin, onLogout }) {
               borderLeft: `2.5px solid ${isActive ? GOLD : "transparent"}`,
             }}>
               <span style={{
-                fontSize: 11, fontWeight: 700, color: isActive ? GOLD : "#C0BFB9",
+                fontSize: 13, fontWeight: 700, color: isActive ? GOLD : "#C0BFB9",
                 fontFamily: "'Noto Sans TC', 'Outfit', sans-serif",
                 minWidth: 16, textAlign: "right",
                 transition: "color 0.25s",
               }}>{item.num}</span>
               <span style={{
-                fontSize: 12.5, fontWeight: isActive ? 600 : 400,
+                fontSize: 13, fontWeight: isActive ? 600 : 400,
                 color: isActive ? DARK : MUTED,
                 fontFamily: "'Noto Sans TC', 'Outfit', sans-serif",
                 textAlign: "left", lineHeight: 1.35,
@@ -788,7 +788,7 @@ export default function Course3({ onNavigate, user, onLogin, onLogout }) {
       <section id="hero" style={{ paddingTop: 90, paddingBottom: 48, textAlign: "center", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, opacity: 0.15, backgroundImage: `radial-gradient(circle, ${GOLD}55 0.8px, transparent 0.8px)`, backgroundSize: "28px 28px", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, padding: "0 24px", maxWidth: 680, margin: "0 auto" }}>
-          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${GOLD}0D`, border: `1px solid ${GOLD}22`, fontSize: 12, color: GOLD, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>{t("c3Label")}</div>
+          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${GOLD}0D`, border: `1px solid ${GOLD}22`, fontSize: 13, color: GOLD, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>{t("c3Label")}</div>
           <h1 style={{ fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: "clamp(28px, 5vw, 48px)", fontWeight: 900, lineHeight: 1.15, marginBottom: 16, color: DARK }}>
             {t("c3Title")}
           </h1>
@@ -809,14 +809,14 @@ export default function Course3({ onNavigate, user, onLogin, onLogout }) {
               <div style={{ background: "#FDEEEB", border: `1px solid ${RED}22`, borderRadius: 16, padding: "24px 22px", height: "100%" }}>
                 <h4 style={{ fontSize: 15, fontWeight: 600, color: RED, marginBottom: 10 }}>{t("c3s1Bad")}</h4>
                 <p style={{ fontSize: 15, fontWeight: 600, color: RED, marginBottom: 10, lineHeight: 1.5 }}>{t("c3s1BadEx")}</p>
-                <p style={{ fontSize: 13.5, lineHeight: 1.65, color: MUTED }}>{t("c3s1BadWhy")}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED }}>{t("c3s1BadWhy")}</p>
               </div>
             </FadeIn>
             <FadeIn delay={0.2}>
               <div style={{ background: "#E6F5F0", border: `1px solid ${GREEN}22`, borderRadius: 16, padding: "24px 22px", height: "100%" }}>
                 <h4 style={{ fontSize: 15, fontWeight: 600, color: "#2A7A5A", marginBottom: 10 }}>{t("c3s1Good")}</h4>
                 <p style={{ fontSize: 15, fontWeight: 600, color: "#2A7A5A", marginBottom: 10, lineHeight: 1.5 }}>{t("c3s1GoodEx")}</p>
-                <p style={{ fontSize: 13.5, lineHeight: 1.65, color: MUTED }}>{t("c3s1GoodWhy")}</p>
+                <p style={{ fontSize: 14, lineHeight: 1.65, color: MUTED }}>{t("c3s1GoodWhy")}</p>
               </div>
             </FadeIn>
           </div>
@@ -935,24 +935,24 @@ export default function Course3({ onNavigate, user, onLogin, onLogout }) {
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>
         {onNavigate && (
           <div style={{ marginBottom: 24, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-            <button onClick={() => onNavigate("course2")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("course2")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "← 回到 Course 2" : "← Back to Course 2"}
             </button>
-            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "課程總覽" : "Course Hub"}
             </button>
-            <button onClick={() => onNavigate("course4")} style={{ background: GOLD, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("course4")} style={{ background: GOLD, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.boxShadow = `0 4px 16px ${GOLD}44`; }}
               onMouseLeave={(e) => { e.target.style.boxShadow = "none"; }}>
               {lang === "zh" ? "Course 4：效應量與森林圖 →" : "Course 4: Effect Sizes →"}
             </button>
           </div>
         )}
-        <p style={{ fontSize: 13, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c3Label")}: {t("c3Subtitle")}</p>
+        <p style={{ fontSize: 14, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c3Label")}: {t("c3Subtitle")}</p>
         <div style={{ marginTop: 12, fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: 14, color: TEAL, fontWeight: 600 }}>統合分析 101</div>
       </footer>
     </div>

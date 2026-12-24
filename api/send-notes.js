@@ -13,41 +13,57 @@
 // Gmail SMTP free-account limit: ~500 messages/day. Plenty for workshop use.
 
 import nodemailer from "nodemailer";
+import { isSameOrigin, isRateLimited, parseBody } from "./_guard.js";
 
 const escapeHtml = (s) =>
   String(s).replace(/[&<>"']/g, (c) => ({
     "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;",
   }[c]));
 
-const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const MAX_CONTENT_LEN = 50000;
 
+// Ask Supabase who the access token belongs to. Notes go only to that person's own
+// address, so the site cannot be used to send mail to anyone else.
+async function getSignedInEmail(req) {
+  const token = String(req.headers.authorization || "").replace(/^Bearer\s+/i, "");
+  const url = process.env.REACT_APP_SUPABASE_URL;
+  const key = process.env.REACT_APP_SUPABASE_ANON_KEY;
+  if (!token || !url || !key) return null;
+  const r = await fetch(`${url}/auth/v1/user`, {
+    headers: { apikey: key, Authorization: `Bearer ${token}` },
+  });
+  if (!r.ok) return null;
+  const user = await r.json();
+  return user?.email || null;
+}
+
 export default async function handler(req, res) {
-  res.setHeader("Access-Control-Allow-Origin", "*");
-  res.setHeader("Access-Control-Allow-Methods", "POST, OPTIONS");
-  res.setHeader("Access-Control-Allow-Headers", "Content-Type");
-
-  if (req.method === "OPTIONS") return res.status(200).end();
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
+  if (!isSameOrigin(req)) return res.status(403).json({ error: "Forbidden" });
 
-  let body = req.body;
-  if (typeof body === "string") {
-    try { body = JSON.parse(body); }
-    catch { return res.status(400).json({ error: "Invalid JSON body" }); }
+  const body = parseBody(req);
+  if (!body) return res.status(400).json({ error: "Invalid JSON body" });
+
+  let to = null;
+  try {
+    to = await getSignedInEmail(req);
+  } catch (err) {
+    console.error("Supabase user check failed", err);
+  }
+  if (!to) return res.status(401).json({ error: "Please sign in to email your notes" });
+  if (isRateLimited(req, { name: "mail", max: 60, windowMs: 60_000 })) {
+    return res.status(429).json({ error: "Too many requests, please wait a minute" });
   }
 
-  const { content, courseTitle, lang, to } = body || {};
+  const { content, courseTitle, lang } = body;
   if (!content || !String(content).trim()) {
     return res.status(400).json({ error: "Empty note content" });
   }
   if (String(content).length > MAX_CONTENT_LEN) {
     return res.status(400).json({ error: "Note too long" });
   }
-  if (!courseTitle) {
+  if (!courseTitle || String(courseTitle).length > 200) {
     return res.status(400).json({ error: "Missing courseTitle" });
-  }
-  if (!to || !EMAIL_RE.test(String(to).trim())) {
-    return res.status(400).json({ error: "Invalid recipient email" });
   }
 
   const gmailUser = process.env.GMAIL_USER;
@@ -82,13 +98,14 @@ export default async function handler(req, res) {
     });
     const info = await transporter.sendMail({
       from: `${fromName} <${gmailUser}>`,
-      to: String(to).trim(),
+      to,
       subject,
       text,
       html,
     });
     return res.status(200).json({ ok: true, to, id: info.messageId });
   } catch (err) {
-    return res.status(500).json({ error: "Send failed", details: err.message });
+    console.error("Send notes failed", err);
+    return res.status(500).json({ error: "Send failed" });
   }
 }

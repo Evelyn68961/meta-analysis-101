@@ -26,7 +26,7 @@ const translations = {
     whatTitle: "統合分析是什麼？",
     whatIntro: "想像一下：你想知道一種新藥是否有效。你找到了20項研究——有的說有效，有的說無效，有的說可能有效。與其只挑選你最喜歡的那一項，統合分析會將全部20項結果進行數學組合，得出一個更可靠的答案。就像向20位專家提問，然後計算群體共識，給予最有把握的專家更大的權重。",
     whatCard1Title: "這是數學，不是觀點",
-    whatCard1Text: "與作者用自己的話進行總結的傳統文獻綜述不同，統合分析使用統計公式來計算精確的合併結果。",
+    whatCard1Text: "與作者用自己的話進行總結的傳統文獻回顧不同，統合分析使用統計公式來計算精確的合併結果。",
     whatCard2Title: "並非所有研究都平等",
     whatCard2Text: "更大、更精確的研究擁有更多影響力。一項納入1000名患者的研究比僅有20名患者的研究更有份量——就像你更信任樣本量更大的民意調查一樣。",
     whatCard3Title: "更大過程的一部分",
@@ -47,7 +47,7 @@ const translations = {
     whyCard4Title: "影響真實決策",
     whyCard4Text: "統合分析位於證據金字塔的頂端。政府、醫院和指南委員會依靠它們來制定治療和政策決策。",
     whyCard5Title: "揭露缺失證據",
-    whyCard5Text: "漏斗圖等工具可以揭示陰性結果的研究是否未被發表——這種現象稱為發表偏倚。",
+    whyCard5Text: "漏斗圖等工具可以揭示陰性結果的研究是否未被發表——這種現象稱為發表偏差。",
     whyCard6Title: "指引未來研究",
     whyCard6Text: "透過揭示我們已知和未知的內容，統合分析突出研究空白，指導最需要新研究的方向。",
 
@@ -86,7 +86,7 @@ const translations = {
 
     step1Title: "確定研究問題",
     step1Analogy: "就像在去買菜之前先確定你要做什麼菜。",
-    step1Detail1: "使用PICO等結構化框架：人群(Population)、干預(Intervention)、對照(Comparison)、結果(Outcome)。",
+    step1Detail1: "使用PICO等結構化框架：族群(Population)、介入(Intervention)、對照(Comparison)、結果(Outcome)。",
     step1Detail2: "你的問題決定了一切——納入哪些研究、提取哪些數據，以及如何分析。",
     step1Detail3: "確保你的主題上有足夠的研究來支持定量合成。",
     step1Detail4: "在開始之前，撰寫詳細的計畫書並進行註冊（如在PROSPERO上註冊）。",
@@ -95,7 +95,7 @@ const translations = {
     step2Analogy: "就像在多個海域撒下大網，確保不漏掉任何一條魚。",
     step2Detail1: "檢索多個資料庫：PubMed、Embase、Cochrane圖書館以及其他與你領域相關的資料庫。",
     step2Detail2: "使用精心構建的關鍵詞組合和布林運算符（AND、OR、NOT）。",
-    step2Detail3: "不要忘記「灰色文獻」——學位論文、會議摘要、預印本——以減少偏倚。",
+    step2Detail3: "不要忘記「灰色文獻」——學位論文、會議摘要、預印本——以減少偏誤。",
     step2Detail4: "仔細記錄每次檢索。你需要在PRISMA流程圖中報告這些。",
 
     step3Title: "篩選和選擇研究",
@@ -105,9 +105,9 @@ const translations = {
     step3Detail3: "使用參考文獻管理工具（EndNote、Mendeley）和篩選軟體（Rayyan、Covidence）。",
     step3Detail4: "準確記錄每項被排除研究的原因——透明度至關重要。",
 
-    step4Title: "評估品質和偏倚風險",
+    step4Title: "評估品質和偏誤風險",
     step4Analogy: "就像在烹飪前檢查每種食材的新鮮度和品質。",
-    step4Detail1: "使用經過驗證的工具：Cochrane偏倚風險工具用於RCT，Newcastle-Ottawa量表用於觀察性研究。",
+    step4Detail1: "使用經過驗證的工具：Cochrane偏誤風險工具用於RCT，Newcastle-Ottawa量表用於觀察性研究。",
     step4Detail2: "評估隨機化、盲法、數據不完整和選擇性報告等方面。",
     step4Detail3: "低品質研究可能扭曲整體結果——你可能需要進行排除它們的敏感性分析。",
     step4Detail4: "兩名獨立審稿人應評估品質，並有解決分歧的程序。",
@@ -115,7 +115,7 @@ const translations = {
     step5Title: "提取數據和計算效應量",
     step5Analogy: "就像在加入鍋中之前精確測量每種配料。",
     step5Detail1: "使用標準化表格記錄樣本量、均值、標準差和事件數。",
-    step5Detail2: "選擇效應量指標：二分類結果用比值比(OR)，連續性指標用均數差(MD)。",
+    step5Detail2: "選擇效應量指標：二分類結果用勝算比(OR)，連續性指標用平均差(MD)。",
     step5Detail3: "每項研究被編碼為一個數字（效應量）加上一個精確度度量。",
     step5Detail4: "仔細核實提取的數據——即使已發表的統合分析也被發現存在錯誤。",
 
@@ -126,19 +126,19 @@ const translations = {
     step6Detail3: "用I²評估異質性：低於25%為低，25-50%為中等，高於50%為高。",
     step6Detail4: "如果異質性高，透過次族群分析或統合迴歸探索原因。",
 
-    step7Title: "檢查發表偏倚",
+    step7Title: "檢查發表偏差",
     step7Analogy: "就像確保你的食譜書沒有缺頁——尤其是那些失敗食譜的頁面。",
-    step7Detail1: "製作漏斗圖：研究效應值 vs 精確度。對稱性表明無偏倚。",
-    step7Detail2: "使用Egger檢驗或Begg檢驗來統計量化潛在偏倚。",
+    step7Detail1: "製作漏斗圖：研究效應值 vs 精確度。對稱性表明無偏誤。",
+    step7Detail2: "使用Egger檢驗或Begg檢驗來統計量化潛在偏誤。",
     step7Detail3: "剪補法可以估計可能「缺失」了多少研究並調整結果。",
-    step7Detail4: "請記住：漏斗圖不對稱也可能反映真正的異質性，而不僅僅是偏倚。",
+    step7Detail4: "請記住：漏斗圖不對稱也可能反映真正的異質性，而不僅僅是偏誤。",
 
     step8Title: "報告研究結果",
     step8Analogy: "就像寫下食譜，讓任何人都能精確地重現你的菜餚。",
-    step8Detail1: "遵循PRISMA 2020指南——一份涵蓋綜述各個方面的27項清單。",
+    step8Detail1: "遵循PRISMA 2020指南——一份涵蓋系統性回顧各個方面的27項清單。",
     step8Detail2: "包含PRISMA流程圖，顯示找到、篩選和納入了多少研究。",
     step8Detail3: "在森林圖中展示所有關鍵統計數據：效應量、信賴區間、I²、P值。",
-    step8Detail4: "公開討論局限性：納入研究的品質、潛在偏倚和可推廣性。",
+    step8Detail4: "公開討論局限性：納入研究的品質、潛在偏誤和可推廣性。",
 
     // Forest plot
     forestLabel: "關鍵視覺化",
@@ -160,13 +160,13 @@ const translations = {
 
     // Glossary
     glossaryEffectSize: "效應量",
-    glossaryEffectSizeDef: "衡量兩組之間差異大小的數字。常見類型：比值比、風險比和標準化均數差。",
+    glossaryEffectSizeDef: "衡量兩組之間差異大小的數字。常見類型：勝算比、風險比和標準化平均差。",
     glossaryCI: "信賴區間",
     glossaryCIDef: "真實效應可能落入的範圍。95%CI意味著我們有95%的把握認為真實答案在這個範圍內。",
     glossaryI2: "I²（異質性）",
     glossaryI2Def: "研究間變異中有多少百分比是真實的（而非隨機雜訊）。低於25%=低，高於75%=非常高。",
     glossaryFunnel: "漏斗圖",
-    glossaryFunnelDef: "用於檢查發表偏倚的散佈圖。研究應對稱分佈——如果不對稱，可能有缺失的結果。",
+    glossaryFunnelDef: "用於檢查發表偏差的散佈圖。研究應對稱分佈——如果不對稱，可能有缺失的結果。",
     glossaryFixedRandom: "固定效應 vs 隨機效應",
     glossaryFixedRandomDef: "固定效應假設存在一個真實效應。隨機效應假設效應在研究間變化。隨機效應更常用，也更保守。",
     glossaryPRISMA: "PRISMA",
@@ -197,8 +197,8 @@ const translations = {
     eggCatData: "數據蛋",
     eggCatForest: "森林蛋",
     eggCatVariety: "多樣蛋",
-    eggCatSearch: "搜索蛋",
-    eggCatBias: "偏倚蛋",
+    eggCatSearch: "搜尋蛋",
+    eggCatBias: "偏誤蛋",
     eggCatWisdom: "智慧蛋",
 
     // Cheat sheet names
@@ -206,8 +206,8 @@ const translations = {
     eggSheetData: "數據提取袖珍指南",
     eggSheetForest: "如何閱讀森林圖",
     eggSheetVariety: "異質性速查表",
-    eggSheetSearch: "搜索與篩選指南",
-    eggSheetBias: "偏倚偵探卡",
+    eggSheetSearch: "搜尋與篩選指南",
+    eggSheetBias: "偏誤偵探卡",
     eggSheetWisdom: "解讀指南針",
 
     footerText: "內容綜合自領先的方法學指南，包括PRISMA 2020、Cochrane手冊和經過同儕審查的統合分析教程。本站為面向初學者的教育資源。",
@@ -231,7 +231,7 @@ const translations = {
     aboutAudienceTitle: "適合誰？",
     aboutAudienceText: "主要面向沒有研究背景的藥師——但任何對實證醫學有興趣的醫療專業人員都歡迎。不需要統計學基礎，我們會從最基本的概念開始。",
     aboutStructureTitle: "課程架構",
-    aboutStructureText: "共 6 堂循序漸進的課程，分為兩個部分。基礎課程涵蓋規劃與準備（概念、PICO、文獻搜尋、數據擷取與偏倚風險評估），進階課程涵蓋分析與詮釋（效應量、森林圖、異質性、發表偏倚）。兩階段之間各有一個 AI 輔助的研究工作坊，帶你實際操作完整流程。每堂課後都有恐龍主題的小遊戲！",
+    aboutStructureText: "共 6 堂循序漸進的課程，分為兩個部分。基礎課程涵蓋規劃與準備（概念、PICO、文獻搜尋、數據擷取與偏誤風險評估），進階課程涵蓋分析與詮釋（效應量、森林圖、異質性、發表偏差）。兩階段之間各有一個研究工作坊，帶你實際操作完整流程。每堂課後都有恐龍主題的小遊戲！",
     aboutSourcesTitle: "參考來源",
     aboutSourcesText: "內容綜合自 PRISMA 2020、Cochrane 手冊以及經過同儕審查的統合分析教程。所有教學內容皆經過仔細校對以確保正確性。",
     aboutBuiltWith: "技術架構",
@@ -266,9 +266,9 @@ const translations = {
     hubSection1: "基礎課程",
     hubSection1Desc: "Course 1-3 · PICO、文獻搜尋、數據擷取",
     hubSection2: "進階課程",
-    hubSection2Desc: "Course 4-5 · 效應量、森林圖、異質性、發表偏倚",
+    hubSection2Desc: "Course 4-5 · 效應量、森林圖、異質性、發表偏差",
     hubMidtermTitle: "研究工作坊：規劃篇",
-    hubMidtermDesc: "定義研究問題、搜尋文獻、擷取資料、評估偏倚風險",
+    hubMidtermDesc: "定義研究問題、搜尋文獻、擷取資料、評估偏誤風險",
     hubFinalTitle: "研究工作坊：分析篇",
     hubFinalDesc: "選擇分析方法、執行統合分析、撰寫結論",
     hubC0Title: "什麼是統合分析？",
@@ -280,14 +280,14 @@ const translations = {
     hubC2Title: "文獻搜尋與篩選 (PRISMA)",
     hubC2Desc: "系統性地搜尋文獻庫，用 PRISMA 流程圖記錄篩選過程。",
     hubC2Game: "恐龍食物救援",
-    hubC3Title: "數據擷取與偏倚風險評估",
+    hubC3Title: "數據擷取與偏誤風險評估",
     hubC3Desc: "從納入的研究中提取數據，並評估每項研究的品質。",
     hubC3Game: "拯救恐龍的家",
     hubC4Title: "效應量與森林圖",
     hubC4Desc: "計算效應量、理解加權方法、學會閱讀和製作森林圖。",
     hubC4Game: "恐龍鑰匙探索",
-    hubC5Title: "異質性與發表偏倚",
-    hubC5Desc: "評估研究間的差異、檢測發表偏倚、掌握 PRISMA 報告要點。",
+    hubC5Title: "異質性與發表偏差",
+    hubC5Desc: "評估研究間的差異、檢測發表偏差、掌握 PRISMA 報告要點。",
     hubC5Game: "恐龍地圖大逃脫",
     hubComingSoon: "即將推出",
     hubFooter: "統合分析 101 — 從基礎到進階的完整學習路徑",
@@ -392,45 +392,13 @@ const translations = {
     c1gameFrozenDesc: "別灰心！回去複習 PICO 的內容，再來挑戰一次吧！",
     c1gameScore: (s) => `☀️ 蒐集到 ${s} 個陽光`,
     c1gameRetry: "再挑戰一次 🔄",
-    c1gameContinue: "前往 AI 工作坊 →",
+    c1gameContinue: "前往 Course 2 →",
 
     c1dinoNames: ["翠牙龍", "蒼瀾龍", "金翼龍", "焰角龍", "紫棘龍", "珀爪龍", "鐵穹龍"],
 
-    // AI PICO Workshop
-    c1aiLabel: "AI 練習工坊",
-    c1aiTitle: "讓 AI 幫你檢查 PICO",
-    c1aiDesc: "選擇一個臨床情境，寫出 PICO，然後讓 AI 逐一檢查每個元素，給你即時的個人化回饋。填完全部四個欄位後，還可以做整體評估！",
-    c1aiScenario: "選擇情境：",
 
-    // AI Freestyle PICO
-    c1freeLabel: "自由練習",
-    c1freeTitle: "用你自己的主題練習 PICO",
-    c1freeDesc: "已經有想研究的題目了嗎？寫下你的研究主題，AI 會幫你檢查主題是否合適，然後逐一評估你的 PICO。這是從課堂練習到真實研究的第一步！",
-    c1freeTopic: "你的研究主題：",
-    c1freeTopicHint: "用一兩句話描述你想探討的臨床問題，例如：「我想研究 probiotics 能不能預防 ICU 病人的 C. diff 感染」",
-    c1freeTopicPlaceholder: "例如：SGLT2 抑制劑對慢性腎病進展的效果...",
-    c1freeTopicCheck: "AI 檢查主題",
-    c1freeNowPico: "現在寫下你的 PICO",
-    c1freePlaceholderP: "針對你的主題，定義研究族群...",
-    c1freePlaceholderI: "你要測試的介入措施...",
-    c1freePlaceholderC: "對照組是什麼...",
-    c1freePlaceholderO: "你要測量的結果指標...",
 
     // ─── Shared workshop UI strings (used by AIPicoWorkshop, AIPicoFreestyle, AIBooleanChecker) ───
-    wkAiCheckBtn: "AI 檢查",
-    wkAiCheckLoading: "分析中…",
-    wkAiOverallBtn: "AI 整體評估我的 PICO",
-    wkAiOverallLoading: "正在進行整體評估…",
-    wkAiOverallTitle: "整體評估",
-    wkResetShort: "重設",
-    wkStartOver: "重新開始 ↻",
-    wkSaveSync: "登入即可跨裝置同步",
-    wkSaveSaving: "儲存中…",
-    wkSaveSaved: "已自動儲存",
-    wkSaveError: "儲存失敗",
-    wkErrUnavailable: "AI 服務暫時無法使用，請稍後再試。",
-    wkErrNoResult: "無法取得回饋，請重試。",
-    wkErrConnection: "連線錯誤，請檢查網路後重試。",
 
     // ═══ COURSE 2: Literature Search & PRISMA ═══
     // Nav / Meta
@@ -543,13 +511,6 @@ const translations = {
     c2gameNext: "下一題 →",
     c2gameResults: "查看結果 →",
 
-    // AI Workshop
-    c2aiLabel: "AI 搜尋策略工作坊",
-    c2aiTitle: "讓 AI 幫你建立搜尋策略",
-    c2aiDesc: "輸入你的研究主題，AI 會幫你拆解搜尋概念、建議關鍵字和 MeSH 詞，並生成可以直接在 PubMed 使用的搜尋語法。",
-    c2aiInstructions: "貼上你的 PubMed 搜尋語法：",
-    c2aiPlaceholder: "例如：SGLT2 抑制劑對心衰竭患者的死亡率影響",
-    c2aiGenerate: "AI 生成搜尋策略",
 
     // S3b: MeSH & Controlled Vocabulary
     c2s3bLabel: "受控詞彙",
@@ -560,7 +521,7 @@ const translations = {
     // S6: Grey Literature
     c2s6Label: "灰色文獻",
     c2s6Title: "超越資料庫：灰色文獻搜尋",
-    c2s6Intro: "只搜尋正式發表的文獻是不夠的。有統計上顯著結果的研究更容易被期刊接受（發表偏倚），所以搜尋未發表的灰色文獻可以減少偏倚，讓你的回顧更完整、更可靠。",
+    c2s6Intro: "只搜尋正式發表的文獻是不夠的。有統計上顯著結果的研究更容易被期刊接受（發表偏差），所以搜尋未發表的灰色文獻可以減少偏誤，讓你的回顧更完整、更可靠。",
     c2s6Tip: "Cochrane Handbook 建議搜尋至少一個臨床試驗註冊平台（例如 ClinicalTrials.gov 或 WHO ICTRP），並且手動追蹤已納入文獻的參考文獻。",
     c2s6Next: "搜尋策略陷阱 →",
 
@@ -572,23 +533,13 @@ const translations = {
     // Screening drill button
     c2s5Next2: "了解灰色文獻 →",
 
-    // AI Workshop — Boolean Query Checker
-    c2aiSectionTitle: "用 AI 審查你的搜尋語法",
-    c2aiSectionDesc: "利用 AI 輔助練習搜尋策略。這些工具不能取代你的專業判斷，但可以幫助你更快地建立、審查和撰寫搜尋策略。",
-    c2aiBDesc: "貼上你的 PubMed 搜尋語法，AI 會審查布林邏輯、遺漏的同義詞，並建議改善方案。",
-    c2aiBPlaceholder: "例如：(heart failure) AND (SGLT2 inhibitor OR dapagliflozin) AND (mortality)",
-    c2aiBBtn: "AI 審查我的搜尋語法",
-    c2aiBLoading: "正在審查…",
-    c2aiBResult: "AI 審查結果",
-    c2aiError: "連線錯誤，請檢查網路後重試。",
-    c2aiNoResult: "無法取得回饋",
     c2checkAnswers: "查看結果",
     c2tryAgain: "重試",
     c2correct: "正確",
 
     // ═══ COURSE 3: Data Extraction & Risk of Bias ═══
     c3Label: "課程 3",
-    c3Title: "數據擷取與偏倚風險評估",
+    c3Title: "數據擷取與偏誤風險評估",
     c3Subtitle: "數據擷取與 RoB",
     c3Desc: "從納入的研究中精確地擷取數據，並評估每項研究的品質。就像烹飪前精確量測食材、檢查新鮮度一樣——這是確保統合分析結果可靠的關鍵步驟。",
     c3StartBtn: "開始學習 →",
@@ -612,8 +563,8 @@ const translations = {
     c3s3Intro: "結果數據分兩大類：二分類（是/否，如死亡率）和連續性（數值，如血壓變化）。每一類需要擷取不同的數字。點擊下方看詳情。",
     c3s3Next: "來了解為什麼品質評估很重要 →",
     c3s4Label: "為什麼品質重要？",
-    c3s4Title: "偏倚風險：檢查食材的新鮮度",
-    c3s4Intro: "不是所有納入的研究都可以信任。就像烹飪前要檢查食材是否新鮮——一個過期的食材就可能毀掉整道菜。一項高偏倚風險的研究可能扭曲整個統合分析的結果。",
+    c3s4Title: "偏誤風險：檢查食材的新鮮度",
+    c3s4Intro: "不是所有納入的研究都可以信任。就像烹飪前要檢查食材是否新鮮——一個過期的食材就可能毀掉整道菜。一項高偏誤風險的研究可能扭曲整個統合分析的結果。",
     c3s4Analogy: "想像你做了一鍋湯，加了 5 種食材。其中 1 種已經壞了。即使其他 4 種都很新鮮，那一種壞食材就足以讓整鍋湯變味。敏感性分析就是：試著把那個可疑的食材拿掉，看看湯的味道會不會改變。",
     c3s4Next: "來認識品質評估工具 →",
     c3s5Label: "品質評估工具",
@@ -622,16 +573,11 @@ const translations = {
     c3s5Next: "把所有東西整合起來 →",
     c3s6Label: "整合",
     c3s6Title: "紅綠燈矩陣與敏感性分析",
-    c3s6Intro: "把所有研究的偏倚風險評估放在一張紅綠燈表格裡，一目了然。然後用敏感性分析測試：排除高風險研究後，結論是否改變？",
+    c3s6Intro: "把所有研究的偏誤風險評估放在一張紅綠燈表格裡，一目了然。然後用敏感性分析測試：排除高風險研究後，結論是否改變？",
     c3s6Tip: "關鍵原則：兩人獨立擷取數據和評估品質，記錄分歧及解決方式。透明度和可重複性是系統性回顧的基石。",
     c3s6Next: "繼續學習雙人數據擷取 →",
     c3gameLabel: "拯救恐龍的家 🏠",
 
-    // AI Workshop — Extraction Reviewer
-    c3aiLabel: "AI 數據擷取工作坊",
-    c3aiTitle: "用 AI 審查你的數據擷取",
-    c3aiError: "連線錯誤，請檢查網路後重試。",
-    c3aiNoResult: "無法取得回饋",
 
     // ── Course 4: Effect Sizes & Forest Plots ──
     c4Label: "課程 4",
@@ -658,7 +604,7 @@ const translations = {
     c4s4Next: "來解剖一張森林圖 →",
     c4s5Label: "森林圖解剖",
     c4s5Title: "一片一片拆解森林圖",
-    c4s5Intro: "森林圖是統合分析的「名片」——它在一張圖上展示了所有研究的效應量、信賴區間、權重和合併結果。將滑鼠停在下方森林圖的各個部分上，了解每個元素的含義。",
+    c4s5Intro: "森林圖是統合分析的「名片」——它在一張圖上展示了所有研究的效應量、信賴區間、權重和合併結果。點一下森林圖的各個部分，看看每個元素代表什麼。",
     c4s5Next: "來練習判讀森林圖 →",
     c4s6Label: "判讀森林圖",
     c4s6Title: "三題實戰練習",
@@ -668,9 +614,9 @@ const translations = {
 
     // ── Course 5: Heterogeneity & Publication Bias ──
     c5Label: "課程 5",
-    c5Title: "異質性與發表偏倚",
-    c5Subtitle: "異質性與發表偏倚",
-    c5Desc: "你合併了 10 個研究，但它們的結果差異很大——能信任這個平均值嗎？學習評估研究間差異、檢測發表偏倚，以及正確報告你的統合分析。",
+    c5Title: "異質性與發表偏差",
+    c5Subtitle: "異質性與發表偏差",
+    c5Desc: "你合併了 10 個研究，但它們的結果差異很大——能信任這個平均值嗎？學習評估研究間差異、檢測發表偏差，以及正確報告你的統合分析。",
     c5StartBtn: "開始學習 →",
     c5s1Label: "什麼是異質性？",
     c5s1Title: "研究意見不一致——能信任平均值嗎？",
@@ -688,16 +634,16 @@ const translations = {
     c5s4Label: "探索異質性",
     c5s4Title: "次族群分析與統合迴歸",
     c5s4Intro: "找到異質性後，下一步是探索原因。兩種主要方法：次族群分析（把研究按某個因素分組比較）和統合迴歸（看連續性因素和效應的趨勢）。下方示範展示了按劑量分組如何「解開」異質性之謎。",
-    c5s4Next: "來認識發表偏倚 →",
-    c5s5Label: "發表偏倚",
+    c5s4Next: "來認識發表偏差 →",
+    c5s5Label: "發表偏差",
     c5s5Title: "抽屜裡的「消失」研究",
-    c5s5Intro: "如果結果不顯著的研究被丟在抽屜裡不發表呢？你的統合分析就只看到了「成功」的研究，系統性地高估了效果。這就是發表偏倚——漏斗圖可以幫助你檢測它。",
+    c5s5Intro: "如果結果不顯著的研究被丟在抽屜裡不發表呢？你的統合分析就只看到了「成功」的研究，系統性地高估了效果。這就是發表偏差——漏斗圖可以幫助你檢測它。",
     c5s5Tip: "除了漏斗圖，還有 Egger's test（統計檢定漏斗圖不對稱）和修剪填補法（trim-and-fill，估計缺失研究並重新計算合併效應）。但所有方法都有局限性，需要至少 10 個研究才有意義。",
     c5s5Next: "最後一步：正確報告 →",
     c5s6Label: "完整報告",
     c5s6Title: "PRISMA 2020 與完整報告",
     c5s6Intro: "整個課程的旅程到了最後一站。一個好的統合分析不只是計算合併效應——還需要透明、完整地報告整個過程。PRISMA 2020 清單是你的「報告指南針」。",
-    c5s6Tip: "恭喜你完成了整個統合分析的學習旅程！從 PICO 到搜尋、篩選、擷取、品質評估、效應量合併、異質性探索、偏倚檢測到報告——這就是一個完整的統合分析。記住：統合分析是強大的工具，但它的品質取決於方法學的嚴謹性和你的批判性思維。",
+    c5s6Tip: "恭喜你完成了整個統合分析的學習旅程！從 PICO 到搜尋、篩選、擷取、品質評估、效應量合併、異質性探索、偏誤檢測到報告——這就是一個完整的統合分析。記住：統合分析是強大的工具，但它的品質取決於方法學的嚴謹性和你的批判性思維。",
     c5s6Next: "準備好了嗎？來玩最後一個遊戲！🎮",
     c5gameLabel: "最終恐龍遊戲 🎮",
   },
@@ -933,7 +879,7 @@ const translations = {
     aboutAudienceTitle: "Who Is This For?",
     aboutAudienceText: "Primarily pharmacists with no research background — but any healthcare professional interested in evidence-based medicine is welcome. No statistics prerequisite required; we start from the very basics.",
     aboutStructureTitle: "Course Structure",
-    aboutStructureText: "Six progressive courses split into two parts. Foundations covers planning and preparation (concepts, PICO, literature search, data extraction & risk of bias). Advanced courses cover analysis and interpretation (effect sizes, forest plots, heterogeneity, publication bias). Between each part is an AI-assisted research workshop where you practice the full workflow. Every course ends with a dinosaur-themed mini-game!",
+    aboutStructureText: "Six progressive courses split into two parts. Foundations covers planning and preparation (concepts, PICO, literature search, data extraction & risk of bias). Advanced courses cover analysis and interpretation (effect sizes, forest plots, heterogeneity, publication bias). Between each part is a research workshop where you practice the full workflow. Every course ends with a dinosaur-themed mini-game!",
     aboutSourcesTitle: "References & Sources",
     aboutSourcesText: "Content synthesized from PRISMA 2020, the Cochrane Handbook, and peer-reviewed meta-analysis tutorials. All teaching materials have been carefully reviewed for accuracy.",
     aboutBuiltWith: "Built With",
@@ -1052,45 +998,13 @@ const translations = {
     c1gameHatched: "The Eggs Hatched! 🎉", c1gameHatchedDesc: "Your baby dinosaurs are born! Each one represents your mastery of PICO.",
     c1gameFrozen: "The Eggs Froze… ❄️", c1gameFrozenDesc: "Don't worry! Review the PICO content and try again!",
     c1gameScore: (s) => `☀️ Collected ${s} sunshine`,
-    c1gameRetry: "Try Again 🔄", c1gameContinue: "Continue to AI Workshop →",
+    c1gameRetry: "Try Again 🔄", c1gameContinue: "Continue to Course 2 →",
 
     c1dinoNames: ["Rex", "Azure", "Zephyr", "Blaze", "Thistle", "Velo", "Dome"],
 
-    // AI PICO Workshop
-    c1aiLabel: "AI Workshop",
-    c1aiTitle: "Let AI Review Your PICO",
-    c1aiDesc: "Pick a clinical scenario, write your own PICO, then let AI check each element and give you personalized feedback. Fill in all four fields for an overall assessment!",
-    c1aiScenario: "Choose a scenario:",
 
-    // AI Freestyle PICO
-    c1freeLabel: "Freestyle",
-    c1freeTitle: "Practice PICO with Your Own Topic",
-    c1freeDesc: "Have a research question in mind? Write your topic and let AI check if it's suitable, then evaluate your PICO element by element. This is your first step from classroom exercises to real research!",
-    c1freeTopic: "Your research topic:",
-    c1freeTopicHint: "Describe your clinical question in 1-2 sentences, e.g. 'I want to study whether probiotics can prevent C. diff infection in ICU patients'",
-    c1freeTopicPlaceholder: "e.g. Effect of SGLT2 inhibitors on CKD progression...",
-    c1freeTopicCheck: "AI Check Topic",
-    c1freeNowPico: "Now write your PICO",
-    c1freePlaceholderP: "Define the study population for your topic...",
-    c1freePlaceholderI: "The intervention you want to test...",
-    c1freePlaceholderC: "What's the comparator...",
-    c1freePlaceholderO: "The outcome you want to measure...",
 
     // ─── Shared workshop UI strings (used by AIPicoWorkshop, AIPicoFreestyle, AIBooleanChecker) ───
-    wkAiCheckBtn: "AI Check",
-    wkAiCheckLoading: "Checking…",
-    wkAiOverallBtn: "AI Overall Assessment",
-    wkAiOverallLoading: "Running overall assessment…",
-    wkAiOverallTitle: "Overall Assessment",
-    wkResetShort: "Reset",
-    wkStartOver: "Start Over ↻",
-    wkSaveSync: "Sign in to sync progress",
-    wkSaveSaving: "Saving…",
-    wkSaveSaved: "Autosaved",
-    wkSaveError: "Save failed",
-    wkErrUnavailable: "AI service temporarily unavailable. Please try again later.",
-    wkErrNoResult: "Could not get feedback. Please try again.",
-    wkErrConnection: "Connection error. Please check your network and try again.",
 
     // ═══ COURSE 2: Literature Search & PRISMA ═══
     // Nav / Meta
@@ -1203,13 +1117,6 @@ const translations = {
     c2gameNext: "Next →",
     c2gameResults: "See Results →",
 
-    // AI Workshop
-    c2aiLabel: "AI Search Workshop",
-    c2aiTitle: "Let AI Help Build Your Search Strategy",
-    c2aiDesc: "Enter your research topic and AI will help you break down search concepts, suggest keywords and MeSH terms, and generate a ready-to-use PubMed search syntax.",
-    c2aiInstructions: "Paste your PubMed search syntax:",
-    c2aiPlaceholder: "e.g., Effect of SGLT2 inhibitors on mortality in heart failure patients",
-    c2aiGenerate: "Generate Search Strategy",
 
     // S3b: MeSH & Controlled Vocabulary
     c2s3bLabel: "Controlled Vocabulary",
@@ -1232,16 +1139,6 @@ const translations = {
     // Screening drill button
     c2s5Next2: "Learn Grey Literature →",
 
-    // AI Workshop — Boolean Query Checker
-    c2aiSectionTitle: "Let AI Review Your Search Syntax",
-    c2aiSectionDesc: "Use AI to practice and refine your search strategies. These tools don't replace your professional judgment, but can help you build, review, and write strategies faster.",
-    c2aiBDesc: "Paste your PubMed search syntax. AI will check Boolean logic, missing synonyms, and suggest improvements.",
-    c2aiBPlaceholder: "e.g., (heart failure) AND (SGLT2 inhibitor OR dapagliflozin) AND (mortality)",
-    c2aiBBtn: "AI Review My Query",
-    c2aiBLoading: "Reviewing…",
-    c2aiBResult: "AI Review Results",
-    c2aiError: "Connection error. Please try again.",
-    c2aiNoResult: "Could not get feedback.",
     c2checkAnswers: "Check Answers",
     c2tryAgain: "Try Again",
     c2correct: "correct",
@@ -1287,11 +1184,6 @@ const translations = {
     c3s6Next: "Learn about dual extraction →",
     c3gameLabel: "Save Dino's Home 🏠",
 
-    // AI Workshop — Extraction Reviewer
-    c3aiLabel: "AI Extraction Workshop",
-    c3aiTitle: "Let AI Review Your Data Extraction",
-    c3aiError: "Connection error. Please try again.",
-    c3aiNoResult: "Could not get feedback.",
 
     // ── Course 4: Effect Sizes & Forest Plots ──
     c4Label: "Course 4",
@@ -1318,7 +1210,7 @@ const translations = {
     c4s4Next: "Anatomy of a forest plot →",
     c4s5Label: "Forest Plot Anatomy",
     c4s5Title: "Building a Forest Plot Piece by Piece",
-    c4s5Intro: "The forest plot is the 'business card' of a meta-analysis — it displays every study's effect, CI, weight, and the pooled result on one figure. Hover over each element below to learn what it represents.",
+    c4s5Intro: "The forest plot is the 'business card' of a meta-analysis — it displays every study's effect, CI, weight, and the pooled result on one figure. Click each element below to learn what it represents.",
     c4s5Next: "Practice reading forest plots →",
     c4s6Label: "Reading Forest Plots",
     c4s6Title: "Three Practice Exercises",

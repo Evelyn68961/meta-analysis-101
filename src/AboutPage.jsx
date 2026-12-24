@@ -49,7 +49,7 @@ export default function AboutPage({ onNavigate, user, onLogin, onLogout }) {
       <section style={{ paddingTop: 100, paddingBottom: 48, textAlign: "center", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, opacity: 0.25, backgroundImage: "radial-gradient(circle, #C8C6C0 0.8px, transparent 0.8px)", backgroundSize: "28px 28px", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, padding: "0 24px", maxWidth: 640, margin: "0 auto" }}>
-          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, fontSize: 12, color: TEAL, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>
+          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, fontSize: 13, color: TEAL, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>
             {t("navAbout")}
           </div>
           <h1 style={{ fontFamily: SERIF, fontSize: "clamp(28px, 5vw, 44px)", fontWeight: 900, lineHeight: 1.15, marginBottom: 16, color: DARK }}>
@@ -88,14 +88,14 @@ export default function AboutPage({ onNavigate, user, onLogin, onLogout }) {
 
         {/* Tech stack */}
         <div style={{ marginTop: 32, textAlign: "center" }}>
-          <p style={{ fontSize: 12, color: "#B0AFAA", letterSpacing: 1, textTransform: "uppercase", fontWeight: 600, marginBottom: 12 }}>
+          <p style={{ fontSize: 13, color: "#B0AFAA", letterSpacing: 1, textTransform: "uppercase", fontWeight: 600, marginBottom: 12 }}>
             {t("aboutBuiltWith")}
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
             {["React", "Vercel", "Supabase", "i18n"].map((tech) => (
               <span key={tech} style={{
                 padding: "5px 14px", borderRadius: 8, background: "#FFFFFF",
-                border: `1px solid ${LIGHT_BORDER}`, fontSize: 12, color: MUTED, fontWeight: 500,
+                border: `1px solid ${LIGHT_BORDER}`, fontSize: 13, color: MUTED, fontWeight: 500,
               }}>{tech}</span>
             ))}
           </div>

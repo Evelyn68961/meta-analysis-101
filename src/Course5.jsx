@@ -36,7 +36,7 @@ function SectionLabel({ text }) {
   return (
     <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
       <div style={{ width: 24, height: 2, background: CRIMSON, borderRadius: 1 }} />
-      <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: CRIMSON }}>{text}</span>
+      <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: CRIMSON }}>{text}</span>
     </div>
   );
 }
@@ -76,15 +76,15 @@ function HeterogeneitySlider({ lang }) {
       <h3 style={{ fontSize: 18, fontWeight: 600, color: DARK, marginBottom: 6, textAlign: "center" }}>
         {lang === "zh" ? "📊 I² 互動滑桿" : "📊 Interactive I² Slider"}
       </h3>
-      <p style={{ fontSize: 13, color: MUTED, textAlign: "center", marginBottom: 20 }}>
+      <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 20 }}>
         {lang === "zh" ? "拖動滑桿，看看研究結果如何「散開」" : "Drag the slider to see how study results 'spread apart'"}
       </p>
 
       <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 20, padding: "0 10px" }}>
-        <span style={{ fontSize: 12, color: MUTED }}>0%</span>
+        <span style={{ fontSize: 13, color: MUTED }}>0%</span>
         <input type="range" min="0" max="95" value={i2} onChange={e => setI2(Number(e.target.value))}
           style={{ flex: 1, accentColor: info.color, height: 6, cursor: "pointer" }} />
-        <span style={{ fontSize: 12, color: MUTED }}>95%</span>
+        <span style={{ fontSize: 13, color: MUTED }}>95%</span>
       </div>
 
       <div style={{ textAlign: "center", marginBottom: 20 }}>
@@ -105,18 +105,18 @@ function HeterogeneitySlider({ lang }) {
             }} />
           );
         })}
-        <div style={{ position: "absolute", bottom: 6, left: "50%", transform: "translateX(-50%)", fontSize: 10, color: MUTED }}>
+        <div style={{ position: "absolute", bottom: 6, left: "50%", transform: "translateX(-50%)", fontSize: 13, color: MUTED }}>
           {lang === "zh" ? "合併效應" : "Pooled effect"}
         </div>
       </div>
 
-      <div style={{ background: `${info.color}0D`, border: `1px solid ${info.color}22`, borderRadius: 10, padding: "12px 16px", fontSize: 13, lineHeight: 1.6, color: info.color, transition: "all 0.3s" }}>
+      <div style={{ background: `${info.color}0D`, border: `1px solid ${info.color}22`, borderRadius: 10, padding: "12px 16px", fontSize: 14, lineHeight: 1.6, color: info.color, transition: "all 0.3s" }}>
         {i2 <= 25
           ? (lang === "zh" ? "研究結果高度一致。合併效應量可以放心解讀。" : "Study results are highly consistent. The pooled effect can be interpreted with confidence.")
           : i2 <= 50
           ? (lang === "zh" ? "有些許差異，但合併效應仍有意義。值得探索異質性來源。" : "Some variation exists, but the pooled effect is still meaningful. Worth exploring sources.")
           : i2 <= 75
-          ? (lang === "zh" ? "大量差異！合併效應需謹慎解讀。應進行亞組分析或統合迴歸來找出原因。" : "Substantial variation! Interpret the pooled effect cautiously. Conduct subgroup analysis or meta-regression.")
+          ? (lang === "zh" ? "大量差異！合併效應需謹慎解讀。應進行次族群分析或統合迴歸來找出原因。" : "Substantial variation! Interpret the pooled effect cautiously. Conduct subgroup analysis or meta-regression.")
           : (lang === "zh" ? "研究結果極度不一致。合併效應可能無代表性——就像平均北極和撒哈拉的溫度。必須探索原因！" : "Results are extremely inconsistent. The pooled effect may be meaningless — like averaging Arctic and Sahara temperatures. Must investigate!")}
       </div>
     </div>
@@ -141,17 +141,17 @@ function HeterogeneitySourceCards({ lang }) {
       key: "method", icon: "🔬", color: "#7B68C8",
       en: "Methodological Diversity", zh: "方法學異質性",
       descEn: "Different study designs (RCT vs observational), blinding approaches, or risk of bias levels.",
-      descZh: "不同的研究設計（臨床試驗 vs 觀察性研究）、盲法方式或偏倚風險水平。",
+      descZh: "不同的研究設計（臨床試驗 vs 觀察性研究）、盲法方式或偏誤風險水平。",
       exEn: "Study A: double-blind RCT. \nStudy B: open-label observational.",
       exZh: "研究 A: 雙盲 RCT。\n研究 B: 開放標籤觀察性研究。",
     },
     {
       key: "stat", icon: "📐", color: "#D4A843",
       en: "Statistical Diversity", zh: "統計異質性",
-      descEn: "Different outcome measurements or time points. The quantified reflection (I², Q) of clinical and methodological differences.",
-      descZh: "不同的結果測量方式或時間點。是臨床和方法學差異在數據上的量化反映（I²、Q）。",
-      exEn: "Study A measures at 6 months. \nStudy B at 12 months.",
-      exZh: "研究 A 在 6 個月測量。\n研究 B 在 12 個月測量。",
+      descEn: "Study results differ by more than chance alone would explain. It is what I², Q and τ² measure, and it often comes from clinical or methodological differences.",
+      descZh: "各研究結果的差距，超出抽樣誤差能解釋的程度。用 I²、Q、τ² 來衡量，背後常是臨床或方法學上的差異。",
+      exEn: "Study A: RR 0.60 (0.50–0.72). \nStudy B: RR 1.05 (0.90–1.22).",
+      exZh: "研究 A：RR 0.60 (0.50–0.72)。\n研究 B：RR 1.05 (0.90–1.22)。",
     },
     {
       key: "unknown", icon: "❓", color: MUTED,
@@ -179,8 +179,8 @@ function HeterogeneitySourceCards({ lang }) {
             <h4 style={{ fontSize: 14, fontWeight: 700, color: isActive ? c.color : DARK, marginBottom: 6 }}>{c[lang]}</h4>
             {isActive && (
               <div style={{ animation: "fadeInCard 0.3s ease-out" }}>
-                <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>{lang === "zh" ? c.descZh : c.descEn}</p>
-                <div style={{ fontSize: 12, color: c.color, background: `${c.color}0D`, borderRadius: 8, padding: "6px 10px", whiteSpace: "pre-line" }}>
+                <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.6, marginBottom: 8 }}>{lang === "zh" ? c.descZh : c.descEn}</p>
+                <div style={{ fontSize: 13, color: c.color, background: `${c.color}0D`, borderRadius: 8, padding: "6px 10px", whiteSpace: "pre-line" }}>
                   {lang === "zh" ? c.exZh : c.exEn}
                 </div>
               </div>
@@ -218,17 +218,17 @@ function SubgroupDemo({ lang }) {
       <h3 style={{ fontSize: 18, fontWeight: 600, color: DARK, marginBottom: 6, textAlign: "center" }}>
         {lang === "zh" ? "🔀 次族群分析示範" : "🔀 Subgroup Analysis Demo"}
       </h3>
-      <p style={{ fontSize: 13, color: MUTED, textAlign: "center", marginBottom: 20 }}>
+      <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 20 }}>
         {lang === "zh" ? "按劑量高低分組，看效應如何不同" : "Split by dose level to see how effects differ"}
       </p>
 
       <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 24 }}>
         <button onClick={() => setShowSubgroups(false)}
-          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${!showSubgroups ? CRIMSON : LIGHT_BORDER}`, background: !showSubgroups ? `${CRIMSON}0D` : "transparent", color: !showSubgroups ? CRIMSON : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
+          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${!showSubgroups ? CRIMSON : LIGHT_BORDER}`, background: !showSubgroups ? `${CRIMSON}0D` : "transparent", color: !showSubgroups ? CRIMSON : MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
           {lang === "zh" ? "整體合併" : "Overall Pooled"}
         </button>
         <button onClick={() => setShowSubgroups(true)}
-          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${showSubgroups ? BLUE : LIGHT_BORDER}`, background: showSubgroups ? `${BLUE}0D` : "transparent", color: showSubgroups ? BLUE : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
+          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${showSubgroups ? BLUE : LIGHT_BORDER}`, background: showSubgroups ? `${BLUE}0D` : "transparent", color: showSubgroups ? BLUE : MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
           {lang === "zh" ? "按劑量分組" : "Split by Dose"}
         </button>
       </div>
@@ -236,52 +236,52 @@ function SubgroupDemo({ lang }) {
       {/* Bar chart representation */}
       <div style={{ display: "flex", flexDirection: "column", gap: 6 }}>
         {showSubgroups && (
-          <div style={{ fontSize: 11, fontWeight: 700, color: CORAL, padding: "4px 0", borderBottom: `1px solid ${CORAL}22`, marginBottom: 4 }}>
+          <div style={{ fontSize: 13, fontWeight: 700, color: CORAL, padding: "4px 0", borderBottom: `1px solid ${CORAL}22`, marginBottom: 4 }}>
             {lang === "zh" ? "高劑量組" : "High Dose Subgroup"}
           </div>
         )}
         {(showSubgroups ? studies.filter(s => s.group === "high") : studies).map((s, i) => (
           <div key={`h-${i}`} style={{ display: "flex", alignItems: "center", gap: 10, height: 24 }}>
-            <div style={{ width: 100, fontSize: 11, color: DARK, textAlign: "right" }}>{s.label}</div>
+            <div style={{ width: 100, fontSize: 13, color: DARK, textAlign: "right" }}>{s.label}</div>
             <div style={{ width: barW(s.es), height: 14, borderRadius: 4, background: showSubgroups ? (s.group === "high" ? CORAL : BLUE) : CRIMSON, transition: "all 0.4s", opacity: 0.7 }} />
-            <div style={{ fontSize: 11, color: MUTED }}>{s.es.toFixed(2)}</div>
+            <div style={{ fontSize: 13, color: MUTED }}>{s.es.toFixed(2)}</div>
           </div>
         ))}
         {showSubgroups && (
           <>
             <div style={{ display: "flex", alignItems: "center", gap: 10, height: 24, paddingTop: 4, borderTop: `1px dashed ${LIGHT_BORDER}` }}>
-              <div style={{ width: 100, fontSize: 11, fontWeight: 700, color: CORAL, textAlign: "right" }}>{lang === "zh" ? "高劑量合併" : "High pooled"}</div>
+              <div style={{ width: 100, fontSize: 13, fontWeight: 700, color: CORAL, textAlign: "right" }}>{lang === "zh" ? "高劑量合併" : "High pooled"}</div>
               <div style={{ width: barW(pooledHigh), height: 14, borderRadius: 4, background: CORAL, transition: "all 0.4s" }} />
-              <div style={{ fontSize: 11, fontWeight: 700, color: CORAL }}>{pooledHigh.toFixed(2)}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: CORAL }}>{pooledHigh.toFixed(2)}</div>
             </div>
 
-            <div style={{ fontSize: 11, fontWeight: 700, color: BLUE, padding: "8px 0 4px", borderBottom: `1px solid ${BLUE}22` }}>
+            <div style={{ fontSize: 13, fontWeight: 700, color: BLUE, padding: "8px 0 4px", borderBottom: `1px solid ${BLUE}22` }}>
               {lang === "zh" ? "低劑量組" : "Low Dose Subgroup"}
             </div>
             {studies.filter(s => s.group === "low").map((s, i) => (
               <div key={`l-${i}`} style={{ display: "flex", alignItems: "center", gap: 10, height: 24 }}>
-                <div style={{ width: 100, fontSize: 11, color: DARK, textAlign: "right" }}>{s.label}</div>
+                <div style={{ width: 100, fontSize: 13, color: DARK, textAlign: "right" }}>{s.label}</div>
                 <div style={{ width: barW(s.es), height: 14, borderRadius: 4, background: BLUE, transition: "all 0.4s", opacity: 0.7 }} />
-                <div style={{ fontSize: 11, color: MUTED }}>{s.es.toFixed(2)}</div>
+                <div style={{ fontSize: 13, color: MUTED }}>{s.es.toFixed(2)}</div>
               </div>
             ))}
             <div style={{ display: "flex", alignItems: "center", gap: 10, height: 24, paddingTop: 4, borderTop: `1px dashed ${LIGHT_BORDER}` }}>
-              <div style={{ width: 100, fontSize: 11, fontWeight: 700, color: BLUE, textAlign: "right" }}>{lang === "zh" ? "低劑量合併" : "Low pooled"}</div>
+              <div style={{ width: 100, fontSize: 13, fontWeight: 700, color: BLUE, textAlign: "right" }}>{lang === "zh" ? "低劑量合併" : "Low pooled"}</div>
               <div style={{ width: barW(pooledLow), height: 14, borderRadius: 4, background: BLUE, transition: "all 0.4s" }} />
-              <div style={{ fontSize: 11, fontWeight: 700, color: BLUE }}>{pooledLow.toFixed(2)}</div>
+              <div style={{ fontSize: 13, fontWeight: 700, color: BLUE }}>{pooledLow.toFixed(2)}</div>
             </div>
           </>
         )}
         {!showSubgroups && (
           <div style={{ display: "flex", alignItems: "center", gap: 10, height: 24, paddingTop: 8, borderTop: `1px dashed ${LIGHT_BORDER}` }}>
-            <div style={{ width: 100, fontSize: 11, fontWeight: 700, color: CRIMSON, textAlign: "right" }}>{lang === "zh" ? "整體合併" : "Overall"}</div>
+            <div style={{ width: 100, fontSize: 13, fontWeight: 700, color: CRIMSON, textAlign: "right" }}>{lang === "zh" ? "整體合併" : "Overall"}</div>
             <div style={{ width: barW(pooledAll), height: 14, borderRadius: 4, background: CRIMSON, transition: "all 0.4s" }} />
-            <div style={{ fontSize: 11, fontWeight: 700, color: CRIMSON }}>{pooledAll.toFixed(2)}</div>
+            <div style={{ fontSize: 13, fontWeight: 700, color: CRIMSON }}>{pooledAll.toFixed(2)}</div>
           </div>
         )}
       </div>
 
-      <div style={{ background: showSubgroups ? `${BLUE}08` : `${CRIMSON}08`, borderRadius: 10, padding: "12px 16px", marginTop: 20, fontSize: 13, lineHeight: 1.6, color: showSubgroups ? BLUE : CRIMSON, transition: "all 0.3s" }}>
+      <div style={{ background: showSubgroups ? `${BLUE}08` : `${CRIMSON}08`, borderRadius: 10, padding: "12px 16px", marginTop: 20, fontSize: 14, lineHeight: 1.6, color: showSubgroups ? BLUE : CRIMSON, transition: "all 0.3s" }}>
         {showSubgroups
           ? (lang === "zh"
             ? "分組後發現：高劑量組效應 (0.55) 遠大於低劑量組 (0.20)。劑量是異質性的重要來源！整體合併的 0.38 掩蓋了這個差異。"
@@ -324,17 +324,17 @@ function FunnelPlotDemo({ lang }) {
       <h3 style={{ fontSize: 18, fontWeight: 600, color: DARK, marginBottom: 6, textAlign: "center" }}>
         {lang === "zh" ? "📐 漏斗圖互動示範" : "📐 Interactive Funnel Plot"}
       </h3>
-      <p style={{ fontSize: 13, color: MUTED, textAlign: "center", marginBottom: 20 }}>
+      <p style={{ fontSize: 14, color: MUTED, textAlign: "center", marginBottom: 20 }}>
         {lang === "zh" ? "比較對稱 vs 不對稱漏斗圖" : "Compare symmetric vs asymmetric funnel plots"}
       </p>
 
       <div style={{ display: "flex", justifyContent: "center", gap: 8, marginBottom: 20 }}>
         <button onClick={() => setBiasMode("symmetric")}
-          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${biasMode === "symmetric" ? GREEN : LIGHT_BORDER}`, background: biasMode === "symmetric" ? `${GREEN}0D` : "transparent", color: biasMode === "symmetric" ? GREEN : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
+          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${biasMode === "symmetric" ? GREEN : LIGHT_BORDER}`, background: biasMode === "symmetric" ? `${GREEN}0D` : "transparent", color: biasMode === "symmetric" ? GREEN : MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
           {lang === "zh" ? "對稱（良好）" : "Symmetric (Good)"}
         </button>
         <button onClick={() => setBiasMode("biased")}
-          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${biasMode === "biased" ? CRIMSON : LIGHT_BORDER}`, background: biasMode === "biased" ? `${CRIMSON}0D` : "transparent", color: biasMode === "biased" ? CRIMSON : MUTED, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
+          style={{ padding: "8px 18px", borderRadius: 8, border: `1.5px solid ${biasMode === "biased" ? CRIMSON : LIGHT_BORDER}`, background: biasMode === "biased" ? `${CRIMSON}0D` : "transparent", color: biasMode === "biased" ? CRIMSON : MUTED, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}>
           {lang === "zh" ? "不對稱（可疑）" : "Asymmetric (Suspicious)"}
         </button>
       </div>
@@ -376,10 +376,10 @@ function FunnelPlotDemo({ lang }) {
         </svg>
       </div>
 
-      <div style={{ background: biasMode === "symmetric" ? `${GREEN}0D` : `${CRIMSON}0D`, borderRadius: 10, padding: "12px 16px", marginTop: 16, fontSize: 13, lineHeight: 1.6, color: biasMode === "symmetric" ? GREEN : CRIMSON, transition: "all 0.3s" }}>
+      <div style={{ background: biasMode === "symmetric" ? `${GREEN}0D` : `${CRIMSON}0D`, borderRadius: 10, padding: "12px 16px", marginTop: 16, fontSize: 14, lineHeight: 1.6, color: biasMode === "symmetric" ? GREEN : CRIMSON, transition: "all 0.3s" }}>
         {biasMode === "symmetric"
           ? (lang === "zh"
-            ? "✅ 漏斗圖對稱：小型研究的效應量均勻分布在合併估計兩側。沒有明顯的發表偏倚跡象。"
+            ? "✅ 漏斗圖對稱：小型研究的效應量均勻分布在合併估計兩側。沒有明顯的發表偏差跡象。"
             : "✅ Symmetric funnel: small studies spread evenly around the pooled estimate. No obvious signs of publication bias.")
           : (lang === "zh"
             ? "⚠ 漏斗圖不對稱：左下角（小型、效應小的研究）缺失。這些研究可能已完成卻未被發表，被鎖在研究者的抽屜裡！"
@@ -401,10 +401,10 @@ function PrismaHighlights({ lang }) {
       descEn: "Report all databases searched, exact search strings, and dates. Others should be able to reproduce your search.", descZh: "報告所有搜尋的資料庫、精確搜尋字串和日期。他人應能重複你的搜尋。" },
     { key: "flow", icon: "📊", en: "PRISMA flow diagram", zh: "PRISMA 流程圖",
       descEn: "Show screening steps: identified → screened → eligible → included, with exclusion reasons.", descZh: "展示篩選步驟：發現 → 篩選 → 合格 → 納入，記錄排除原因。" },
-    { key: "rob", icon: "🚦", en: "Risk of bias assessment", zh: "偏倚風險評估",
+    { key: "rob", icon: "🚦", en: "Risk of bias assessment", zh: "偏誤風險評估",
       descEn: "Report RoB for each study and discuss how it affects confidence in results.", descZh: "報告每項研究的 RoB，並討論其如何影響結果的可信度。" },
     { key: "all", icon: "📄", en: "Report ALL results", zh: "報告所有結果",
-      descEn: "Include non-significant findings. Selective reporting is itself a form of bias.", descZh: "包含不顯著的結果。選擇性報告本身就是一種偏倚。" },
+      descEn: "Include non-significant findings. Selective reporting is itself a form of bias.", descZh: "包含不顯著的結果。選擇性報告本身就是一種偏誤。" },
     { key: "data", icon: "💾", en: "Share your data", zh: "公開你的數據",
       descEn: "PRISMA 2020 encourages open data and analysis code for transparency and reproducibility.", descZh: "PRISMA 2020 鼓勵公開數據和分析代碼，促進透明度和可重複性。" },
   ];
@@ -426,7 +426,7 @@ function PrismaHighlights({ lang }) {
                 textAlign: "center", transition: "all 0.2s",
               }}>
               <div style={{ fontSize: 22, marginBottom: 4 }}>{item.icon}</div>
-              <div style={{ fontSize: 11, fontWeight: 600, color: isActive ? CRIMSON : MUTED, lineHeight: 1.3 }}>
+              <div style={{ fontSize: 13, fontWeight: 600, color: isActive ? CRIMSON : MUTED, lineHeight: 1.3 }}>
                 {item[lang]}
               </div>
             </button>
@@ -440,11 +440,11 @@ function PrismaHighlights({ lang }) {
         borderRadius: 12, transition: "all 0.3s",
       }}>
         {activeItem ? (
-          <p style={{ fontSize: 13, color: CRIMSON, lineHeight: 1.6, margin: 0 }}>
+          <p style={{ fontSize: 14, color: CRIMSON, lineHeight: 1.6, margin: 0 }}>
             {items.find(i => i.key === activeItem)[lang === "zh" ? "descZh" : "descEn"]}
           </p>
         ) : (
-          <p style={{ fontSize: 13, color: "#B0AFAA", textAlign: "center", margin: 0 }}>
+          <p style={{ fontSize: 14, color: "#B0AFAA", textAlign: "center", margin: 0 }}>
             {lang === "zh" ? "👆 點擊上方項目查看說明" : "👆 Click an item above for details"}
           </p>
         )}
@@ -480,7 +480,7 @@ export default function Course5({ onNavigate, user, onLogin, onLogout }) {
     { id: "s2", num: 2, label: lang === "zh" ? "衡量異質性" : "Measuring Heterogeneity" },
     { id: "s3", num: 3, label: lang === "zh" ? "異質性來源" : "Sources" },
     { id: "s4", num: 4, label: lang === "zh" ? "探索異質性" : "Exploring" },
-    { id: "s5", num: 5, label: lang === "zh" ? "發表偏倚" : "Publication Bias" },
+    { id: "s5", num: 5, label: lang === "zh" ? "發表偏差" : "Publication Bias" },
     { id: "s6", num: 6, label: lang === "zh" ? "完整報告" : "Reporting" },
     { id: "game", num: 7, label: lang === "zh" ? "恐龍地圖大逃脫" : "Dino Map Escape" },
   ];
@@ -503,7 +503,7 @@ export default function Course5({ onNavigate, user, onLogin, onLogout }) {
         position: "fixed", top: 76, left: 0, width: 200, zIndex: 50,
         padding: "20px 16px 20px 20px", display: "flex", flexDirection: "column", gap: 2,
       }}>
-        <div style={{ fontSize: 10, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: CRIMSON, marginBottom: 10 }}>
+        <div style={{ fontSize: 13, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: CRIMSON, marginBottom: 10 }}>
           {lang === "zh" ? "課程大綱" : "Contents"}
         </div>
         {catalogItems.map((item) => {
@@ -515,8 +515,8 @@ export default function Course5({ onNavigate, user, onLogin, onLogout }) {
               padding: "8px 10px", borderRadius: 8, transition: "all 0.25s",
               borderLeft: `2.5px solid ${isActive ? CRIMSON : "transparent"}`,
             }}>
-              <span style={{ fontSize: 11, fontWeight: 700, color: isActive ? CRIMSON : "#C0BFB9", minWidth: 16, textAlign: "right", transition: "color 0.25s" }}>{item.num}</span>
-              <span style={{ fontSize: 12.5, fontWeight: isActive ? 600 : 400, color: isActive ? DARK : MUTED, textAlign: "left", lineHeight: 1.35, transition: "all 0.25s" }}>{item.label}</span>
+              <span style={{ fontSize: 13, fontWeight: 700, color: isActive ? CRIMSON : "#C0BFB9", minWidth: 16, textAlign: "right", transition: "color 0.25s" }}>{item.num}</span>
+              <span style={{ fontSize: 13, fontWeight: isActive ? 600 : 400, color: isActive ? DARK : MUTED, textAlign: "left", lineHeight: 1.35, transition: "all 0.25s" }}>{item.label}</span>
             </button>
           );
         })}
@@ -538,7 +538,7 @@ export default function Course5({ onNavigate, user, onLogin, onLogout }) {
       <section id="hero" style={{ paddingTop: 90, paddingBottom: 48, textAlign: "center", position: "relative", overflow: "hidden" }}>
         <div style={{ position: "absolute", inset: 0, opacity: 0.15, backgroundImage: `radial-gradient(circle, ${CRIMSON}55 0.8px, transparent 0.8px)`, backgroundSize: "28px 28px", pointerEvents: "none" }} />
         <div style={{ position: "relative", zIndex: 1, padding: "0 24px", maxWidth: 680, margin: "0 auto" }}>
-          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${CRIMSON}0D`, border: `1px solid ${CRIMSON}22`, fontSize: 12, color: CRIMSON, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>{t("c5Label")}</div>
+          <div style={{ display: "inline-block", padding: "6px 18px", borderRadius: 20, background: `${CRIMSON}0D`, border: `1px solid ${CRIMSON}22`, fontSize: 13, color: CRIMSON, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", marginBottom: 24 }}>{t("c5Label")}</div>
           <h1 style={{ fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: "clamp(28px, 5vw, 48px)", fontWeight: 900, lineHeight: 1.15, marginBottom: 16, color: DARK }}>
             {t("c5Title")}
           </h1>
@@ -647,22 +647,22 @@ export default function Course5({ onNavigate, user, onLogin, onLogout }) {
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>
         {onNavigate && (
           <div style={{ marginBottom: 24, display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-            <button onClick={() => onNavigate("course4")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("course4")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "← 回到 Course 4" : "← Back to Course 4"}
             </button>
-            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
+            <button onClick={() => onNavigate("hub")} style={{ background: "transparent", border: `1.5px solid ${LIGHT_BORDER}`, color: MUTED, padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", transition: "all 0.2s" }}
               onMouseEnter={(e) => { e.target.style.borderColor = TEAL; e.target.style.color = TEAL; }}
               onMouseLeave={(e) => { e.target.style.borderColor = LIGHT_BORDER; e.target.style.color = MUTED; }}>
               {lang === "zh" ? "課程總覽" : "Course Hub"}
             </button>
-            <button style={{ background: CRIMSON, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 13, fontWeight: 600, cursor: "default", opacity: 0.5 }}>
+            <button style={{ background: CRIMSON, border: "none", color: "#FFF", padding: "10px 22px", borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "default", opacity: 0.5 }}>
               {lang === "zh" ? "🎓 課程完成！" : "🎓 Course Complete!"}
             </button>
           </div>
         )}
-        <p style={{ fontSize: 13, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c5Label")}: {t("c5Subtitle")}</p>
+        <p style={{ fontSize: 14, color: "#B0AFAA", lineHeight: 1.8 }}>Meta-Analysis 101 — {t("c5Label")}: {t("c5Subtitle")}</p>
         <div style={{ marginTop: 12, fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: 14, color: TEAL, fontWeight: 600 }}>統合分析 101</div>
       </footer>
     </div>

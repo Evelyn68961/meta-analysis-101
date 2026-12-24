@@ -24,13 +24,13 @@ const T = {
     step2: "搜尋策略",
     step3: "納入研究",
     step4: "資料萃取",
-    step5: "偏差風險評估",
+    step5: "偏誤風險評估",
     next: "下一步",
     prev: "上一步",
     save: "儲存進度",
     topicLabel: "你想回答什麼臨床問題？",
     topicPlaceholder: "例如：SGLT2 抑制劑是否能延緩慢性腎臟病進展？",
-    topicHint: "輸入一個具體的臨床問題。AI 會幫你確認 PICO 是否完整。",
+    topicHint: "輸入一個具體的臨床問題，再把它拆成 P、I、C、O 四欄。",
     picoP: "族群 (Population)",
     picoI: "介入措施 (Intervention)",
     picoC: "對照 (Comparator)",
@@ -39,10 +39,6 @@ const T = {
     picoIPh: "例如：SGLT2 抑制劑 (dapagliflozin, empagliflozin)",
     picoCPh: "例如：安慰劑或標準治療",
     picoOPh: "例如：eGFR 下降速率、腎臟替代治療發生率",
-    aiCheck: "AI 檢查",
-    aiChecking: "AI 分析中...",
-    aiPass: "✅ PICO 通過檢查",
-    aiFail: "需要修改 — 請參考 AI 建議",
     // Step 2
     dbLabel: "選擇搜尋資料庫",
     boolLabel: "Boolean 搜尋策略",
@@ -50,7 +46,6 @@ const T = {
     boolPlaceholder: "(population terms) AND (intervention terms) AND (outcome terms)",
     greyLabel: "灰色文獻來源（選填）",
     greyPlaceholder: "例如：ClinicalTrials.gov、WHO ICTRP、會議摘要",
-    searchAiCheck: "AI 檢查搜尋策略",
     // Step 3
     addStudy: "＋ 新增研究",
     studyCitation: "引用格式",
@@ -99,20 +94,20 @@ const T = {
     nGroup: "人數",
     txGroup: "介入組",
     ctrlGroup: "對照組",
-    effectAuto: "效果量將自動計算。如需進行次群組分析或統合迴歸，可新增調節變項欄位。",
+    effectAuto: "效果量將自動計算。如需進行次族群分析或統合迴歸，可新增調節變項欄位。",
     addModerator: "＋ 新增調節變項",
     moderatorName: "變項名稱",
     moderatorNamePh: "例如：研究地區、劑量 (mg)、追蹤時間 (週)",
     removeModerator: "移除此欄位",
-    moderatorHint: "調節變項可用於分析篇的次群組分析和統合迴歸。",
+    moderatorHint: "調節變項可用於分析篇的次族群分析和統合迴歸。",
     // Step 5
     robDomains: ["隨機化過程", "偏離預期介入", "缺失結果數據", "結果測量", "選擇性結果報告"],
     robLow: "低",
     robSome: "部分疑慮",
     robHigh: "高",
-    robOverall: "整體偏差風險",
+    robOverall: "整體偏誤風險",
     rob2SectionTitle: "隨機對照試驗 (RoB 2)",
-    robMigrationTitle: "🔄 偏差風險評估已升級為 RoB 2",
+    robMigrationTitle: "🔄 偏誤風險評估已升級為 RoB 2",
     robMigrationBody: "你之前儲存的 RoB 評分已遷移：「隨機化」欄位的評分被保留，其他四個欄位因領域定義改變而清空。請依照新的 RoB 2 定義重新評分。",
     robMigrationDismiss: "了解 ✕",
     robinsISectionTitle: "非隨機研究 (ROBINS-I)",
@@ -150,7 +145,7 @@ const T = {
     save: "Save Progress",
     topicLabel: "What clinical question do you want to answer?",
     topicPlaceholder: "e.g., Do SGLT2 inhibitors slow CKD progression?",
-    topicHint: "Enter a specific clinical question. AI will help validate your PICO.",
+    topicHint: "Enter a specific clinical question, then break it into P, I, C and O below.",
     picoP: "Population",
     picoI: "Intervention",
     picoC: "Comparator",
@@ -159,10 +154,6 @@ const T = {
     picoIPh: "e.g., SGLT2 inhibitors (dapagliflozin, empagliflozin)",
     picoCPh: "e.g., Placebo or standard of care",
     picoOPh: "e.g., Rate of eGFR decline, incidence of renal replacement therapy",
-    aiCheck: "AI Check",
-    aiChecking: "AI analyzing...",
-    aiPass: "✅ PICO passed review",
-    aiFail: "Revision needed — see AI suggestions",
     // Step 2
     dbLabel: "Select search databases",
     boolLabel: "Boolean search strategy",
@@ -170,7 +161,6 @@ const T = {
     boolPlaceholder: "(population terms) AND (intervention terms) AND (outcome terms)",
     greyLabel: "Grey literature sources (optional)",
     greyPlaceholder: "e.g., ClinicalTrials.gov, WHO ICTRP, conference abstracts",
-    searchAiCheck: "AI Check Search Strategy",
     // Step 3
     addStudy: "+ Add Study",
     studyCitation: "Citation",
@@ -272,8 +262,8 @@ const DEMO_PROJECT = {
     { id: "s1", citation: "Perkovic et al., 2019, NEJM (CREDENCE)", design: "RCT", n: 4401, population: "T2DM + CKD, eGFR 30-90", intervention: "Canagliflozin 100mg", comparator: "Placebo", outcome: "Composite kidney outcome", included: true, excludeReason: "", outcomeType: "binary", tx: { events: 245, total: 2202 }, ctrl: { events: 340, total: 2199 }, rob: { randomization: "low", deviations: "low", missing: "low", measurement: "low", selection: "low", overall: "low" }, moderators: { "Population Focus": "CKD-specific", "Drug": "Canagliflozin" } },
     { id: "s2", citation: "Heerspink et al., 2020, NEJM (DAPA-CKD)", design: "RCT", n: 4304, population: "CKD ± T2DM, eGFR 25-75", intervention: "Dapagliflozin 10mg", comparator: "Placebo", outcome: "Composite kidney outcome", included: true, excludeReason: "", outcomeType: "binary", tx: { events: 197, total: 2152 }, ctrl: { events: 312, total: 2152 }, rob: { randomization: "low", deviations: "low", missing: "low", measurement: "low", selection: "low", overall: "low" }, moderators: { "Population Focus": "CKD-specific", "Drug": "Dapagliflozin" } },
     { id: "s3", citation: "EMPA-KIDNEY Collaborative, 2023, NEJM", design: "RCT", n: 6609, population: "CKD ± T2DM, eGFR 20-45 or 45-90+ACR", intervention: "Empagliflozin 10mg", comparator: "Placebo", outcome: "Composite kidney outcome", included: true, excludeReason: "", outcomeType: "binary", tx: { events: 432, total: 3304 }, ctrl: { events: 558, total: 3305 }, rob: { randomization: "low", deviations: "low", missing: "low", measurement: "low", selection: "low", overall: "low" }, moderators: { "Population Focus": "CKD-specific", "Drug": "Empagliflozin" } },
-    { id: "s4", citation: "Zinman et al., 2015, NEJM (EMPA-REG OUTCOME)", design: "RCT", n: 7020, population: "T2DM + high CV risk", intervention: "Empagliflozin 10/25mg", comparator: "Placebo", outcome: "Incident/worsening nephropathy", included: true, excludeReason: "", outcomeType: "binary", tx: { events: 525, total: 4687 }, ctrl: { events: 388, total: 2333 }, rob: { randomization: "low", deviations: "low", missing: "some", measurement: "low", selection: "low", overall: "some" }, moderators: { "Population Focus": "High CV risk", "Drug": "Empagliflozin" } },
-    { id: "s5", citation: "Neal et al., 2017, NEJM (CANVAS)", design: "RCT", n: 10142, population: "T2DM + high CV risk", intervention: "Canagliflozin 100/300mg", comparator: "Placebo", outcome: "Renal composite", included: true, excludeReason: "", outcomeType: "binary", tx: { events: 245, total: 5795 }, ctrl: { events: 186, total: 4347 }, rob: { randomization: "low", deviations: "some", missing: "some", measurement: "low", selection: "low", overall: "some" }, moderators: { "Population Focus": "High CV risk", "Drug": "Canagliflozin" } },
+    { id: "s4", citation: "Wanner et al., 2016, NEJM (EMPA-REG OUTCOME)", design: "RCT", n: 6185, population: "T2DM + high CV risk", intervention: "Empagliflozin 10/25mg", comparator: "Placebo", outcome: "Incident/worsening nephropathy", included: true, excludeReason: "", outcomeType: "binary", tx: { events: 525, total: 4124 }, ctrl: { events: 388, total: 2061 }, rob: { randomization: "low", deviations: "low", missing: "some", measurement: "low", selection: "low", overall: "some" }, moderators: { "Population Focus": "High CV risk", "Drug": "Empagliflozin" } },
+    { id: "s5", citation: "Mosenzon et al., 2019, Lancet Diabetes Endocrinol (DECLARE-TIMI 58)", design: "RCT", n: 17160, population: "T2DM + high CV risk", intervention: "Dapagliflozin 10mg", comparator: "Placebo", outcome: "Sustained eGFR decline ≥40% to <60", included: true, excludeReason: "", outcomeType: "binary", tx: { events: 120, total: 8582 }, ctrl: { events: 221, total: 8578 }, rob: { randomization: "low", deviations: "some", missing: "some", measurement: "low", selection: "low", overall: "some" }, moderators: { "Population Focus": "High CV risk", "Drug": "Dapagliflozin" } },
   ],
   moderatorColumns: ["Population Focus", "Drug"],
 };
@@ -321,43 +311,35 @@ function migrateStudyRob(study) {
 // ═══ REUSABLE UI COMPONENTS ═══
 function StepIndicator({ steps, current, onStepClick }) {
   return (
-    <div style={{ display: "flex", gap: 0, marginBottom: 32, overflowX: "auto", padding: "0 0 8px" }}>
-      {steps.map((label, i) => {
-        const active = i === current;
-        const done = i < current;
-        const clickable = done || active;
-        return (
-          <div key={i} style={{ display: "flex", alignItems: "center", flex: 1, minWidth: 0 }}>
-            <div
-              onClick={() => clickable && onStepClick && onStepClick(i)}
-              style={{
-                display: "flex", alignItems: "center", gap: 8, padding: "8px 12px",
-                borderRadius: 10, background: active ? `${GOLD}14` : "transparent",
-                transition: "all 0.3s", minWidth: 0,
-                cursor: clickable ? "pointer" : "default",
-              }}
-            >
-              <div style={{
-                width: 28, height: 28, borderRadius: "50%", flexShrink: 0,
-                background: done ? GREEN : active ? GOLD : LIGHT_BORDER,
-                color: done || active ? "#FFF" : MUTED,
-                display: "flex", alignItems: "center", justifyContent: "center",
-                fontSize: 12, fontWeight: 700, transition: "all 0.3s",
-              }}>
-                {done ? "✓" : i + 1}
+    <div style={{ marginBottom: 28 }}>
+      <style>{`.step-now { display: none; } @media (max-width: 640px) { .step-label { display: none; } .step-now { display: block; } }`}</style>
+      <div style={{ display: "flex" }}>
+        {steps.map((label, i) => {
+          const active = i === current;
+          const done = i < current;
+          const clickable = done || active;
+          const line = (on, show) => (
+            <div style={{ flex: 1, height: 2, background: !show ? "transparent" : on ? GREEN : LIGHT_BORDER }} />
+          );
+          return (
+            <div key={i} style={{ flex: 1, minWidth: 0, textAlign: "center" }}>
+              <div style={{ display: "flex", alignItems: "center" }}>
+                {line(i <= current, i > 0)}
+                <button type="button" aria-label={label} aria-current={active ? "step" : undefined}
+                  onClick={() => clickable && onStepClick && onStepClick(i)}
+                  style={{
+                    width: 32, height: 32, borderRadius: "50%", flexShrink: 0, margin: "0 6px", border: "none", padding: 0,
+                    background: done ? GREEN : active ? GOLD : LIGHT_BORDER, color: done || active ? "#FFF" : MUTED,
+                    fontSize: 14, fontWeight: 700, fontFamily: FONT, cursor: clickable ? "pointer" : "default",
+                  }}>{done ? "✓" : i + 1}</button>
+                {line(done, i < steps.length - 1)}
               </div>
-              <span style={{
-                fontSize: 12, fontWeight: active ? 600 : 400,
-                color: active ? DARK : MUTED,
-                whiteSpace: "nowrap", overflow: "hidden", textOverflow: "ellipsis",
-              }}>{label}</span>
+              <div className="step-label" style={{ marginTop: 6, padding: "0 4px", fontSize: 14, lineHeight: 1.4, fontWeight: active ? 600 : 400, color: active ? DARK : MUTED }}>{label}</div>
             </div>
-            {i < steps.length - 1 && (
-              <div style={{ flex: 1, height: 2, background: done ? GREEN : LIGHT_BORDER, minWidth: 12, margin: "0 4px", transition: "background 0.3s" }} />
-            )}
-          </div>
-        );
-      })}
+          );
+        })}
+      </div>
+      {steps[current] && <div className="step-now" style={{ marginTop: 10, textAlign: "center", fontSize: 15, fontWeight: 600, color: DARK }}>{steps[current]}</div>}
     </div>
   );
 }
@@ -370,7 +352,7 @@ function InputField({ label, value, onChange, placeholder, multiline, style = {}
   };
   return (
     <div style={{ marginBottom: 16 }}>
-      {label && <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 6 }}>{label}</label>}
+      {label && <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 6 }}>{label}</label>}
       {multiline ? (
         <textarea value={value} onChange={e => onChange(e.target.value)} placeholder={placeholder}
           rows={3} style={{ ...shared, resize: "vertical" }}
@@ -416,31 +398,9 @@ function Hint({ children }) {
   return (
     <div style={{
       background: `${GOLD}08`, border: `1px solid ${GOLD}22`, borderRadius: 10,
-      padding: "10px 14px", fontSize: 13, color: MUTED, lineHeight: 1.6, marginBottom: 16,
+      padding: "10px 14px", fontSize: 14, color: MUTED, lineHeight: 1.6, marginBottom: 16,
     }}>
       💡 {children}
-    </div>
-  );
-}
-
-function AiFeedbackBox({ feedback, loading, lang }) {
-  if (loading) return (
-    <div style={{ background: `${GOLD}08`, borderRadius: 12, padding: 16, marginTop: 12, textAlign: "center" }}>
-      <div style={{ fontSize: 13, color: GOLD }}>
-        {lang === "zh" ? "AI 分析中..." : "AI analyzing..."}
-        <span style={{ display: "inline-block", animation: "pulse 1.2s infinite" }}> ⏳</span>
-      </div>
-    </div>
-  );
-  if (!feedback) return null;
-  const isPass = feedback.includes("✅");
-  return (
-    <div style={{
-      background: isPass ? `${GREEN}08` : `${AMBER}08`,
-      border: `1px solid ${isPass ? GREEN : AMBER}30`,
-      borderRadius: 12, padding: 16, marginTop: 12,
-    }}>
-      <div style={{ fontSize: 13, color: DARK, lineHeight: 1.7, whiteSpace: "pre-wrap" }}>{feedback}</div>
     </div>
   );
 }
@@ -448,102 +408,27 @@ function AiFeedbackBox({ feedback, loading, lang }) {
 // ═══ STEP 1: PICO ═══
 function Step1Pico({ project, setProject, lang }) {
   const tx = T[lang];
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiFeedback, setAiFeedback] = useState(project._picoFeedback || null);
-  const [picoPass, setPicoPass] = useState(project._picoPass || false);
-  const abortRef = useRef(null);
-  useEffect(() => () => { abortRef.current?.abort(); }, []);
-
   const { pico } = project;
-  const setPico = (field, val) => setProject(prev => ({ ...prev, pico: { ...prev.pico, [field]: val }, _picoPass: false, _picoFeedback: null }));
-
-  const canCheck = pico.p.trim() && pico.i.trim() && pico.c.trim() && pico.o.trim() && project.topic.trim();
-
-  const handleAiCheck = async () => {
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setAiLoading(true);
-    setAiFeedback(null);
-    setPicoPass(false);
-    const isZh = lang === "zh";
-    const systemPrompt = isZh
-      ? `你是一位統合分析方法學專家。學生正在為自己的統合分析定義 PICO。
-請評估：
-1. 每個元素是否具體且可搜尋？
-2. 這個問題是否適合以系統性文獻回顧回答？
-3. 是否可能有足夠的研究來回答？
-若 PICO 合理且可行，以「✅」開頭回答。
-若需要修改，以「⚠️」開頭，並給出具體建議。
-用繁體中文簡潔回答（4-6句）。不要使用 Markdown 格式。`
-      : `You are a meta-analysis methodology expert. The student is defining a PICO for their own meta-analysis.
-Evaluate:
-1. Is each component specific and searchable?
-2. Is the question answerable via systematic review?
-3. Are there likely enough studies on this topic?
-If the PICO is reasonable and feasible, start with "✅".
-If revisions are needed, start with "⚠️" and give specific suggestions.
-Be concise (4-6 sentences). No Markdown formatting.`;
-
-    const userMsg = `Clinical question: ${project.topic}\nP: ${pico.p}\nI: ${pico.i}\nC: ${pico.c}\nO: ${pico.o}`;
-
-    try {
-      const response = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system: systemPrompt, userMessage: userMsg }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        setAiFeedback(isZh ? "AI 服務暫時無法使用，請稍後再試。" : "AI service temporarily unavailable. Please try again later.");
-        return;
-      }
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(item => item.text || "").join("") || (isZh ? "無法取得回饋" : "Could not get feedback");
-      const pass = text.includes("✅");
-      setAiFeedback(text);
-      setPicoPass(pass);
-      // Only persist successful AI replies — never persist a connection-error string.
-      setProject(prev => ({ ...prev, _picoFeedback: text, _picoPass: pass }));
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      console.error("PICO AI check failed:", err);
-      setAiFeedback(isZh ? "連線錯誤，請稍後重試。" : "Connection error. Please try again.");
-    } finally {
-      if (abortRef.current === controller) {
-        abortRef.current = null;
-        setAiLoading(false);
-      }
-    }
-  };
+  const setPico = (field, val) => setProject(prev => ({ ...prev, pico: { ...prev.pico, [field]: val } }));
 
   return (
     <div>
       <InputField
         label={tx.topicLabel}
         value={project.topic}
-        onChange={val => setProject(prev => ({ ...prev, topic: val, _picoPass: false, _picoFeedback: null }))}
+        onChange={val => setProject(prev => ({ ...prev, topic: val }))}
         placeholder={tx.topicPlaceholder}
         multiline
       />
       <Hint>{tx.topicHint}</Hint>
 
-      <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12, marginTop: 8 }}>
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 280px), 1fr))", gap: 12, marginTop: 8 }}>
         <InputField label={tx.picoP} value={pico.p} onChange={v => setPico("p", v)} placeholder={tx.picoPPh} />
         <InputField label={tx.picoI} value={pico.i} onChange={v => setPico("i", v)} placeholder={tx.picoIPh} />
         <InputField label={tx.picoC} value={pico.c} onChange={v => setPico("c", v)} placeholder={tx.picoCPh} />
         <InputField label={tx.picoO} value={pico.o} onChange={v => setPico("o", v)} placeholder={tx.picoOPh} />
       </div>
 
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8 }}>
-        <Btn primary onClick={handleAiCheck} disabled={!canCheck || aiLoading}>
-          {aiLoading ? tx.aiChecking : `🤖 ${tx.aiCheck}`}
-        </Btn>
-        {picoPass && <span style={{ fontSize: 13, color: GREEN, fontWeight: 600 }}>{tx.aiPass}</span>}
-      </div>
-
-      <AiFeedbackBox feedback={aiFeedback} loading={aiLoading} lang={lang} />
     </div>
   );
 }
@@ -556,16 +441,10 @@ const DATABASES = [
 
 function Step2Search({ project, setProject, lang }) {
   const tx = T[lang];
-  const [aiLoading, setAiLoading] = useState(false);
-  const [aiFeedback, setAiFeedback] = useState(project._searchFeedback || null);
-  const abortRef = useRef(null);
-  useEffect(() => () => { abortRef.current?.abort(); }, []);
-
   const search = project.search || { databases: [], booleanQuery: "", greyLiterature: "" };
   const setSearch = (field, val) => setProject(prev => ({
     ...prev,
     search: { ...prev.search, [field]: val },
-    _searchFeedback: null,
   }));
 
   const toggleDb = (db) => {
@@ -575,72 +454,15 @@ function Step2Search({ project, setProject, lang }) {
     setSearch("databases", dbs);
   };
 
-  const canCheck = search.databases.length >= 2 && search.booleanQuery.trim().length > 10;
-
-  const handleAiCheck = async () => {
-    abortRef.current?.abort();
-    const controller = new AbortController();
-    abortRef.current = controller;
-    setAiLoading(true);
-    setAiFeedback(null);
-    const isZh = lang === "zh";
-    const systemPrompt = isZh
-      ? `你是一位系統性文獻回顧搜尋策略專家。學生正在為以下 PICO 設計搜尋策略：
-P: ${project.pico.p} | I: ${project.pico.i} | C: ${project.pico.c} | O: ${project.pico.o}
-請評估：
-1. 資料庫選擇是否充足且合理？
-2. Boolean 語法是否正確？(AND/OR/NOT 使用是否恰當）
-3. 搜尋詞是否涵蓋同義詞與 MeSH 詞？
-4. 是否有遺漏的重要搜尋概念？
-以「✅」或「⚠️」開頭簡潔回答（4-6句）。用繁體中文。不要使用 Markdown。`
-      : `You are a systematic review search strategy expert. The student is designing a search for:
-P: ${project.pico.p} | I: ${project.pico.i} | C: ${project.pico.c} | O: ${project.pico.o}
-Evaluate:
-1. Are the database choices sufficient and appropriate?
-2. Is the Boolean syntax correct? (proper use of AND/OR/NOT)
-3. Do search terms cover synonyms and MeSH terms?
-4. Any missing important search concepts?
-Start with "✅" or "⚠️". Be concise (4-6 sentences). No Markdown.`;
-
-    const userMsg = `Databases: ${search.databases.join(", ")}\nBoolean: ${search.booleanQuery}\nGrey literature: ${search.greyLiterature || "none specified"}`;
-    try {
-      const response = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system: systemPrompt, userMessage: userMsg }),
-        signal: controller.signal,
-      });
-      if (!response.ok) {
-        setAiFeedback(isZh ? "AI 服務暫時無法使用，請稍後再試。" : "AI service temporarily unavailable. Please try again later.");
-        return;
-      }
-      const data = await response.json();
-      if (controller.signal.aborted) return;
-      const text = data.content?.map(item => item.text || "").join("") || (isZh ? "無法取得回饋" : "Could not get feedback");
-      setAiFeedback(text);
-      // Only persist successful AI replies — never persist a connection-error string.
-      setProject(prev => ({ ...prev, _searchFeedback: text }));
-    } catch (err) {
-      if (err.name === "AbortError") return;
-      console.error("Search AI check failed:", err);
-      setAiFeedback(isZh ? "連線錯誤" : "Connection error");
-    } finally {
-      if (abortRef.current === controller) {
-        abortRef.current = null;
-        setAiLoading(false);
-      }
-    }
-  };
-
   return (
     <div>
-      <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 10 }}>{tx.dbLabel}</label>
+      <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 10 }}>{tx.dbLabel}</label>
       <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: 20 }}>
         {DATABASES.map(db => {
           const selected = search.databases.includes(db);
           return (
             <button key={db} onClick={() => toggleDb(db)} style={{
-              padding: "6px 14px", borderRadius: 20, fontSize: 13, fontFamily: FONT,
+              padding: "6px 14px", borderRadius: 20, fontSize: 14, fontFamily: FONT,
               border: `1.5px solid ${selected ? GOLD : LIGHT_BORDER}`,
               background: selected ? `${GOLD}14` : CARD_BG,
               color: selected ? GOLD : MUTED, cursor: "pointer",
@@ -666,13 +488,6 @@ Start with "✅" or "⚠️". Be concise (4-6 sentences). No Markdown.`;
         placeholder={tx.greyPlaceholder}
       />
 
-      <div style={{ display: "flex", alignItems: "center", gap: 12, marginTop: 8 }}>
-        <Btn primary onClick={handleAiCheck} disabled={!canCheck || aiLoading}>
-          {aiLoading ? tx.aiChecking : `🤖 ${tx.searchAiCheck}`}
-        </Btn>
-      </div>
-
-      <AiFeedbackBox feedback={aiFeedback} loading={aiLoading} lang={lang} />
     </div>
   );
 }
@@ -764,11 +579,11 @@ function PrismaFlowChart({ project, setProject, lang }) {
   const boxManual = { ...boxBase, background: CARD_BG, border: `1.5px dashed ${LIGHT_BORDER}` };
   const boxAuto = { ...boxBase, background: `${GOLD}06`, border: `1px solid ${LIGHT_BORDER}` };
   const stageLabel = (color, text) => (
-    <div style={{ fontSize: 10, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase", color, marginBottom: 4 }}>{text}</div>
+    <div style={{ fontSize: 13, fontWeight: 700, letterSpacing: 1.2, textTransform: "uppercase", color, marginBottom: 4 }}>{text}</div>
   );
   const tag = (type) => (
     <span style={{
-      display: "inline-block", fontSize: 10, padding: "1px 6px", borderRadius: 4, marginLeft: 6, fontWeight: 600,
+      display: "inline-block", fontSize: 13, padding: "1px 6px", borderRadius: 4, marginLeft: 6, fontWeight: 600,
       background: type === "auto" ? `${GREEN}14` : `${AMBER}14`,
       color: type === "auto" ? GREEN : AMBER,
     }}>{type === "auto" ? tx.prismaAuto : tx.prismaYouEnter}</span>
@@ -803,27 +618,27 @@ function PrismaFlowChart({ project, setProject, lang }) {
         <div style={{ fontSize: 15, fontWeight: 600, color: DARK }}>{tx.prismaTitle}</div>
         <div style={{ display: "flex", gap: 6 }}>
           <button data-no-export onClick={() => window.open("https://estech.shinyapps.io/prisma_flowdiagram/", "_blank")} style={{
-            padding: "5px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+            padding: "5px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600,
             fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`,
             background: CARD_BG, color: MUTED, display: "flex", alignItems: "center", gap: 4,
           }}>{lang === "zh" ? "正式 PRISMA 產生器 ↗" : "Formal PRISMA generator ↗"}</button>
           <button data-no-export onClick={downloadPNG} style={{
-            padding: "5px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600,
+            padding: "5px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600,
             fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`,
             background: CARD_BG, color: MUTED, display: "flex", alignItems: "center", gap: 4,
           }}>⬇ {tx.prismaDownload}</button>
         </div>
       </div>
-      <p style={{ fontSize: 13, color: MUTED, lineHeight: 1.6, marginBottom: 12 }}>{tx.prismaDesc}</p>
+      <p style={{ fontSize: 14, color: MUTED, lineHeight: 1.6, marginBottom: 12 }}>{tx.prismaDesc}</p>
 
       {/* Database pills from Step 2 */}
       {databases.length > 0 && (
         <div style={{ marginBottom: 12 }}>
-          <span style={{ fontSize: 12, color: MUTED }}>{tx.prismaDbFrom}</span>
+          <span style={{ fontSize: 13, color: MUTED }}>{tx.prismaDbFrom}</span>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 4, marginTop: 4 }}>
             {databases.map(db => (
               <span key={db} style={{
-                fontSize: 11, padding: "2px 8px", borderRadius: 12,
+                fontSize: 13, padding: "2px 8px", borderRadius: 12,
                 background: `${GOLD}10`, color: GOLD, border: `0.5px solid ${GOLD}30`, fontWeight: 500,
               }}>{db}</span>
             ))}
@@ -838,7 +653,7 @@ function PrismaFlowChart({ project, setProject, lang }) {
         <div style={boxManual}>
           {stageLabel(GOLD, tx.prismaIdentification)}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 13, color: MUTED }}>{tx.prismaRecordsId}:</span>
+            <span style={{ fontSize: 14, color: MUTED }}>{tx.prismaRecordsId}:</span>
             {numInput("recordsIdentified")}
           </div>
         </div>
@@ -848,14 +663,14 @@ function PrismaFlowChart({ project, setProject, lang }) {
         <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 10, width: "100%" }}>
           <div style={{ ...boxManual, maxWidth: 280 }}>
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 13, color: MUTED }}>{tx.prismaDuplicates}:</span>
+              <span style={{ fontSize: 14, color: MUTED }}>{tx.prismaDuplicates}:</span>
               {numInput("afterDedup")}
             </div>
           </div>
           <div style={{ width: 28, height: 1, background: LIGHT_BORDER, flexShrink: 0 }} />
           <div style={{
             border: `1px solid ${LIGHT_BORDER}`, borderRadius: 8, padding: "6px 10px",
-            fontSize: 12, color: MUTED, background: CARD_BG, textAlign: "center", minWidth: 100,
+            fontSize: 13, color: MUTED, background: CARD_BG, textAlign: "center", minWidth: 100,
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 4, justifyContent: "center", flexWrap: "wrap" }}>
               {numInput("duplicatesRemoved")}
@@ -870,14 +685,14 @@ function PrismaFlowChart({ project, setProject, lang }) {
           <div style={{ ...boxManual, maxWidth: 280 }}>
             {stageLabel("#7B68C8", tx.prismaScreening)}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 13, color: MUTED }}>{tx.prismaTitleAbstract}:</span>
+              <span style={{ fontSize: 14, color: MUTED }}>{tx.prismaTitleAbstract}:</span>
               {numInput("titleAbstractScreened")}
             </div>
           </div>
           <div style={{ width: 28, height: 1, background: LIGHT_BORDER, flexShrink: 0 }} />
           <div style={{
             border: `1px solid ${LIGHT_BORDER}`, borderRadius: 8, padding: "6px 10px",
-            fontSize: 12, color: MUTED, background: CARD_BG, textAlign: "center", minWidth: 100,
+            fontSize: 13, color: MUTED, background: CARD_BG, textAlign: "center", minWidth: 100,
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 4, justifyContent: "center", flexWrap: "wrap" }}>
               {numInput("titleAbstractExcluded")}
@@ -892,21 +707,21 @@ function PrismaFlowChart({ project, setProject, lang }) {
           <div style={{ ...boxAuto, maxWidth: 280 }}>
             {stageLabel(GREEN, tx.prismaEligibility)}
             <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-              <span style={{ fontSize: 13, color: MUTED }}>{tx.prismaFullText}:</span>
+              <span style={{ fontSize: 14, color: MUTED }}>{tx.prismaFullText}:</span>
               {numInput("fullTextAssessed", String(totalStudies || ""))}
             </div>
           </div>
           <div style={{ width: 28, height: 1, background: LIGHT_BORDER, flexShrink: 0 }} />
           <div style={{
             border: `1px solid ${LIGHT_BORDER}`, borderRadius: 8, padding: "6px 10px",
-            fontSize: 12, color: MUTED, background: CARD_BG, textAlign: "left", minWidth: 100, maxWidth: 180,
+            fontSize: 13, color: MUTED, background: CARD_BG, textAlign: "left", minWidth: 100, maxWidth: 180,
           }}>
             <div style={{ display: "flex", alignItems: "center", gap: 4, justifyContent: "center", flexWrap: "wrap", marginBottom: excludedCount > 0 ? 4 : 0 }}>
               {numInput("fullTextExcluded", String(excludedCount || ""))}
               <span>{tx.prismaExclWithReason}</span>
             </div>
             {excludedCount > 0 && Object.entries(reasonGroups).map(([reason, count]) => (
-              <div key={reason} style={{ fontSize: 11, lineHeight: 1.4, color: MUTED }}>{reason} ({count})</div>
+              <div key={reason} style={{ fontSize: 13, lineHeight: 1.4, color: MUTED }}>{reason} ({count})</div>
             ))}
           </div>
         </div>
@@ -916,7 +731,7 @@ function PrismaFlowChart({ project, setProject, lang }) {
         <div style={{ ...boxAuto, maxWidth: 340, borderColor: `${GREEN}50`, background: `${GREEN}06` }}>
           {stageLabel("#0E7C86", tx.prismaIncluded)}
           <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6, flexWrap: "wrap" }}>
-            <span style={{ fontSize: 13, color: MUTED }}>{tx.prismaInMA}:</span>
+            <span style={{ fontSize: 14, color: MUTED }}>{tx.prismaInMA}:</span>
             {numInput("includedInMA", String(includedCount || ""))}
           </div>
         </div>
@@ -924,7 +739,7 @@ function PrismaFlowChart({ project, setProject, lang }) {
 
       {/* Hint if no studies yet */}
       {studies.length === 0 && (
-        <div style={{ marginTop: 8, fontSize: 12, color: MUTED, textAlign: "center" }}>
+        <div style={{ marginTop: 8, fontSize: 13, color: MUTED, textAlign: "center" }}>
           💡 {tx.prismaNoStudies}
         </div>
       )}
@@ -1007,15 +822,15 @@ function Step3Studies({ project, setProject, lang }) {
                   background: study.included ? `${GREEN}14` : `${RED}14`,
                   color: study.included ? GREEN : RED,
                   display: "flex", alignItems: "center", justifyContent: "center",
-                  fontSize: 12, fontWeight: 700,
+                  fontSize: 13, fontWeight: 700,
                 }}>{idx + 1}</div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <div style={{ fontSize: 14, fontWeight: 600, color: DARK, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>
                     {study.citation || `${tx.study} ${idx + 1}`}
                   </div>
-                  {study.design && <div style={{ fontSize: 12, color: MUTED }}>{study.design}{study.n ? ` · N=${study.n}` : ""}</div>}
+                  {study.design && <div style={{ fontSize: 13, color: MUTED }}>{study.design}{study.n ? ` · N=${study.n}` : ""}</div>}
                 </div>
-                <span style={{ fontSize: 11, color: study.included ? GREEN : RED, fontWeight: 600, flexShrink: 0 }}>
+                <span style={{ fontSize: 13, color: study.included ? GREEN : RED, fontWeight: 600, flexShrink: 0 }}>
                   {study.included ? tx.include : tx.exclude}
                 </span>
                 <span style={{ fontSize: 14, color: MUTED, transition: "transform 0.2s", transform: isExpanded ? "rotate(180deg)" : "none" }}>▼</span>
@@ -1026,9 +841,9 @@ function Step3Studies({ project, setProject, lang }) {
                 <div style={{ padding: "0 16px 16px", borderTop: `1px solid ${LIGHT_BORDER}` }}>
                   <div style={{ paddingTop: 16 }}>
                     <InputField label={tx.studyCitation} value={study.citation} onChange={v => updateStudy(study.id, "citation", v)} placeholder={tx.studyCitationPh} />
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 12 }}>
                       <div style={{ marginBottom: 16 }}>
-                        <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 6 }}>{tx.studyDesign}</label>
+                        <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 6 }}>{tx.studyDesign}</label>
                         <select value={study.design} onChange={e => updateStudy(study.id, "design", e.target.value)}
                           style={{ width: "100%", padding: "10px 14px", borderRadius: 10, border: `1px solid ${LIGHT_BORDER}`, fontSize: 14, fontFamily: FONT, color: DARK, background: CARD_BG }}>
                           {designOptions.map(d => <option key={d} value={d}>{d}</option>)}
@@ -1037,7 +852,7 @@ function Step3Studies({ project, setProject, lang }) {
                       <InputField label={tx.studyN} value={study.n} onChange={v => updateStudy(study.id, "n", v)} placeholder="e.g., 4401" />
                     </div>
                     <InputField label={tx.studyPop} value={study.population} onChange={v => updateStudy(study.id, "population", v)} placeholder="" />
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 12 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 12 }}>
                       <InputField label={tx.studyIntv} value={study.intervention} onChange={v => updateStudy(study.id, "intervention", v)} />
                       <InputField label={tx.studyComp} value={study.comparator} onChange={v => updateStudy(study.id, "comparator", v)} />
                     </div>
@@ -1046,12 +861,12 @@ function Step3Studies({ project, setProject, lang }) {
                     {/* Include/Exclude toggle */}
                     <div style={{ display: "flex", gap: 8, marginBottom: 12 }}>
                       <button onClick={() => updateStudy(study.id, "included", true)} style={{
-                        flex: 1, padding: "8px 0", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
+                        flex: 1, padding: "8px 0", borderRadius: 8, fontSize: 14, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
                         border: `1.5px solid ${study.included ? GREEN : LIGHT_BORDER}`,
                         background: study.included ? `${GREEN}14` : CARD_BG, color: study.included ? GREEN : MUTED,
                       }}>✓ {tx.include}</button>
                       <button onClick={() => updateStudy(study.id, "included", false)} style={{
-                        flex: 1, padding: "8px 0", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
+                        flex: 1, padding: "8px 0", borderRadius: 8, fontSize: 14, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
                         border: `1.5px solid ${!study.included ? RED : LIGHT_BORDER}`,
                         background: !study.included ? `${RED}14` : CARD_BG, color: !study.included ? RED : MUTED,
                       }}>✗ {tx.exclude}</button>
@@ -1072,7 +887,7 @@ function Step3Studies({ project, setProject, lang }) {
       </div>
 
       {includedCount < 3 && studies.length > 0 && (
-        <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 10, background: `${AMBER}08`, border: `1px solid ${AMBER}22`, fontSize: 13, color: AMBER }}>
+        <div style={{ marginTop: 12, padding: "8px 14px", borderRadius: 10, background: `${AMBER}08`, border: `1px solid ${AMBER}22`, fontSize: 14, color: AMBER }}>
           ⚠️ {tx.minStudies}
         </div>
       )}
@@ -1159,11 +974,11 @@ function Step4Extraction({ project, setProject, lang }) {
                 <div style={{ paddingTop: 16 }}>
                   {/* Outcome type toggle */}
                   <div style={{ marginBottom: 16 }}>
-                    <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 6 }}>{tx.outcomeType}</label>
+                    <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 6 }}>{tx.outcomeType}</label>
                     <div style={{ display: "flex", gap: 8 }}>
                       {["binary", "continuous"].map(type => (
                         <button key={type} onClick={() => updateStudy(study.id, "outcomeType", type)} style={{
-                          flex: 1, padding: "8px 0", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
+                          flex: 1, padding: "8px 0", borderRadius: 8, fontSize: 14, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
                           border: `1.5px solid ${study.outcomeType === type ? GOLD : LIGHT_BORDER}`,
                           background: study.outcomeType === type ? `${GOLD}14` : CARD_BG,
                           color: study.outcomeType === type ? GOLD : MUTED,
@@ -1173,16 +988,16 @@ function Step4Extraction({ project, setProject, lang }) {
                   </div>
 
                   {isBinary ? (
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 16 }}>
                       <div>
-                        <div style={{ fontSize: 12, fontWeight: 600, color: GOLD, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{tx.txGroup}</div>
+                        <div style={{ fontSize: 13, fontWeight: 600, color: GOLD, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{tx.txGroup}</div>
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                           <InputField label={tx.events} value={study.tx?.events ?? ""} onChange={v => updateNested(study.id, "tx", "events", v)} placeholder="e.g., 245" />
                           <InputField label={tx.total} value={study.tx?.total ?? ""} onChange={v => updateNested(study.id, "tx", "total", v)} placeholder="e.g., 2202" />
                         </div>
                       </div>
                       <div>
-                        <div style={{ fontSize: 12, fontWeight: 600, color: MUTED, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{tx.ctrlGroup}</div>
+                        <div style={{ fontSize: 13, fontWeight: 600, color: MUTED, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{tx.ctrlGroup}</div>
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 8 }}>
                           <InputField label={tx.events} value={study.ctrl?.events ?? ""} onChange={v => updateNested(study.id, "ctrl", "events", v)} placeholder="e.g., 340" />
                           <InputField label={tx.total} value={study.ctrl?.total ?? ""} onChange={v => updateNested(study.id, "ctrl", "total", v)} placeholder="e.g., 2199" />
@@ -1190,9 +1005,9 @@ function Step4Extraction({ project, setProject, lang }) {
                       </div>
                     </div>
                   ) : (
-                    <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 16 }}>
+                    <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(100%, 220px), 1fr))", gap: 16 }}>
                       <div>
-                        <div style={{ fontSize: 12, fontWeight: 600, color: GOLD, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{tx.txGroup}</div>
+                        <div style={{ fontSize: 13, fontWeight: 600, color: GOLD, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{tx.txGroup}</div>
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
                           <InputField label={tx.mean} value={study.txCont?.mean ?? ""} onChange={v => updateNested(study.id, "txCont", "mean", v)} placeholder="e.g., -1.2" />
                           <InputField label={tx.sd} value={study.txCont?.sd ?? ""} onChange={v => updateNested(study.id, "txCont", "sd", v)} placeholder="e.g., 0.8" />
@@ -1200,7 +1015,7 @@ function Step4Extraction({ project, setProject, lang }) {
                         </div>
                       </div>
                       <div>
-                        <div style={{ fontSize: 12, fontWeight: 600, color: MUTED, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{tx.ctrlGroup}</div>
+                        <div style={{ fontSize: 13, fontWeight: 600, color: MUTED, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>{tx.ctrlGroup}</div>
                         <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 8 }}>
                           <InputField label={tx.mean} value={study.ctrlCont?.mean ?? ""} onChange={v => updateNested(study.id, "ctrlCont", "mean", v)} placeholder="e.g., -0.3" />
                           <InputField label={tx.sd} value={study.ctrlCont?.sd ?? ""} onChange={v => updateNested(study.id, "ctrlCont", "sd", v)} placeholder="e.g., 0.7" />
@@ -1213,7 +1028,7 @@ function Step4Extraction({ project, setProject, lang }) {
                   {/* Moderator columns */}
                   {modColumns.length > 0 && (
                     <div style={{ marginTop: 16, paddingTop: 16, borderTop: `1px dashed ${LIGHT_BORDER}` }}>
-                      <div style={{ fontSize: 12, fontWeight: 600, color: GOLD, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>
+                      <div style={{ fontSize: 13, fontWeight: 600, color: GOLD, marginBottom: 8, textTransform: "uppercase", letterSpacing: 1 }}>
                         {lang === "zh" ? "調節變項" : "Moderators"}
                       </div>
                       <div style={{ display: "grid", gridTemplateColumns: modColumns.length > 2 ? "1fr 1fr 1fr" : modColumns.length === 2 ? "1fr 1fr" : "1fr", gap: 8 }}>
@@ -1233,16 +1048,16 @@ function Step4Extraction({ project, setProject, lang }) {
       {/* Moderator column management */}
       <div style={{ marginTop: 20, padding: 16, background: `${GOLD}06`, borderRadius: 12, border: `1px solid ${GOLD}20` }}>
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: modColumns.length > 0 ? 12 : 0 }}>
-          <span style={{ fontSize: 13, fontWeight: 600, color: DARK }}>
+          <span style={{ fontSize: 14, fontWeight: 600, color: DARK }}>
             {lang === "zh" ? "調節變項欄位" : "Moderator Columns"}
           </span>
-          <Btn small onClick={() => setShowModInput(true)} style={{ fontSize: 12 }}>{tx.addModerator}</Btn>
+          <Btn small onClick={() => setShowModInput(true)} style={{ fontSize: 13 }}>{tx.addModerator}</Btn>
         </div>
 
         {modColumns.length > 0 && (
           <div style={{ display: "flex", flexWrap: "wrap", gap: 8, marginBottom: showModInput ? 12 : 0 }}>
             {modColumns.map(col => (
-              <div key={col} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 10px 4px 12px", borderRadius: 20, background: `${GOLD}14`, border: `1px solid ${GOLD}30`, fontSize: 13, color: DARK }}>
+              <div key={col} style={{ display: "inline-flex", alignItems: "center", gap: 6, padding: "4px 10px 4px 12px", borderRadius: 20, background: `${GOLD}14`, border: `1px solid ${GOLD}30`, fontSize: 14, color: DARK }}>
                 {col}
                 <button onClick={() => removeModeratorColumn(col)} style={{ background: "none", border: "none", cursor: "pointer", color: MUTED, fontSize: 14, padding: 0, lineHeight: 1 }} title={tx.removeModerator}>×</button>
               </div>
@@ -1263,7 +1078,7 @@ function Step4Extraction({ project, setProject, lang }) {
         )}
 
         {modColumns.length === 0 && !showModInput && (
-          <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{tx.moderatorHint}</div>
+          <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{tx.moderatorHint}</div>
         )}
       </div>
     </div>
@@ -1314,18 +1129,18 @@ function RoBMatrix({ studies, setProject, lang, field, domains, domainLabels, le
 
   return (
     <div style={{ overflowX: "auto" }}>
-      <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, fontSize: 13 }}>
+      <table style={{ width: "100%", borderCollapse: "separate", borderSpacing: 0, fontSize: 14 }}>
         <thead>
           <tr>
             <th style={{ textAlign: "left", padding: "8px 10px", color: DARK, fontWeight: 600, borderBottom: `2px solid ${LIGHT_BORDER}`, position: "sticky", left: 0, background: LIGHT_BG, zIndex: 1, minWidth: 120 }}>
               {tx.study}
             </th>
             {domainLabels.map((d, i) => (
-              <th key={i} style={{ textAlign: "center", padding: "8px 6px", color: MUTED, fontWeight: 500, borderBottom: `2px solid ${LIGHT_BORDER}`, fontSize: 11, minWidth: 70 }}>
+              <th key={i} style={{ textAlign: "center", padding: "8px 6px", color: MUTED, fontWeight: 500, borderBottom: `2px solid ${LIGHT_BORDER}`, fontSize: 13, minWidth: 70 }}>
                 {d}
               </th>
             ))}
-            <th style={{ textAlign: "center", padding: "8px 6px", color: DARK, fontWeight: 700, borderBottom: `2px solid ${LIGHT_BORDER}`, fontSize: 11, minWidth: 70 }}>
+            <th style={{ textAlign: "center", padding: "8px 6px", color: DARK, fontWeight: 700, borderBottom: `2px solid ${LIGHT_BORDER}`, fontSize: 13, minWidth: 70 }}>
               {tx.robOverall}
             </th>
           </tr>
@@ -1348,7 +1163,7 @@ function RoBMatrix({ studies, setProject, lang, field, domains, domainLabels, le
                             width: 24, height: 24, borderRadius: "50%", border: "none", cursor: "pointer",
                             background: ratings[domain] === level ? levelColors[level] : `${levelColors[level]}20`,
                             color: ratings[domain] === level ? "#FFF" : levelColors[level],
-                            fontSize: 10, fontWeight: 700, transition: "all 0.15s",
+                            fontSize: 13, fontWeight: 700, transition: "all 0.15s",
                             display: "flex", alignItems: "center", justifyContent: "center",
                           }}>
                           {level[0].toUpperCase()}
@@ -1359,7 +1174,7 @@ function RoBMatrix({ studies, setProject, lang, field, domains, domainLabels, le
                 ))}
                 <td style={{ textAlign: "center", padding: "6px 4px", borderBottom: `1px solid ${LIGHT_BORDER}`, fontSize: 18 }}>
                   {ratings.overall ? levelIcons[ratings.overall] : "—"}
-                  <div style={{ fontSize: 10, color: ratings.overall ? levelColors[ratings.overall] : MUTED }}>
+                  <div style={{ fontSize: 13, color: ratings.overall ? levelColors[ratings.overall] : MUTED }}>
                     {ratings.overall ? levelLabels[ratings.overall] : ""}
                   </div>
                 </td>
@@ -1411,7 +1226,7 @@ function Step5RoB({ project, setProject, lang }) {
           alignItems: "flex-start",
           gap: 12,
         }}>
-          <div style={{ flex: 1, fontSize: 13, lineHeight: 1.55, color: DARK }}>
+          <div style={{ flex: 1, fontSize: 14, lineHeight: 1.55, color: DARK }}>
             <div style={{ fontWeight: 700, marginBottom: 4 }}>{tx.robMigrationTitle}</div>
             <div style={{ color: MUTED }}>{tx.robMigrationBody}</div>
           </div>
@@ -1424,7 +1239,7 @@ function Step5RoB({ project, setProject, lang }) {
               color: DARK,
               padding: "6px 12px",
               borderRadius: 8,
-              fontSize: 12,
+              fontSize: 13,
               fontWeight: 600,
               cursor: "pointer",
               whiteSpace: "nowrap",
@@ -1436,7 +1251,7 @@ function Step5RoB({ project, setProject, lang }) {
       )}
       <Hint>
         {lang === "zh"
-          ? "為每篇研究的每個偏差風險領域評分。整體評分會自動根據最差的領域計算。RCT 使用 RoB 2 的五大領域（隨機化、偏離介入、缺失資料、結果測量、結果報告選擇）；非隨機研究使用 ROBINS-I。"
+          ? "為每篇研究的每個偏誤風險領域評分。整體評分會自動根據最差的領域計算。RCT 使用 RoB 2 的五大領域（隨機化、偏離介入、缺失資料、結果測量、結果報告選擇）；非隨機研究使用 ROBINS-I。"
           : "Rate each domain for every study. Overall is auto-derived from the worst domain. RCTs use the five RoB 2 domains (randomization, deviations, missing data, measurement, reported result); non-randomized studies use ROBINS-I."}
       </Hint>
 
@@ -1482,9 +1297,7 @@ function Step5RoB({ project, setProject, lang }) {
 // ═══ PHASE GATE ═══
 function PhaseGate({ project, onNavigate, lang }) {
   const tx = T[lang];
-  // The AI check is advisory only — it must never block progression (the AI
-  // service can be unavailable). The gate requires a *complete* PICO, not AI
-  // approval, so students are never locked out by an external dependency.
+  // Students can move on once the PICO is complete and 3 studies are included.
   const pico = project.pico || {};
   const picoComplete = Boolean(
     (project.topic || "").trim() &&
@@ -1506,7 +1319,7 @@ function PhaseGate({ project, onNavigate, lang }) {
               const blob = new Blob([JSON.stringify(project, null, 2)], { type: "application/json" });
               const a = document.createElement("a"); a.download = "ma_project.json"; a.href = URL.createObjectURL(blob); a.click();
             }} style={{
-              padding: "8px 20px", borderRadius: 10, fontSize: 13, fontWeight: 600,
+              padding: "8px 20px", borderRadius: 10, fontSize: 14, fontWeight: 600,
               fontFamily: "'Noto Sans TC', 'Outfit', sans-serif", cursor: "pointer",
               border: `1.5px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED,
             }}>
@@ -1565,9 +1378,6 @@ export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
       search: { databases: [], booleanQuery: "", greyLiterature: "" },
       studies: [],
       prisma: { recordsIdentified: "", duplicatesRemoved: "", afterDedup: "", titleAbstractScreened: "", titleAbstractExcluded: "", fullTextAssessed: "", fullTextExcluded: "", includedInMA: "" },
-      _picoPass: false,
-      _picoFeedback: null,
-      _searchFeedback: null,
     };
   });
 
@@ -1582,11 +1392,6 @@ export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
       ...DEMO_PROJECT,
       search: { databases: ["PubMed", "Embase", "Cochrane CENTRAL"], booleanQuery: "(\"SGLT2 inhibitors\" OR dapagliflozin OR empagliflozin OR canagliflozin) AND (\"chronic kidney disease\" OR CKD OR \"renal outcome\" OR nephropathy) AND (\"randomized controlled trial\" OR RCT)", greyLiterature: "ClinicalTrials.gov, EMPA-KIDNEY supplementary appendix" },
       prisma: { recordsIdentified: "2847", duplicatesRemoved: "924", afterDedup: "1923", titleAbstractScreened: "1923", titleAbstractExcluded: "1911", fullTextAssessed: "", fullTextExcluded: "", includedInMA: "" },
-      // Demo data is curated and known-valid; pre-pass the AI gate so the user
-      // can navigate through the workflow without re-running the AI check.
-      _picoPass: true,
-      _picoFeedback: null,
-      _searchFeedback: null,
     }));
     setDemoLoaded(true);
     setTimeout(() => setDemoLoaded(false), 3000);
@@ -1623,17 +1428,17 @@ export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
         <div style={{ marginBottom: 8 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
             <div style={{ width: 24, height: 2, background: GOLD, borderRadius: 1 }} />
-            <span style={{ fontSize: 11, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: GOLD }}>Phase 1</span>
+            <span style={{ fontSize: 13, fontWeight: 600, letterSpacing: 2, textTransform: "uppercase", color: GOLD }}>Phase 1</span>
           </div>
           <h1 style={{ fontFamily: "'Noto Sans TC', 'Source Serif 4', serif", fontSize: "clamp(28px, 5vw, 48px)", fontWeight: 900, lineHeight: 1.15, color: DARK, marginBottom: 16 }}>{tx.title}</h1>
           <p style={{ fontSize: 14, color: MUTED, marginBottom: 4 }}>{tx.subtitle}</p>
           {/* Hidden demo link */}
-          <div style={{ textAlign: "right", marginTop: -20 }}>
+          <div style={{ textAlign: "right", marginTop: 4 }}>
             <button onClick={loadDemo} style={{
-              background: "none", border: "none", fontSize: 11, color: `${MUTED}80`, cursor: "pointer",
+              background: "none", border: "none", fontSize: 13, color: `${MUTED}80`, cursor: "pointer",
               fontFamily: FONT, textDecoration: "underline", padding: "4px 0",
             }}>{tx.tryDemo}</button>
-            {demoLoaded && <span style={{ fontSize: 11, color: GREEN, marginLeft: 8 }}>✓ {tx.demoLoaded}</span>}
+            {demoLoaded && <span style={{ fontSize: 13, color: GREEN, marginLeft: 8 }}>✓ {tx.demoLoaded}</span>}
           </div>
         </div>
 
@@ -1653,7 +1458,7 @@ export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
         {/* Navigation buttons */}
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
           <Btn onClick={() => setStep(s => s - 1)} disabled={step === 0}>{tx.prev}</Btn>
-          <div style={{ fontSize: 12, color: MUTED }}>
+          <div style={{ fontSize: 13, color: MUTED }}>
             {step + 1} / {totalSteps}
           </div>
           {step < 5 ? (
@@ -1668,7 +1473,7 @@ export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
         {/* Back to hub */}
         <div style={{ textAlign: "center", marginTop: 32 }}>
           <button onClick={() => onNavigate("hub")} style={{
-            background: "none", border: "none", fontSize: 13, color: MUTED, cursor: "pointer", fontFamily: FONT,
+            background: "none", border: "none", fontSize: 14, color: MUTED, cursor: "pointer", fontFamily: FONT,
           }}>← {lang === "zh" ? "返回課程主頁" : "Back to Course Hub"}</button>
         </div>
       </div>

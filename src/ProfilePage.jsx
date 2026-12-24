@@ -126,7 +126,7 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                 <h1 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, color: DARK }}>
                   {user.user_metadata?.full_name || user.user_metadata?.name || "User"}
                 </h1>
-                <p style={{ fontSize: 13, color: MUTED }}>{user.email}</p>
+                <p style={{ fontSize: 14, color: MUTED }}>{user.email}</p>
               </div>
             </div>
 
@@ -146,42 +146,42 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                   <div style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, borderRadius: 14, padding: "20px 16px", textAlign: "center" }}>
                     <div style={{ fontSize: 28, marginBottom: 6 }}>🥚</div>
                     <div style={{ fontSize: 28, fontWeight: 700, color: DARK }}>{eggsCollected}<span style={{ fontSize: 14, color: MUTED, fontWeight: 400 }}>/7</span></div>
-                    <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t("profileEggs")}</div>
+                    <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{t("profileEggs")}</div>
                   </div>
 
                   {/* Hatched */}
                   <div style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, borderRadius: 14, padding: "20px 16px", textAlign: "center" }}>
                     <div style={{ fontSize: 28, marginBottom: 6 }}>🐣</div>
                     <div style={{ fontSize: 28, fontWeight: 700, color: DARK }}>{hatchedSet.size}<span style={{ fontSize: 14, color: MUTED, fontWeight: 400 }}>/7</span></div>
-                    <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t("profileHatched")}</div>
+                    <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{t("profileHatched")}</div>
                   </div>
 
                   {/* Rescued */}
                   <div style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, borderRadius: 14, padding: "20px 16px", textAlign: "center" }}>
                     <div style={{ fontSize: 28, marginBottom: 6 }}>🍖</div>
                     <div style={{ fontSize: 28, fontWeight: 700, color: DARK }}>{rescuedSet.size}<span style={{ fontSize: 14, color: MUTED, fontWeight: 400 }}>/7</span></div>
-                    <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t("profileFed")}</div>
+                    <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{t("profileFed")}</div>
                   </div>
 
                   {/* Homes saved */}
                   <div style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, borderRadius: 14, padding: "20px 16px", textAlign: "center" }}>
                     <div style={{ fontSize: 28, marginBottom: 6 }}>🏠</div>
                     <div style={{ fontSize: 28, fontWeight: 700, color: DARK }}>{savedSet.size}<span style={{ fontSize: 14, color: MUTED, fontWeight: 400 }}>/7</span></div>
-                    <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t("profileSaved")}</div>
+                    <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{t("profileSaved")}</div>
                   </div>
 
                   {/* Keys unlocked */}
                   <div style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, borderRadius: 14, padding: "20px 16px", textAlign: "center" }}>
                     <div style={{ fontSize: 28, marginBottom: 6 }}>🔑</div>
                     <div style={{ fontSize: 28, fontWeight: 700, color: DARK }}>{unlockedSet.size}<span style={{ fontSize: 14, color: MUTED, fontWeight: 400 }}>/7</span></div>
-                    <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t("profileKeys")}</div>
+                    <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{t("profileKeys")}</div>
                   </div>
 
                   {/* Escaped */}
                   <div style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, borderRadius: 14, padding: "20px 16px", textAlign: "center" }}>
                     <div style={{ fontSize: 28, marginBottom: 6 }}>🚪</div>
                     <div style={{ fontSize: 28, fontWeight: 700, color: DARK }}>{escapedSet.size}<span style={{ fontSize: 14, color: MUTED, fontWeight: 400 }}>/7</span></div>
-                    <div style={{ fontSize: 12, color: MUTED, marginTop: 4 }}>{t("profileEscaped")}</div>
+                    <div style={{ fontSize: 13, color: MUTED, marginTop: 4 }}>{t("profileEscaped")}</div>
                   </div>
                 </div>
 
@@ -191,7 +191,7 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                     {t("profileDinoCollection")}
                   </h2>
                   <button onClick={() => onNavigate("dino")} style={{
-                    background: "none", border: "none", color: TEAL, fontSize: 12,
+                    background: "none", border: "none", color: TEAL, fontSize: 13,
                     fontWeight: 600, cursor: "pointer", fontFamily: FONT,
                     display: "flex", alignItems: "center", gap: 4,
                   }}>
@@ -235,7 +235,7 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                         }}>
                           {!hasAny ? "❓" : isHatched ? <CuteDino index={i} size={40} color={DINO_COLORS[i]} /> : <DragonEgg color={DINO_COLORS[i]} size={36} state="idle" delay={0} />}
                         </div>
-                        <div style={{ fontSize: 13, fontWeight: 600, color: hasAny ? DARK : MUTED, marginBottom: 4 }}>
+                        <div style={{ fontSize: 14, fontWeight: 600, color: hasAny ? DARK : MUTED, marginBottom: 4 }}>
                           {isHatched ? dinoNames[i] : isCollected ? "???" : "???"}
                         </div>
                         <div style={{ display: "flex", justifyContent: "center", gap: 4, marginBottom: 4 }}>
@@ -247,7 +247,7 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                         </div>
                         {/* Tap to view hint */}
                         <div style={{
-                          fontSize: 10, color: isHovered ? DINO_COLORS[i] : MUTED,
+                          fontSize: 13, color: isHovered ? DINO_COLORS[i] : MUTED,
                           fontWeight: 500, transition: "color 0.2s",
                           opacity: isHovered ? 1 : 0.5,
                         }}>
@@ -275,8 +275,8 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                           }}>
                             <span style={{ fontSize: 20 }}>{g.emoji}</span>
                             <div style={{ flex: 1 }}>
-                              <div style={{ fontSize: 13, fontWeight: 600, color: DARK }}>{t(`profileGame${g.course}`)}</div>
-                              <div style={{ fontSize: 11, color: MUTED }}>Course {g.course}</div>
+                              <div style={{ fontSize: 14, fontWeight: 600, color: DARK }}>{t(`profileGame${g.course}`)}</div>
+                              <div style={{ fontSize: 13, color: MUTED }}>Course {g.course}</div>
                             </div>
                             <div style={{
                               background: `${g.color}0D`, color: g.color, padding: "4px 12px",
@@ -307,12 +307,12 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                             borderBottom: `1px solid ${LIGHT_BORDER}`,
                           }}>
                             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", gap: 12, marginBottom: 6 }}>
-                              <div style={{ fontSize: 13, fontWeight: 600, color: DARK }}>{courseTitle}</div>
-                              <div style={{ fontSize: 11, color: MUTED, whiteSpace: "nowrap" }}>
+                              <div style={{ fontSize: 14, fontWeight: 600, color: DARK }}>{courseTitle}</div>
+                              <div style={{ fontSize: 13, color: MUTED, whiteSpace: "nowrap" }}>
                                 {charCount.toLocaleString()} {isZh ? "字" : "chars"} · {editedAt}
                               </div>
                             </div>
-                            <div style={{ fontSize: 12.5, color: MUTED, lineHeight: 1.55, marginBottom: 10, fontStyle: "italic" }}>
+                            <div style={{ fontSize: 13, color: MUTED, lineHeight: 1.55, marginBottom: 10, fontStyle: "italic" }}>
                               {preview}{charCount > 150 ? "…" : ""}
                             </div>
                             <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
@@ -357,7 +357,7 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
 function profileNoteBtn(color, primary = false) {
   return {
     padding: "6px 12px",
-    fontSize: 12,
+    fontSize: 13,
     fontWeight: 600,
     border: primary ? "none" : `1px solid ${LIGHT_BORDER}`,
     background: primary ? color : "transparent",

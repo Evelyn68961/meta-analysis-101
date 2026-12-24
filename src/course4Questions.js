@@ -12,7 +12,7 @@
 // ============================================================
 
 export const course4Categories = {
-  zh: ["效應量的意義", "勝算比與風險比", "均差與標準化均差", "加權與反變異數法", "固定效應 vs 隨機效應", "森林圖解剖與判讀", "常見錯誤"],
+  zh: ["效應量的意義", "勝算比與風險比", "均差與標準化平均差", "加權與反變異數法", "固定效應 vs 隨機效應", "森林圖解剖與判讀", "常見錯誤"],
   en: ["What Effect Sizes Are", "Odds Ratio & Risk Ratio", "Mean Difference & SMD", "Weighting & Inverse-Variance", "Fixed vs Random Effects", "Forest Plot Anatomy & Reading", "Common Mistakes"],
 };
 
@@ -41,7 +41,7 @@ export const course4Questions = [
   },
   {
     id: "c4-004", category: 0, type: "mcq",
-    zh: { q: "以下哪項不是效應量？", opts: ["勝算比 (OR)", "風險比 (RR)", "p 值", "均差 (MD)"], exp: "p 值是統計顯著性的檢定結果，不是效應量。OR、RR、MD 都是常見的效應量指標。" },
+    zh: { q: "以下哪項不是效應量？", opts: ["勝算比 (OR)", "風險比 (RR)", "p 值", "平均差 (MD)"], exp: "p 值是統計顯著性的檢定結果，不是效應量。OR、RR、MD 都是常見的效應量指標。" },
     en: { q: "Which of the following is NOT an effect size?", opts: ["Odds Ratio (OR)", "Risk Ratio (RR)", "p-value", "Mean Difference (MD)"], exp: "The p-value is a significance test result, not an effect size. OR, RR, and MD are all common effect size measures." },
     correct: 2
   },
@@ -99,8 +99,8 @@ export const course4Questions = [
   },
   {
     id: "c4-013", category: 1, type: "mcq",
-    zh: { q: "承上題，該研究的 OR 是多少？", opts: ["(20/80) ÷ (30/70) = 0.58", "(20/100) ÷ (30/100) = 0.67", "(80/20) ÷ (70/30) = 1.71", "20 × 70 ÷ (80 × 30) = 0.58"], exp: "OR = 介入組勝算 ÷ 對照組勝算 = (20/80) ÷ (30/70) = 0.25/0.4286 ≈ 0.58。也可用交叉相乘：(20×70)/(80×30) ≈ 0.58。" },
-    en: { q: "Continuing from above, what is the OR?", opts: ["(20/80) ÷ (30/70) = 0.58", "(20/100) ÷ (30/100) = 0.67", "(80/20) ÷ (70/30) = 1.71", "20 × 70 ÷ (80 × 30) = 0.58"], exp: "OR = intervention odds ÷ control odds = (20/80) ÷ (30/70) = 0.25/0.4286 ≈ 0.58. Cross-multiplication also works: (20×70)/(80×30) ≈ 0.58." },
+    zh: { q: "承上題，該研究的 OR 是多少？", opts: ["(20/80) ÷ (30/70) = 0.58", "(20/100) ÷ (30/100) = 0.67", "(80/20) ÷ (70/30) = 1.71", "(20/70) ÷ (30/80) = 0.76"], exp: "OR = 介入組勝算 ÷ 對照組勝算 = (20/80) ÷ (30/70) = 0.25/0.4286 ≈ 0.58。也可用交叉相乘：(20×70)/(80×30) ≈ 0.58。" },
+    en: { q: "Continuing from above, what is the OR?", opts: ["(20/80) ÷ (30/70) = 0.58", "(20/100) ÷ (30/100) = 0.67", "(80/20) ÷ (70/30) = 1.71", "(20/70) ÷ (30/80) = 0.76"], exp: "OR = intervention odds ÷ control odds = (20/80) ÷ (30/70) = 0.25/0.4286 ≈ 0.58. Cross-multiplication also works: (20×70)/(80×30) ≈ 0.58." },
     correct: 0
   },
   {
@@ -163,7 +163,7 @@ export const course4Questions = [
   },
   {
     id: "c4-023", category: 2, type: "mcq",
-    zh: { q: "什麼是標準化均差 (SMD / Cohen's d)？", opts: ["兩組均值差除以共同標準差", "兩組均值的和", "兩組標準差的比值", "均值差除以樣本量"], exp: "SMD = (介入組均值 − 對照組均值) ÷ 共同 SD。它把差異「標準化」成 SD 的倍數，讓不同量表的研究可以比較。" },
+    zh: { q: "什麼是標準化平均差 (SMD / Cohen's d)？", opts: ["兩組均值差除以共同標準差", "兩組均值的和", "兩組標準差的比值", "均值差除以樣本量"], exp: "SMD = (介入組均值 − 對照組均值) ÷ 共同 SD。它把差異「標準化」成 SD 的倍數，讓不同量表的研究可以比較。" },
     en: { q: "What is the Standardized Mean Difference (SMD / Cohen's d)?", opts: ["The difference in group means divided by the pooled standard deviation", "The sum of group means", "The ratio of standard deviations", "Mean difference divided by sample size"], exp: "SMD = (intervention mean − control mean) ÷ pooled SD. It 'standardizes' the difference into SD units, making studies on different scales comparable." },
     correct: 0
   },
@@ -443,7 +443,7 @@ export const course4Questions = [
   },
   {
     id: "c4-067", category: 6, type: "mcq",
-    zh: { q: "有人說「OR = 2.5 代表風險增加了 2.5 倍」，這個說法？", opts: ["完全正確", "不正確——OR = 2.5 代表勝算增加 2.5 倍，不是風險增加 2.5 倍", "只是換個說法", "和 RR 的解讀一樣"], exp: "OR = 2.5 表示勝算是 2.5 倍，不等於風險是 2.5 倍。當事件率高時，差異更大。這是最常見的 OR 誤解之一。" },
+    zh: { q: "有人說「OR = 2.5 代表風險增加了 2.5 倍」，這個說法？", opts: ["完全正確", "不正確——OR = 2.5 代表勝算是對照組的 2.5 倍，不是風險的 2.5 倍", "只是換個說法", "和 RR 的解讀一樣"], exp: "OR = 2.5 表示勝算是 2.5 倍，不等於風險是 2.5 倍。當事件率高時，差異更大。這是最常見的 OR 誤解之一。" },
     en: { q: "Someone says 'OR = 2.5 means the risk increased 2.5 times.' Is this correct?", opts: ["Completely correct", "Incorrect — OR = 2.5 means 2.5 times the odds, not 2.5 times the risk", "Just different wording", "Same as RR interpretation"], exp: "OR = 2.5 means 2.5 times the odds, NOT 2.5 times the risk. When event rates are high, the distinction matters greatly. This is one of the most common OR misconceptions." },
     correct: 1
   },
@@ -487,7 +487,7 @@ export const course4Questions = [
   },
   {
     id: "c4-073", category: 0, type: "multi_select",
-    zh: { q: "以下哪些是效應量的指標？（選出所有正確答案）", opts: ["勝算比 (OR)", "p 值", "均差 (MD)", "標準化均差 (SMD)", "風險比 (RR)"], exp: "OR、MD、SMD、RR 都是效應量。p 值是統計顯著性的指標，不是效應量。" },
+    zh: { q: "以下哪些是效應量的指標？（選出所有正確答案）", opts: ["勝算比 (OR)", "p 值", "平均差 (MD)", "標準化平均差 (SMD)", "風險比 (RR)"], exp: "OR、MD、SMD、RR 都是效應量。p 值是統計顯著性的指標，不是效應量。" },
     en: { q: "Which of the following are effect size measures? (Select ALL correct)", opts: ["Odds Ratio (OR)", "p-value", "Mean Difference (MD)", "Standardized Mean Difference (SMD)", "Risk Ratio (RR)"], exp: "OR, MD, SMD, and RR are all effect sizes. The p-value measures statistical significance, not effect magnitude." },
     correctAll: [0, 2, 3, 4]
   },

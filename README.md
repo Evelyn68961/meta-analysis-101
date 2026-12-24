@@ -15,30 +15,26 @@ A bilingual (繁體中文 / English) interactive platform that teaches systemati
 - **C4 — Effect Sizes & Forest Plots** Effect size types (OR, RR, MD, SMD), weighting, fixed vs. random effects, and an interactive forest plot builder. Earn keys for your dinos.
 - **C5 — Heterogeneity & Publication Bias** I², Q statistic, funnel plots, Egger's test, and why not all variation is random. Guide your dinos through the final escape.
 
-**Two AI-assisted workshops** let you plan and execute a complete meta-analysis on your own data:
+**Two workshops** let you plan and execute a complete meta-analysis on your own data:
 
-- **Midterm Workshop** — Define your PICO, build a search strategy, add studies, extract data, and assess risk of bias using the official Cochrane RoB 2 five-domain framework (randomization → deviations → missing data → measurement → reported result). AI validates your PICO and search strategy with race-safe request handling so back-to-back clicks never overwrite a fresher result with a stale one.
-- **Final Workshop** — Choose effect sizes, run real R code in the browser via WebR + metafor, generate forest and funnel plots, and draw conclusions. AI interprets your results and recommends which advanced analyses to explore (leave-one-out, trim-and-fill, Egger's test, subgroup, meta-regression). Saved analysis state is reconciled against the current project's outcome type on hydration, so a stale "OR" from an earlier binary-outcome PICO can't silently propagate to a continuous-outcome project.
+- **Midterm Workshop** — Define your PICO, build a search strategy, add studies, extract data, and assess risk of bias using the official Cochrane RoB 2 five-domain framework (randomization → deviations → missing data → measurement → reported result).
+- **Final Workshop** — Choose effect sizes, run real R code in the browser via WebR + metafor, generate forest and funnel plots, and draw conclusions. Then explore advanced analyses (leave-one-out, trim-and-fill, Egger's test, subgroup, meta-regression), each with a built-in guide to reading the output. Saved analysis state is reconciled against the current project's outcome type on hydration, so a stale "OR" from an earlier binary-outcome PICO can't silently propagate to a continuous-outcome project.
 
 **Easter Egg Quiz** — 35 questions across 7 categories, each represented by a collectible dinosaur egg. Downloadable cheat sheets for each category.
 
 **Shuffle-resistant question banks** — Every dino-game question has its option order Fisher–Yates–shuffled at pick time, with the correct index (and `correctAll` for multi-select) remapped to match. The same applies to `statements` in spot-the-error questions. Students can't pass by always picking "B" or by memorising answer letters from a prior playthrough — the correct answer lands at a uniformly random position each render.
 
-**Per-course notes drawer** — A collapsible side tab on every course page lets logged-in users keep running notes. Autosaves to Supabase as you type, with a `localStorage` fallback when offline. Each course's notes are listed on the Profile page and can be downloaded as `.txt` / `.docx`, or emailed to any address — the Send button POSTs to a Vercel serverless function (`/api/send-notes`) that dispatches the note via Gmail SMTP (Nodemailer + App Password, credentials held in env vars, never in the bundle).
+**Per-course notes drawer** — A collapsible side tab on every course page lets logged-in users keep running notes. Autosaves to Supabase as you type, with a `localStorage` fallback when offline. Each course's notes are listed on the Profile page and can be downloaded as `.txt` / `.docx`, or, when signed in, emailed to your own address — the Send button POSTs to a Vercel serverless function (`/api/send-notes`) that dispatches the note via Gmail SMTP (Nodemailer + App Password, credentials held in env vars, never in the bundle).
 
-**Resumable workshops** — Three workshops persist as you go: the AI PICO workshop (Course 1), the AI Boolean Query checker (Course 2), and the WebR advanced-analysis panel (Final Workshop). Every input, AI response, and completed analysis is debounced-written to Supabase, with a per-user `localStorage` fallback that initializes synchronously on first render — reloads come up showing your saved draft instantly, and your work survives Supabase outages or signed-out sessions. Switching accounts on a shared device resets the field to that user's own namespace, so drafts can't leak between users. A "Reset workshop" button wipes the saved state (cloud + local) when you want to start over.
-
-## How AI Works Here
-
-AI acts as a methodology advisor — it looks at your specific results and tells you what to explore next and why. AI never writes R code. JavaScript assembles all code from static, pre-tested templates based on AI's structured recommendations. Same inputs → same R code → same results.
+**Resumable workshop** — The WebR advanced-analysis panel (Final Workshop) saves as you go. Every input and completed analysis is debounced-written to Supabase, with a per-user `localStorage` fallback that initializes synchronously on first render — reloads come up showing your saved draft instantly, and your work survives Supabase outages or signed-out sessions. Switching accounts on a shared device resets the field to that user's own namespace, so drafts can't leak between users. A "Reset workshop" button wipes the saved state (cloud + local) when you want to start over.
 
 ## Tech Stack
 
 - React (CRA) with inline styles
 - PWA — installable, offline-capable via service worker
-- Supabase — auth, progress tracking, AI gating
+- Supabase — auth, progress tracking
 - WebR (WASM) + metafor — real R execution in the browser
-- Vercel — hosting and serverless API proxy for AI calls
+- Vercel — hosting and a serverless function for emailing notes
 - Bilingual — custom `useI18n()` hook (Traditional Chinese / English)
 
 ## Content Sources

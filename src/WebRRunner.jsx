@@ -31,9 +31,6 @@ const TX = {
     codeTitle: "R 程式碼",
     showCode: "顯示程式碼",
     hideCode: "隱藏程式碼",
-    aiInterpret: "🤖 AI 解讀結果",
-    aiInterpreting: "AI 分析中...",
-    interpretTitle: "AI 結果解讀",
     downloadForest: "下載森林圖",
     downloadFunnel: "下載漏斗圖",
     forestGuideBtn: "📖 如何解讀森林圖？",
@@ -49,21 +46,15 @@ const TX = {
 
     // Layer 2: Advanced Analysis
     advTitle: "進階分析",
-    advSubtitle: "根據基本分析結果，選擇進一步的統計檢測。AI 會根據你的資料推薦適合的分析。",
-    advRecommend: "🤖 AI 推薦分析",
-    advRecommending: "AI 評估中...",
-    advRecommendTitle: "AI 推薦",
+    advSubtitle: "根據基本分析結果，選擇進一步的統計檢測。每種分析都有「何時使用」的說明。",
     advRun: "▶ 執行進階分析",
     advRunning: "正在執行進階分析...",
-    advInterpret: "🤖 AI 解讀進階結果",
-    advInterpretTitle: "AI 進階解讀",
     advOutputTitle: "進階分析 R 輸出",
     advPlotTitle: "進階分析圖表",
     advDownloadPlot: "下載圖表",
     advSelectType: "選擇分析類型",
     advSelectMod: "選擇調節變項",
     advNoMod: "請在規劃篇新增調節變項以啟用此分析",
-    advRecommendBadge: "AI 推薦",
     advHistory: "已執行的分析",
     advRunAnother: "執行另一項分析",
     advShowCode: "顯示 R 程式碼",
@@ -79,7 +70,7 @@ const TX = {
     eggersDesc: "以統計方法檢測漏斗圖不對稱（發表偏差指標）。",
     influence: "影響力診斷",
     influenceDesc: "辨識對整體結果有不成比例影響的研究。",
-    subgroup: "次群組分析",
+    subgroup: "次族群分析",
     subgroupDesc: "依調節變項分組，比較各組效果差異。",
     metareg: "統合迴歸分析",
     metaregDesc: "檢驗調節變項是否能解釋研究間異質性。",
@@ -104,9 +95,6 @@ const TX = {
     codeTitle: "R Code",
     showCode: "Show Code",
     hideCode: "Hide Code",
-    aiInterpret: "🤖 AI Interpret Results",
-    aiInterpreting: "AI analyzing...",
-    interpretTitle: "AI Interpretation",
     downloadForest: "Download Forest Plot",
     downloadFunnel: "Download Funnel Plot",
     forestGuideBtn: "📖 How to read the forest plot?",
@@ -122,21 +110,15 @@ const TX = {
 
     // Layer 2: Advanced Analysis
     advTitle: "Advanced Analysis",
-    advSubtitle: "Based on your basic results, select further statistical tests. AI can recommend analyses suited to your data.",
-    advRecommend: "🤖 AI Recommend Analyses",
-    advRecommending: "AI evaluating...",
-    advRecommendTitle: "AI Recommendations",
+    advSubtitle: "Based on your basic results, select further statistical tests. Each one explains when to use it.",
     advRun: "▶ Run Advanced Analysis",
     advRunning: "Running advanced analysis...",
-    advInterpret: "🤖 AI Interpret Advanced Results",
-    advInterpretTitle: "AI Advanced Interpretation",
     advOutputTitle: "Advanced Analysis R Output",
     advPlotTitle: "Advanced Analysis Plot",
     advDownloadPlot: "Download Plot",
     advSelectType: "Select analysis type",
     advSelectMod: "Select moderator variable",
     advNoMod: "Add moderator columns in the Planning workshop to enable this analysis",
-    advRecommendBadge: "AI Recommended",
     advHistory: "Completed Analyses",
     advRunAnother: "Run Another Analysis",
     advShowCode: "Show R Code",
@@ -186,7 +168,7 @@ const ANALYSIS_TYPES = [
 ];
 
 // ═══ LAYER 2: STATIC R TEMPLATE BLOCKS ═══
-// AI never writes R code. These are pre-tested templates.
+// Pre-tested R templates.
 // JS validates analysis type against whitelist, slots moderator name if needed.
 
 function buildAdvancedRCode(analysisType, moderator, model, studies) {
@@ -339,158 +321,6 @@ if (res_reg$QMp < 0.05) cat("\\nResult: ${moderator} significantly predicts effe
   }
 }
 
-// ═══ AI PROMPTS FOR LAYER 2 ═══
-
-function getAdvancedInterpretPrompt(analysisType, moderator, lang, pico, effectType, model) {
-  const isZh = lang === "zh";
-  const picoStr = `P: ${pico?.p || "?"} | I: ${pico?.i || "?"} | C: ${pico?.c || "?"} | O: ${pico?.o || "?"}`;
-  const modelStr = isZh ? (model === "random" ? "隨機效果" : "固定效果") : (model === "random" ? "Random-Effects" : "Fixed-Effect");
-
-  const prompts = {
-    leaveOneOut: {
-      zh: `你是統合分析專家。以下是逐一排除敏感性分析結果。
-研究主題 — ${picoStr}　效果量：${effectType}　模型：${modelStr}
-請解讀：
-1. 排除哪篇研究後效果量變化最大？
-2. 整體結論是否穩健？
-3. 是否有任何研究對結果有不成比例的影響？
-3-5 句繁體中文。不用 Markdown。`,
-      en: `You are a meta-analysis expert. These are leave-one-out sensitivity results.
-Study topic — ${picoStr} | Effect: ${effectType} | Model: ${modelStr}
-Interpret:
-1. Which study's removal most changes the effect?
-2. Is the overall conclusion robust?
-3. Does any study have disproportionate influence?
-3-5 sentences. No Markdown.`,
-    },
-    trimFill: {
-      zh: `你是統合分析專家。以下是 Trim-and-Fill 分析結果。
-研究主題 — ${picoStr}　效果量：${effectType}　模型：${modelStr}
-請解讀：
-1. 估計了多少篇缺失研究？
-2. 校正後的效果量與原始結果差異大嗎？
-3. 是否有發表偏差的證據？
-3-5 句繁體中文。不用 Markdown。`,
-      en: `You are a meta-analysis expert. These are trim-and-fill results.
-Study topic — ${picoStr} | Effect: ${effectType} | Model: ${modelStr}
-Interpret:
-1. How many missing studies were estimated?
-2. Does the adjusted effect differ substantially from the original?
-3. Is there evidence of publication bias?
-3-5 sentences. No Markdown.`,
-    },
-    eggers: {
-      zh: `你是統合分析專家。以下是 Egger's 迴歸檢定結果。
-研究主題 — ${picoStr}　效果量：${effectType}　模型：${modelStr}
-請解讀：
-1. 檢定結果是否顯著（p 值）？
-2. 這對發表偏差意味著什麼？
-3. 結合研究數量，你對此結果的信心如何？
-3-5 句繁體中文。不用 Markdown。`,
-      en: `You are a meta-analysis expert. These are Egger's regression test results.
-Study topic — ${picoStr} | Effect: ${effectType} | Model: ${modelStr}
-Interpret:
-1. Is the test significant (p-value)?
-2. What does this imply about publication bias?
-3. Given the number of studies, how confident are you in this result?
-3-5 sentences. No Markdown.`,
-    },
-    influence: {
-      zh: `你是統合分析專家。以下是影響力診斷結果。
-研究主題 — ${picoStr}　效果量：${effectType}　模型：${modelStr}
-請解讀：
-1. 哪些研究的影響力指標（如 Cook's distance、DFFITS）最高？
-2. 是否有研究需要特別注意或考慮排除？
-3. 移除高影響力研究後，結論是否可能改變？
-3-5 句繁體中文。不用 Markdown。`,
-      en: `You are a meta-analysis expert. These are influence diagnostics results.
-Study topic — ${picoStr} | Effect: ${effectType} | Model: ${modelStr}
-Interpret:
-1. Which studies have the highest influence metrics (e.g., Cook's distance, DFFITS)?
-2. Do any studies warrant special attention or potential exclusion?
-3. Could removing high-influence studies change the conclusions?
-3-5 sentences. No Markdown.`,
-    },
-    subgroup: {
-      zh: `你是統合分析專家。以下是依「${moderator}」分組的次群組分析結果。
-研究主題 — ${picoStr}　效果量：${effectType}　模型：${modelStr}
-請解讀：
-1. 各組效果量及方向
-2. 組間差異是否有統計意義（QM 檢定）
-3. 可能的臨床解釋
-3-5 句繁體中文。不用 Markdown。`,
-      en: `You are a meta-analysis expert. These are subgroup analysis results by "${moderator}".
-Study topic — ${picoStr} | Effect: ${effectType} | Model: ${modelStr}
-Interpret:
-1. Effect size and direction per subgroup
-2. Whether between-group differences are statistically significant (QM test)
-3. Possible clinical explanations
-3-5 sentences. No Markdown.`,
-    },
-    metareg: {
-      zh: `你是統合分析專家。以下是以「${moderator}」為調節變項的統合迴歸結果。
-研究主題 — ${picoStr}　效果量：${effectType}　模型：${modelStr}
-請解讀：
-1. 調節變項的係數及顯著性
-2. 是否能解釋研究間異質性
-3. 臨床意義
-3-5 句繁體中文。不用 Markdown。`,
-      en: `You are a meta-analysis expert. These are meta-regression results with "${moderator}" as moderator.
-Study topic — ${picoStr} | Effect: ${effectType} | Model: ${modelStr}
-Interpret:
-1. Moderator coefficient and significance
-2. Whether it explains between-study heterogeneity
-3. Clinical significance
-3-5 sentences. No Markdown.`,
-    },
-  };
-
-  return prompts[analysisType]?.[lang] || prompts[analysisType]?.en || "";
-}
-
-function getRecommendPrompt(lang, pico, effectType, model, moderatorColumns, studyCount) {
-  const picoStr = `P: ${pico?.p || "?"} | I: ${pico?.i || "?"} | C: ${pico?.c || "?"} | O: ${pico?.o || "?"}`;
-  const modList = moderatorColumns.length > 0 ? moderatorColumns.join(", ") : "none";
-
-  if (lang === "zh") {
-    return `你是統合分析方法學專家。根據基本分析的 R 輸出結果，為研究者推薦 2-3 項最適合的進階分析。
-
-研究主題 — ${picoStr}
-效果量：${effectType}　模型：${model === "random" ? "隨機效果" : "固定效果"}
-納入研究數：${studyCount}
-可用調節變項：${modList}
-
-可選分析類型：
-- leaveOneOut：逐一排除敏感性分析
-- trimFill：Trim-and-Fill 法
-- eggers：Egger's 迴歸檢定
-- influence：影響力診斷
-- subgroup：次群組分析（需要調節變項）
-- metareg：統合迴歸（需要調節變項）
-
-根據 I²、Q 檢定、研究數量、和可用的調節變項，回答以下格式（純 JSON，不要 Markdown）：
-[{"type":"分析類型key","moderator":"調節變項名稱或null","reason":"1句推薦理由"}]`;
-  }
-
-  return `You are a meta-analysis methodology expert. Based on the basic analysis R output, recommend 2-3 advanced analyses most appropriate for this dataset.
-
-Study topic — ${picoStr}
-Effect: ${effectType} | Model: ${model === "random" ? "Random-Effects" : "Fixed-Effect"}
-Studies: ${studyCount}
-Available moderators: ${modList}
-
-Available analysis types:
-- leaveOneOut: Leave-one-out sensitivity analysis
-- trimFill: Trim-and-fill
-- eggers: Egger's regression test
-- influence: Influence diagnostics
-- subgroup: Subgroup analysis (requires moderator)
-- metareg: Meta-regression (requires moderator)
-
-Based on I², Q-test, number of studies, and available moderators, respond in this format (pure JSON, no Markdown):
-[{"type":"analysisTypeKey","moderator":"moderatorName or null","reason":"1 sentence rationale"}]`;
-}
-
 // ═══ R OUTPUT PARSER ═══
 function parseROutput(rOutput, effectType, model, lang) {
   const zh = lang === "zh";
@@ -579,8 +409,8 @@ function parseROutput(rOutput, effectType, model, lang) {
   if (i2Match) {
     const i2 = parseFloat(i2Match[1]);
     let level;
-    if (zh) level = i2 === 0 ? "無異質性，各研究高度一致" : i2 <= 25 ? "低度異質性" : i2 <= 50 ? "中度異質性" : "高度異質性，建議探索原因";
-    else level = i2 === 0 ? "No heterogeneity — highly consistent" : i2 <= 25 ? "Low heterogeneity" : i2 <= 50 ? "Moderate heterogeneity" : "High heterogeneity — investigate";
+    if (zh) level = i2 === 0 ? "未偵測到異質性（研究少時可能只是偵測不到）" : i2 <= 25 ? "低度異質性" : i2 <= 50 ? "中度異質性" : "高度異質性，建議探索原因";
+    else level = i2 === 0 ? "none detected (with few studies it can be missed)" : i2 <= 25 ? "Low heterogeneity" : i2 <= 50 ? "Moderate heterogeneity" : "High heterogeneity — investigate";
     rows.push({ raw: `I² = ${i2}%`, plain: `${zh ? "異質性" : "Heterogeneity"} ${i2}% → ${level}`, color: "#D4A843" });
   }
 
@@ -604,8 +434,8 @@ function parseROutput(rOutput, effectType, model, lang) {
     rows.push({
       raw: `Q = ${qMatch[1]} (df = ${qMatch[2]}, p = ${qp})`,
       plain: qp < 0.05
-        ? (zh ? `Q 檢定 p = ${qp} → 顯著，各研究結果不一致` : `Q test p = ${qp} → significant, studies differ`)
-        : (zh ? `Q 檢定 p = ${qp} → 不顯著，各研究結果一致` : `Q test p = ${qp} → non-significant, consistent`),
+        ? (zh ? `Q 檢定 p = ${qp} → 顯著，各研究的差異超出隨機誤差` : `Q test p = ${qp} → significant, studies differ by more than chance`)
+        : (zh ? `Q 檢定 p = ${qp} → 不顯著，未偵測到異質性，但不代表各研究一致（研究少時檢定力低）` : `Q test p = ${qp} → non-significant: no heterogeneity detected, which does not prove the studies agree (low power with few studies)`),
       color: "#3DA87A",
     });
   }
@@ -626,10 +456,10 @@ function SideBySideGuide({ rows, tip, lang }) {
         display: "grid", gridTemplateColumns: "1fr 1fr", gap: 0,
         background: `${BLUE}10`, borderBottom: `1px solid ${BLUE}20`,
       }}>
-        <div style={{ padding: "8px 14px", fontSize: 12, fontWeight: 700, color: DARK, fontFamily: FONT }}>
+        <div style={{ padding: "8px 14px", fontSize: 13, fontWeight: 700, color: DARK, fontFamily: FONT }}>
           R Output
         </div>
-        <div style={{ padding: "8px 14px", fontSize: 12, fontWeight: 700, color: DARK, fontFamily: FONT, borderLeft: `1px solid ${BLUE}20` }}>
+        <div style={{ padding: "8px 14px", fontSize: 13, fontWeight: 700, color: DARK, fontFamily: FONT, borderLeft: `1px solid ${BLUE}20` }}>
           {lang === "zh" ? "白話翻譯" : "Plain-language translation"}
         </div>
       </div>
@@ -641,7 +471,7 @@ function SideBySideGuide({ rows, tip, lang }) {
           borderBottom: i < rows.length - 1 ? `1px solid ${LIGHT_BORDER}` : "none",
         }}>
           <div className="r-output-cell" style={{
-            padding: "10px 14px", fontSize: 12, lineHeight: 1.6,
+            padding: "10px 14px", fontSize: 13, lineHeight: 1.6,
             fontFamily: "'Courier New', Courier, monospace",
             background: "#1E1E2E", color: "#CDD6F4",
             borderLeft: `3px solid ${row.color}`,
@@ -650,7 +480,7 @@ function SideBySideGuide({ rows, tip, lang }) {
             {row.raw}
           </div>
           <div style={{
-            padding: "10px 14px", fontSize: 13, lineHeight: 1.6,
+            padding: "10px 14px", fontSize: 14, lineHeight: 1.6,
             color: DARK, background: CARD_BG,
             borderLeft: `1px solid ${LIGHT_BORDER}`,
             whiteSpace: "pre-wrap",
@@ -663,7 +493,7 @@ function SideBySideGuide({ rows, tip, lang }) {
       {/* Tip footer */}
       {tip && (
         <div style={{
-          padding: "8px 14px", fontSize: 12, color: MUTED,
+          padding: "8px 14px", fontSize: 13, color: MUTED,
           background: `${AMBER}08`, borderTop: `1px solid ${LIGHT_BORDER}`,
           lineHeight: 1.6,
         }}>
@@ -684,7 +514,18 @@ function OutputReadingGuide({ rOutput, lang, effectType, model }) {
 function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
   const zh = lang === "zh";
   const isLog = ["OR", "RR"].includes(effectType);
+  // metafor works on the log scale for OR/RR; show readers the OR/RR itself.
+  const es = (v) => (isLog ? `${effectType} ${Math.exp(parseFloat(v)).toFixed(2)}` : v);
   const rows = [];
+  if (isLog && ["leaveOneOut", "trimFill", "subgroup"].includes(analysisType)) {
+    rows.push({
+      raw: `log(${effectType})`,
+      plain: zh
+        ? `左欄是 R 計算用的對數值，右欄已換算回 ${effectType}（1 = 無差異）`
+        : `The left column is on R's log scale; the right column is converted back to ${effectType} (1 = no difference)`,
+      color: "#6B7A8D",
+    });
+  }
 
   switch (analysisType) {
     case "leaveOneOut": {
@@ -699,7 +540,7 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
       if (origMatch) {
         rows.push({
           raw: `Original: ${origMatch[1]}`,
-          plain: zh ? `原始合併效果量 = ${origMatch[1]}` : `Original pooled effect = ${origMatch[1]}`,
+          plain: zh ? `原始合併效果量 = ${es(origMatch[1])}` : `Original pooled effect = ${es(origMatch[1])}`,
           color: "#8E44AD",
         });
       }
@@ -708,8 +549,8 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
         rows.push({
           raw: `Range: ${rangeMatch[1]} to ${rangeMatch[2]}`,
           plain: zh
-            ? `排除任一研究後，效果量在 ${rangeMatch[1]} 到 ${rangeMatch[2]} 之間（變動幅度 ${spread}）`
-            : `After removing any study, effect ranges from ${rangeMatch[1]} to ${rangeMatch[2]} (spread ${spread})`,
+            ? `排除任一研究後，效果量在 ${es(rangeMatch[1])} 到 ${es(rangeMatch[2])} 之間${isLog ? "" : `（變動幅度 ${spread}）`}`
+            : `After removing any study, effect ranges from ${es(rangeMatch[1])} to ${es(rangeMatch[2])}${isLog ? "" : ` (spread ${spread})`}`,
           color: "#2E86C1",
         });
       }
@@ -720,8 +561,8 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
         rows.push({
           raw: `Max change: ${maxMatch[1]}`,
           plain: stable
-            ? (zh ? `最大變動 ${maxC} → 結果穩定，排除任一研究都不會大幅改變結論` : `Max change ${maxC} → results stable, no single study drives the conclusion`)
-            : (zh ? `最大變動 ${maxC} → 某些研究對結果有較大影響，需注意` : `Max change ${maxC} → some studies have notable influence, investigate further`),
+            ? (zh ? `${isLog ? "" : `最大變動 ${maxC} → `}結果穩定，排除任一研究都不會大幅改變結論` : `${isLog ? "" : `Max change ${maxC} → `}Results stable, no single study drives the conclusion`)
+            : (zh ? `${isLog ? "" : `最大變動 ${maxC} → `}某些研究對結果有較大影響，需注意` : `${isLog ? "" : `Max change ${maxC} → `}Some studies have notable influence, investigate further`),
           color: stable ? "#3DA87A" : "#D4A843",
         });
       }
@@ -748,15 +589,15 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
         rows.push({
           raw: `Missing studies: ${n}`,
           plain: n === 0
-            ? (zh ? "估計缺失研究數 = 0 → 沒有發現明顯的發表偏差" : "Estimated missing studies = 0 → no evidence of publication bias")
-            : (zh ? `估計有 ${n} 篇可能因不顯著而未發表的研究` : `Estimated ${n} studies may be missing due to publication bias`),
+            ? (zh ? "估計缺失研究數 = 0 → 此方法沒有偵測到缺漏，但不能排除發表偏差" : "Estimated missing studies = 0 → none detected by this method; publication bias is not ruled out")
+            : (zh ? `估計有 ${n} 篇研究可能缺漏（這是依漏斗圖對稱性推估，不是真的找到這些研究）` : `Estimated ${n} studies may be missing (a guess from funnel symmetry, not studies actually found)`),
           color: n === 0 ? "#3DA87A" : "#D4A843",
         });
       }
       if (origMatch && adjMatch) {
         rows.push({
           raw: `Original: ${origMatch[1]} → Adjusted: ${adjMatch[1]}`,
-          plain: zh ? `補入缺失研究後，效果量從 ${origMatch[1]} 變為 ${adjMatch[1]}` : `After imputing missing studies, effect changed from ${origMatch[1]} to ${adjMatch[1]}`,
+          plain: zh ? `補入缺失研究後，效果量從 ${es(origMatch[1])} 變為 ${es(adjMatch[1])}` : `After imputing missing studies, effect changed from ${es(origMatch[1])} to ${es(adjMatch[1])}`,
           color: "#2E86C1",
         });
       }
@@ -767,8 +608,8 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
         rows.push({
           raw: `Change: ${changeMatch[1]}`,
           plain: big
-            ? (zh ? `變動 ${c} → 校正後效果量明顯改變，可能存在發表偏差` : `Change ${c} → adjusted effect differs notably, publication bias may be present`)
-            : (zh ? `變動 ${c} → 校正後效果量變化很小，結果穩定` : `Change ${c} → minimal adjustment, results robust`),
+            ? (zh ? `校正後效果量明顯改變，結論可能受缺漏研究影響` : `Adjusted effect differs notably; missing studies could affect the conclusion`)
+            : (zh ? `校正後效果量變化很小` : `The adjustment changes the effect very little`),
           color: big ? "#D4A843" : "#3DA87A",
         });
       }
@@ -787,8 +628,8 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
         rows.push({
           raw: `p-value: ${pMatch[1]}`,
           plain: sig
-            ? (zh ? `p = ${pMatch[1]} → 漏斗圖顯著不對稱，提示可能有發表偏差` : `p = ${pMatch[1]} → significant funnel asymmetry, possible publication bias`)
-            : (zh ? `p = ${pMatch[1]} → 漏斗圖無顯著不對稱，未發現發表偏差` : `p = ${pMatch[1]} → no significant asymmetry, no evidence of publication bias`),
+            ? (zh ? `p = ${pMatch[1]} → 漏斗圖顯著不對稱，可能是發表偏差，也可能是異質性或小型研究效應` : `p = ${pMatch[1]} → significant funnel asymmetry: publication bias is one possible cause, heterogeneity or small-study effects are others`)
+            : (zh ? `p = ${pMatch[1]} → 未偵測到漏斗圖不對稱，但不能排除發表偏差` : `p = ${pMatch[1]} → no asymmetry detected; publication bias is not ruled out`),
           color: sig ? "#C0392B" : "#3DA87A",
         });
       }
@@ -809,7 +650,7 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
       if (noOutlier) {
         rows.push({
           raw: "No outliers detected",
-          plain: zh ? "沒有研究對整體結果有不成比例的影響 → 結果穩定" : "No study has disproportionate influence → results stable",
+          plain: zh ? "沒有單一研究對整體結果有特別大的影響" : "No single study has an unusually large influence",
           color: "#3DA87A",
         });
       } else if (flaggedMatch) {
@@ -848,7 +689,7 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
           const sig = pVal < 0.05;
           rows.push({
             raw: `${header}: Effect ${effMatch[1]}, p ${pMatch?.[1] || "?"}`,
-          plain: zh ? `${header} → 效果量 ${effMatch[1]}` : `${header} → effect ${effMatch[1]}`,
+          plain: zh ? `${header} → 效果量 ${es(effMatch[1])}` : `${header} → effect ${es(effMatch[1])}`,
           color: "#6B7A8D",
           });
         }
@@ -860,7 +701,7 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
           raw: `QM = ${qmMatch[1]}, p = ${qmMatch[3]}`,
           plain: qmp < 0.05
             ? (zh ? `組間差異檢定 p = ${qmMatch[3]} → 各組之間有顯著差異` : `Between-group test p = ${qmMatch[3]} → significant difference between subgroups`)
-            : (zh ? `組間差異檢定 p = ${qmMatch[3]} → 各組之間無顯著差異` : `Between-group test p = ${qmMatch[3]} → no significant difference between subgroups`),
+            : (zh ? `組間差異檢定 p = ${qmMatch[3]} → 未偵測到組間差異（不代表各組相同）` : `Between-group test p = ${qmMatch[3]} → no subgroup difference detected (not proof they are the same)`),
           color: qmp < 0.05 ? "#C0392B" : "#3DA87A",
         });
       }
@@ -878,7 +719,7 @@ function parseAdvancedOutput(advOutput, analysisType, lang, effectType) {
           raw: `QM = ${qmMatch[1]}, p = ${qmMatch[2]}`,
           plain: qmp < 0.05
             ? (zh ? `調節變項的效果達顯著（p = ${qmMatch[2]}），能解釋部分異質性` : `Moderator is significant (p = ${qmMatch[2]}), explains some heterogeneity`)
-            : (zh ? `調節變項的效果不顯著（p = ${qmMatch[2]}），無法解釋異質性` : `Moderator not significant (p = ${qmMatch[2]}), does not explain heterogeneity`),
+            : (zh ? `調節變項的效果不顯著（p = ${qmMatch[2]}），目前看不出能解釋異質性` : `Moderator not significant (p = ${qmMatch[2]}), no evidence it explains heterogeneity`),
           color: qmp < 0.05 ? "#2E86C1" : "#6B7A8D",
         });
       }
@@ -910,7 +751,7 @@ function AdvancedReadingGuide({ advOutput, analysisType, lang, effectType }) {
 }
 
 // ═══ MAIN COMPONENT ═══
-export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model, moderatorColumns = [], studies = [], onAiInterpret, onAdvComplete, user = null }) {
+export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model, moderatorColumns = [], studies = [], onAdvComplete, user = null }) {
   const tx = TX[lang] || TX.en;
   const WK = "webr_advanced";
 
@@ -924,8 +765,6 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
   const [showOutputGuide, setShowOutputGuide] = useState(false);
   const [showForestGuide, setShowForestGuide] = useState(false);
   const [showFunnelGuide, setShowFunnelGuide] = useState(false);
-  const [aiResult, setAiResult] = useState(null);
-  const [aiLoading, setAiLoading] = useState(false);
 
   // Layer 2 state — persisted across sessions
   const [advSelectedType, setAdvSelectedType, advSelectedTypeMeta] = useWorkshopField(user, WK, "advSelectedType", null);
@@ -933,17 +772,13 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
   const [advOutput, setAdvOutput] = useWorkshopField(user, WK, "advOutput", null);
   const [advRCode, setAdvRCode] = useWorkshopField(user, WK, "advRCode", null);
   const [advHistory, setAdvHistory] = useWorkshopField(user, WK, "advHistory", []);
-  const [advAiResult, setAdvAiResult] = useWorkshopField(user, WK, "advAiResult", null);
 
   // Layer 2 state — ephemeral (UI / in-flight only)
   const [advRunning, setAdvRunning] = useState(false);
   const [advPlotImg, setAdvPlotImg] = useState(null);
-  const [advAiLoading, setAdvAiLoading] = useState(false);
   const [advShowCode, setAdvShowCode] = useState(false);
   const [showAdvGuide, setShowAdvGuide] = useState(true);
   const [advError, setAdvError] = useState(null);
-  const [advRecommendations, setAdvRecommendations] = useState(null);
-  const [advRecommendLoading, setAdvRecommendLoading] = useState(false);
   const [showAdvPanel, setShowAdvPanel] = useState(false);
 
   const webRRef = useRef(null);
@@ -962,7 +797,7 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
         const script = document.createElement("script");
         script.type = "module";
         script.textContent = `
-          import { WebR } from "https://webr.r-wasm.org/latest/webr.mjs";
+          import { WebR } from "https://webr.r-wasm.org/v0.6.0/webr.mjs";
           window.__WebR = WebR;
           window.dispatchEvent(new Event("webr-loaded"));
         `;
@@ -1034,15 +869,12 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
     setROutput(null);
     setForestImg(null);
     setFunnelImg(null);
-    setAiResult(null);
     setErrorMsg(null);
     // Reset Layer 2
     setShowAdvPanel(false);
     setAdvOutput(null);
     setAdvPlotImg(null);
-    setAdvAiResult(null);
     setAdvHistory([]);
-    setAdvRecommendations(null);
     setAdvSelectedType(null);
 
     try {
@@ -1133,101 +965,9 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
     link.click();
   };
 
-  // ── AI Interpretation (Layer 1) ──
-  const handleAiInterpret = async () => {
-    if (!rOutput || aiLoading) return;
-    setAiLoading(true);
-    setAiResult(null);
-
-    const isZh = lang === "zh";
-    const systemPrompt = isZh
-      ? `你是統合分析方法學專家。根據以下 metafor 輸出結果，為臨床研究者提供結構化的解讀。
-研究主題 — P: ${pico?.p || "?"} | I: ${pico?.i || "?"} | C: ${pico?.c || "?"} | O: ${pico?.o || "?"}
-效果量類型：${effectType || "?"}　模型：${model === "random" ? "隨機效果" : "固定效果"}
-
-請依序解讀：
-1. 整體效果（方向、大小、顯著性）
-2. 異質性（I²、Q 檢定、意義）
-3. 個別研究貢獻（權重分布、是否有離群值）
-4. 臨床意義（不僅是統計顯著性）
-
-4-8 句繁體中文。不用 Markdown。`
-      : `You are a meta-analysis methodology expert. Interpret these metafor results for a clinical researcher.
-Study topic — P: ${pico?.p || "?"} | I: ${pico?.i || "?"} | C: ${pico?.c || "?"} | O: ${pico?.o || "?"}
-Effect measure: ${effectType || "?"} | Model: ${model === "random" ? "Random-Effects" : "Fixed-Effect"}
-
-Structure your response as:
-1. Overall effect (direction, magnitude, significance)
-2. Heterogeneity (I², Q-test, implications)
-3. Individual study contributions (weights, outliers)
-4. Clinical significance (not just statistical)
-
-4-8 sentences. No Markdown.`;
-
-    try {
-      const resp = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system: systemPrompt, userMessage: rOutput }),
-      });
-      const data = await resp.json();
-      const text = data.content?.map(i => i.text || "").join("") || (isZh ? "無法取得回饋" : "Could not get feedback");
-      setAiResult(text);
-    } catch {
-      setAiResult(isZh ? "連線錯誤" : "Connection error");
-    }
-    setAiLoading(false);
-  };
-
-  // If parent provides onAiInterpret callback, use it to pass results up
-  useEffect(() => {
-    if (aiResult && onAiInterpret) onAiInterpret(aiResult);
-  }, [aiResult, onAiInterpret]);
-
   // ══════════════════════════════════════════════
   // LAYER 2: Advanced Analysis
   // ══════════════════════════════════════════════
-
-  // ── AI Recommend ──
-  const handleAiRecommend = async () => {
-    if (!rOutput || advRecommendLoading) return;
-    setAdvRecommendLoading(true);
-    setAdvRecommendations(null);
-
-    const systemPrompt = getRecommendPrompt(lang, pico, effectType, model, moderatorColumns, studies.length);
-
-    try {
-      const resp = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system: systemPrompt, userMessage: rOutput }),
-      });
-      const data = await resp.json();
-      const text = data.content?.map(i => i.text || "").join("") || "";
-
-      // Parse JSON from AI response
-      try {
-        const cleaned = text.replace(/```json|```/g, "").trim();
-        const recs = JSON.parse(cleaned);
-        // Validate: each must have type in the allowed list
-        const validTypes = ANALYSIS_TYPES.map(a => a.key);
-        const validated = recs.filter(r => validTypes.includes(r.type)).slice(0, 3);
-        setAdvRecommendations(validated);
-
-        // Auto-select the first recommendation
-        if (validated.length > 0) {
-          setAdvSelectedType(validated[0].type);
-          if (validated[0].moderator) setAdvSelectedMod(validated[0].moderator);
-        }
-      } catch {
-        // If AI didn't return valid JSON, show as text
-        setAdvRecommendations([]);
-      }
-    } catch {
-      setAdvRecommendations([]);
-    }
-    setAdvRecommendLoading(false);
-  };
 
   // ── Run Advanced Analysis (Layer 2) ──
   const handleAdvRun = async () => {
@@ -1247,7 +987,6 @@ Structure your response as:
     setAdvRunning(true);
     setAdvOutput(null);
     setAdvPlotImg(null);
-    setAdvAiResult(null);
     setAdvError(null);
     setAdvRCode(code);
     setAdvShowCode(false);
@@ -1288,31 +1027,6 @@ Structure your response as:
     setAdvRunning(false);
   };
 
-  // ── AI Interpret Advanced (Layer 2) ──
-  const handleAdvAiInterpret = async () => {
-    if (!advOutput || advAiLoading) return;
-    setAdvAiLoading(true);
-    setAdvAiResult(null);
-
-    const needsMod = ANALYSIS_TYPES.find(a => a.key === advSelectedType)?.needsMod;
-    const mod = needsMod ? advSelectedMod : null;
-    const systemPrompt = getAdvancedInterpretPrompt(advSelectedType, mod, lang, pico, effectType, model);
-
-    try {
-      const resp = await fetch("/api/ai-feedback", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ system: systemPrompt, userMessage: advOutput }),
-      });
-      const data = await resp.json();
-      const text = data.content?.map(i => i.text || "").join("") || (lang === "zh" ? "無法取得回饋" : "Could not get feedback");
-      setAdvAiResult(text);
-    } catch {
-      setAdvAiResult(lang === "zh" ? "連線錯誤" : "Connection error");
-    }
-    setAdvAiLoading(false);
-  };
-
   // ── Save to history and reset for another analysis ──
   const handleRunAnother = () => {
     if (advOutput) {
@@ -1320,14 +1034,12 @@ Structure your response as:
         type: advSelectedType,
         moderator: advSelectedMod,
         output: advOutput,
-        aiResult: advAiResult,
         code: advRCode,
       };
       setAdvHistory(h => [...h, entry]);
     }
     setAdvOutput(null);
     setAdvPlotImg(null);
-    setAdvAiResult(null);
     setAdvError(null);
     setAdvRCode(null);
     setAdvSelectedType(null);
@@ -1369,11 +1081,11 @@ Structure your response as:
                     background: s.done ? GREEN : s.active ? CRIMSON : LIGHT_BORDER,
                     color: (s.done || s.active) ? "#FFF" : MUTED,
                     display: "flex", alignItems: "center", justifyContent: "center",
-                    fontSize: 12, fontWeight: 700, transition: "all 0.3s",
+                    fontSize: 13, fontWeight: 700, transition: "all 0.3s",
                   }}>
                     {s.done ? "✓" : i + 1}
                   </div>
-                  <span style={{ fontSize: 11, color: s.active ? DARK : MUTED, fontWeight: s.active ? 600 : 400 }}>
+                  <span style={{ fontSize: 13, color: s.active ? DARK : MUTED, fontWeight: s.active ? 600 : 400 }}>
                     {s.label}
                   </span>
                 </div>
@@ -1382,7 +1094,7 @@ Structure your response as:
             ))}
           </div>
 
-          <div style={{ fontSize: 13, color: MUTED, marginBottom: 8 }}>
+          <div style={{ fontSize: 14, color: MUTED, marginBottom: 8 }}>
             {status === STATUS.LOADING_ENGINE ? tx.initEngine : tx.initPackage}
           </div>
 
@@ -1401,7 +1113,7 @@ Structure your response as:
             pre::selection, pre *::selection { background: #45475A; color: #CDD6F4; }
           `}</style>
 
-          <div style={{ fontSize: 11, color: MUTED, marginTop: 16, opacity: 0.7 }}>
+          <div style={{ fontSize: 13, color: MUTED, marginTop: 16, opacity: 0.7 }}>
             {tx.desktopNote}
           </div>
         </div>
@@ -1413,13 +1125,13 @@ Structure your response as:
           <div style={{ fontSize: 32, marginBottom: 12 }}>⚠️</div>
           <div style={{ fontSize: 15, fontWeight: 600, color: DARK, marginBottom: 8 }}>{tx.initFailed}</div>
           {errorMsg && (
-            <div style={{ fontSize: 12, color: MUTED, marginBottom: 16, fontFamily: "monospace", background: "#F5F4F0", borderRadius: 8, padding: "8px 12px", maxWidth: 400, margin: "0 auto 16px", wordBreak: "break-all" }}>
+            <div style={{ fontSize: 13, color: MUTED, marginBottom: 16, fontFamily: "monospace", background: "#F5F4F0", borderRadius: 8, padding: "8px 12px", maxWidth: 400, margin: "0 auto 16px", wordBreak: "break-all" }}>
               {errorMsg}
             </div>
           )}
-          <div style={{ fontSize: 13, color: MUTED, marginBottom: 16 }}>{tx.errorHint}</div>
+          <div style={{ fontSize: 14, color: MUTED, marginBottom: 16 }}>{tx.errorHint}</div>
           <button onClick={() => { initAttemptedRef.current = false; webRRef.current = null; initWebR(); }}
-            style={{ padding: "8px 20px", borderRadius: 10, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1.5px solid ${CRIMSON}`, background: CARD_BG, color: CRIMSON }}>
+            style={{ padding: "8px 20px", borderRadius: 10, fontSize: 14, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1.5px solid ${CRIMSON}`, background: CARD_BG, color: CRIMSON }}>
             {tx.initRetry}
           </button>
         </div>
@@ -1430,7 +1142,7 @@ Structure your response as:
         <div style={{ textAlign: "center", padding: "24px 20px" }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 16 }}>
             <div style={{ width: 10, height: 10, borderRadius: "50%", background: GREEN }} />
-            <span style={{ fontSize: 13, fontWeight: 600, color: GREEN }}>{tx.initReady}</span>
+            <span style={{ fontSize: 14, fontWeight: 600, color: GREEN }}>{tx.initReady}</span>
           </div>
           <div>
             <button onClick={handleRun} disabled={!rCode}
@@ -1444,7 +1156,7 @@ Structure your response as:
       {/* ── Running State ── */}
       {status === STATUS.RUNNING && (
         <div style={{ textAlign: "center", padding: "32px 20px" }}>
-          <div style={{ fontSize: 13, fontWeight: 600, color: CRIMSON, marginBottom: 8 }}>
+          <div style={{ fontSize: 14, fontWeight: 600, color: CRIMSON, marginBottom: 8 }}>
             {tx.running} <span style={{ display: "inline-block", animation: "pulse 1.2s infinite" }}>⏳</span>
           </div>
           <style>{`@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }`}</style>
@@ -1465,7 +1177,7 @@ Structure your response as:
                   📊 {tx.forestTitle}
                 </h4>
                 <button onClick={() => downloadPlot(forestImg, "forest_plot.png")}
-                  style={{ padding: "4px 12px", borderRadius: 8, fontSize: 11, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED }}>
+                  style={{ padding: "4px 12px", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED }}>
                   📥 {tx.downloadForest}
                 </button>
               </div>
@@ -1473,11 +1185,11 @@ Structure your response as:
                 <img src={forestImg} alt="Forest Plot" style={{ maxWidth: "100%", height: "auto", display: "block" }} />
               </div>
               <button onClick={() => setShowForestGuide(!showForestGuide)}
-                style={{ marginTop: 10, padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1.5px solid ${showForestGuide ? BLUE : LIGHT_BORDER}`, background: showForestGuide ? `${BLUE}08` : CARD_BG, color: showForestGuide ? BLUE : MUTED, transition: "all 0.2s" }}>
+                style={{ marginTop: 10, padding: "6px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1.5px solid ${showForestGuide ? BLUE : LIGHT_BORDER}`, background: showForestGuide ? `${BLUE}08` : CARD_BG, color: showForestGuide ? BLUE : MUTED, transition: "all 0.2s" }}>
                 {showForestGuide ? tx.outputGuideHide : tx.forestGuideBtn}
               </button>
               {showForestGuide && (
-                <div style={{ background: `${BLUE}06`, border: `1px solid ${BLUE}15`, borderRadius: 10, padding: 16, marginTop: 10, fontSize: 13, color: DARK, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>
+                <div style={{ background: `${BLUE}06`, border: `1px solid ${BLUE}15`, borderRadius: 10, padding: 16, marginTop: 10, fontSize: 14, color: DARK, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>
                   {tx.forestGuide}
                 </div>
               )}
@@ -1492,7 +1204,7 @@ Structure your response as:
                   📊 {tx.funnelTitle}
                 </h4>
                 <button onClick={() => downloadPlot(funnelImg, "funnel_plot.png")}
-                  style={{ padding: "4px 12px", borderRadius: 8, fontSize: 11, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED }}>
+                  style={{ padding: "4px 12px", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED }}>
                   📥 {tx.downloadFunnel}
                 </button>
               </div>
@@ -1500,11 +1212,11 @@ Structure your response as:
                 <img src={funnelImg} alt="Funnel Plot" style={{ maxWidth: "100%", height: "auto", display: "block" }} />
               </div>
               <button onClick={() => setShowFunnelGuide(!showFunnelGuide)}
-                style={{ marginTop: 10, padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1.5px solid ${showFunnelGuide ? BLUE : LIGHT_BORDER}`, background: showFunnelGuide ? `${BLUE}08` : CARD_BG, color: showFunnelGuide ? BLUE : MUTED, transition: "all 0.2s" }}>
+                style={{ marginTop: 10, padding: "6px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1.5px solid ${showFunnelGuide ? BLUE : LIGHT_BORDER}`, background: showFunnelGuide ? `${BLUE}08` : CARD_BG, color: showFunnelGuide ? BLUE : MUTED, transition: "all 0.2s" }}>
                 {showFunnelGuide ? tx.outputGuideHide : tx.funnelGuideBtn}
               </button>
               {showFunnelGuide && (
-                <div style={{ background: `${BLUE}06`, border: `1px solid ${BLUE}15`, borderRadius: 10, padding: 16, marginTop: 10, fontSize: 13, color: DARK, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>
+                <div style={{ background: `${BLUE}06`, border: `1px solid ${BLUE}15`, borderRadius: 10, padding: 16, marginTop: 10, fontSize: 14, color: DARK, lineHeight: 1.9, whiteSpace: "pre-wrap" }}>
                   {tx.funnelGuide}
                 </div>
               )}
@@ -1519,7 +1231,7 @@ Structure your response as:
               </h4>
               <pre style={{
                 background: "#1E1E2E", color: "#CDD6F4", borderRadius: 12, padding: 20,
-                fontSize: 12, lineHeight: 1.6, overflowX: "auto",
+                fontSize: 13, lineHeight: 1.6, overflowX: "auto",
                 fontFamily: "'Courier New', Courier, monospace", maxHeight: 360,
                 whiteSpace: "pre-wrap", wordBreak: "break-word",
               }}>
@@ -1530,7 +1242,7 @@ Structure your response as:
               <button onClick={() => setShowOutputGuide(!showOutputGuide)}
                 style={{
                   marginTop: 10, padding: "8px 16px", borderRadius: 8,
-                  fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
+                  fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
                   border: `1.5px solid ${showOutputGuide ? BLUE : LIGHT_BORDER}`,
                   background: showOutputGuide ? `${BLUE}08` : CARD_BG,
                   color: showOutputGuide ? BLUE : MUTED,
@@ -1550,13 +1262,13 @@ Structure your response as:
           {rCode && (
             <div style={{ marginBottom: 24 }}>
               <button onClick={() => setShowCode(!showCode)}
-                style={{ padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED, marginBottom: showCode ? 10 : 0 }}>
+                style={{ padding: "6px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED, marginBottom: showCode ? 10 : 0 }}>
                 💻 {showCode ? tx.hideCode : tx.showCode}
               </button>
               {showCode && (
                 <pre style={{
                   background: "#1E1E2E", color: "#CDD6F4", borderRadius: 12, padding: 20,
-                  fontSize: 13, lineHeight: 1.7, overflowX: "auto",
+                  fontSize: 14, lineHeight: 1.7, overflowX: "auto",
                   fontFamily: "'Courier New', Courier, monospace", maxHeight: 400, tabSize: 2,
                 }}>
                   {rCode}
@@ -1565,50 +1277,11 @@ Structure your response as:
             </div>
           )}
 
-          {/* AI Interpret Button (Layer 1) */}
-          <div style={{ marginBottom: 16 }}>
-            <button onClick={handleAiInterpret} disabled={aiLoading || !rOutput}
-              style={{
-                padding: "10px 24px", borderRadius: 10, fontSize: 14, fontWeight: 600, fontFamily: FONT,
-                cursor: (aiLoading || !rOutput) ? "not-allowed" : "pointer",
-                border: "none",
-                background: (aiLoading || !rOutput) ? "#DDD" : BLUE,
-                color: "#FFF", transition: "all 0.2s",
-                opacity: (aiLoading || !rOutput) ? 0.5 : 1,
-              }}>
-              {aiLoading ? tx.aiInterpreting : tx.aiInterpret}
-            </button>
-          </div>
-
-          {/* AI Result (Layer 1) */}
-          {(aiResult || aiLoading) && (
-            <div style={{
-              background: aiResult ? `${BLUE}08` : `${CRIMSON}08`,
-              border: `1px solid ${aiResult ? BLUE : CRIMSON}20`,
-              borderRadius: 12, padding: 20, marginBottom: 16,
-            }}>
-              {aiLoading ? (
-                <div style={{ textAlign: "center", fontSize: 13, color: CRIMSON }}>
-                  {tx.aiInterpreting} <span style={{ display: "inline-block", animation: "pulse 1.2s infinite" }}>⏳</span>
-                </div>
-              ) : (
-                <div>
-                  <h4 style={{ fontSize: 14, fontWeight: 700, color: DARK, marginBottom: 10, display: "flex", alignItems: "center", gap: 8 }}>
-                    🤖 {tx.interpretTitle}
-                  </h4>
-                  <div style={{ fontSize: 13, color: DARK, lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
-                    {aiResult}
-                  </div>
-                </div>
-              )}
-            </div>
-          )}
-
           {/* Execution error during run */}
           {errorMsg && (
-            <div style={{ background: `${AMBER}10`, border: `1px solid ${AMBER}30`, borderRadius: 10, padding: "10px 14px", fontSize: 13, color: DARK, marginTop: 12 }}>
-              ⚠️ {tx.errorTitle}: <span style={{ fontFamily: "monospace", fontSize: 12 }}>{errorMsg}</span>
-              <div style={{ fontSize: 12, color: MUTED, marginTop: 6 }}>{tx.errorHint}</div>
+            <div style={{ background: `${AMBER}10`, border: `1px solid ${AMBER}30`, borderRadius: 10, padding: "10px 14px", fontSize: 14, color: DARK, marginTop: 12 }}>
+              ⚠️ {tx.errorTitle}: <span style={{ fontFamily: "monospace", fontSize: 13 }}>{errorMsg}</span>
+              <div style={{ fontSize: 13, color: MUTED, marginTop: 6 }}>{tx.errorHint}</div>
             </div>
           )}
 
@@ -1634,7 +1307,7 @@ Structure your response as:
                     transition: "all 0.2s",
                   }}>
                   🔬 {tx.advTitle}
-                  <span style={{ fontSize: 11, transform: showAdvPanel ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>▼</span>
+                  <span style={{ fontSize: 13, transform: showAdvPanel ? "rotate(180deg)" : "rotate(0deg)", transition: "transform 0.2s" }}>▼</span>
                 </button>
                 <div style={{ flex: 1, height: 1, background: LIGHT_BORDER }} />
               </div>
@@ -1645,7 +1318,7 @@ Structure your response as:
                   border: `1px solid ${PURPLE}15`,
                   borderRadius: 16, padding: 24,
                 }}>
-                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, fontSize: 12, color: MUTED }}>
+                  <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, fontSize: 13, color: MUTED }}>
                     <span>
                       {!user
                         ? (lang === "zh" ? "登入即可跨裝置同步進度" : "Sign in to sync progress")
@@ -1664,96 +1337,29 @@ Structure your response as:
                         setAdvOutput(null);
                         setAdvRCode(null);
                         setAdvHistory([]);
-                        setAdvAiResult(null);
                         setAdvPlotImg(null);
                         setAdvError(null);
                         if (user) resetWorkshop(user, WK);
                       }}
-                      style={{ background: "none", border: "none", color: MUTED, fontSize: 12, cursor: "pointer", textDecoration: "underline" }}
+                      style={{ background: "none", border: "none", color: MUTED, fontSize: 13, cursor: "pointer", textDecoration: "underline" }}
                     >
                       {lang === "zh" ? "重設工作坊" : "Reset workshop"}
                     </button>
                   </div>
-                  <p style={{ fontSize: 13, color: MUTED, marginBottom: 20, lineHeight: 1.7 }}>
+                  <p style={{ fontSize: 14, color: MUTED, marginBottom: 20, lineHeight: 1.7 }}>
                     {tx.advSubtitle}
                   </p>
-
-                  {/* AI Recommend Button */}
-                  {!advRecommendations && (
-                    <div style={{ marginBottom: 20 }}>
-                      <button onClick={handleAiRecommend} disabled={advRecommendLoading}
-                        style={{
-                          padding: "10px 20px", borderRadius: 10, fontSize: 13, fontWeight: 600, fontFamily: FONT,
-                          cursor: advRecommendLoading ? "not-allowed" : "pointer",
-                          border: `1.5px solid ${PURPLE}`,
-                          background: advRecommendLoading ? `${PURPLE}10` : CARD_BG,
-                          color: PURPLE, transition: "all 0.2s",
-                          opacity: advRecommendLoading ? 0.7 : 1,
-                        }}>
-                        {advRecommendLoading ? tx.advRecommending : tx.advRecommend}
-                      </button>
-                    </div>
-                  )}
-
-                  {/* AI Recommendations display */}
-                  {advRecommendations && advRecommendations.length > 0 && (
-                    <div style={{
-                      background: `${PURPLE}08`, border: `1px solid ${PURPLE}20`,
-                      borderRadius: 12, padding: 16, marginBottom: 20,
-                    }}>
-                      <h5 style={{ fontSize: 13, fontWeight: 700, color: PURPLE, marginBottom: 10, display: "flex", alignItems: "center", gap: 6 }}>
-                        🤖 {tx.advRecommendTitle}
-                      </h5>
-                      <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
-                        {advRecommendations.map((rec, i) => {
-                          const aType = ANALYSIS_TYPES.find(a => a.key === rec.type);
-                          if (!aType) return null;
-                          return (
-                            <div key={i}
-                              onClick={() => {
-                                setAdvSelectedType(rec.type);
-                                if (rec.moderator) setAdvSelectedMod(rec.moderator);
-                              }}
-                              style={{
-                                display: "flex", alignItems: "flex-start", gap: 10,
-                                padding: "10px 14px", borderRadius: 10, cursor: "pointer",
-                                background: advSelectedType === rec.type ? `${PURPLE}12` : CARD_BG,
-                                border: `1.5px solid ${advSelectedType === rec.type ? PURPLE : LIGHT_BORDER}`,
-                                transition: "all 0.15s",
-                              }}>
-                              <span style={{ fontSize: 18, flexShrink: 0 }}>{aType.icon}</span>
-                              <div style={{ flex: 1 }}>
-                                <div style={{ fontSize: 13, fontWeight: 600, color: advSelectedType === rec.type ? PURPLE : DARK }}>
-                                  {tx[rec.type]}
-                                  {rec.moderator && <span style={{ fontWeight: 400, color: MUTED }}> → {rec.moderator}</span>}
-                                </div>
-                                <div style={{ fontSize: 12, color: MUTED, marginTop: 2, lineHeight: 1.5 }}>{rec.reason}</div>
-                              </div>
-                              <div style={{
-                                flexShrink: 0, fontSize: 10, fontWeight: 700,
-                                padding: "2px 8px", borderRadius: 6,
-                                background: `${PURPLE}15`, color: PURPLE,
-                              }}>
-                                {tx.advRecommendBadge}
-                              </div>
-                            </div>
-                          );
-                        })}
-                      </div>
-                    </div>
-                  )}
 
                   {/* Manual selection — only show if no current advanced output */}
                   {!advOutput && !advRunning && (
                     <div>
-                      <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 10 }}>
+                      <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 10 }}>
                         {tx.advSelectType}
                       </label>
                       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(240px, 1fr))", gap: 8, marginBottom: 20 }}>
                         {ANALYSIS_TYPES.map(a => {
                           const disabled = a.needsMod && !hasModerators;
                           const selected = advSelectedType === a.key;
-                          const isRecommended = advRecommendations?.some(r => r.type === a.key);
                           return (
                             <div key={a.key}
                               onClick={() => { if (!disabled) { setAdvSelectedType(a.key); if (a.needsMod && moderatorColumns[0]) setAdvSelectedMod(moderatorColumns[0]); } }}
@@ -1765,20 +1371,13 @@ Structure your response as:
                                 transition: "all 0.15s",
                                 position: "relative",
                               }}>
-                              {isRecommended && !selected && (
-                                <div style={{
-                                  position: "absolute", top: -6, right: 8,
-                                  fontSize: 9, fontWeight: 700, padding: "1px 6px", borderRadius: 4,
-                                  background: PURPLE, color: "#FFF",
-                                }}>★</div>
-                              )}
                               <div style={{ display: "flex", alignItems: "center", gap: 8 }}>
                                 <span style={{ fontSize: 16 }}>{a.icon}</span>
-                                <span style={{ fontSize: 13, fontWeight: 600, color: selected ? PURPLE : disabled ? MUTED : DARK }}>
+                                <span style={{ fontSize: 14, fontWeight: 600, color: selected ? PURPLE : disabled ? MUTED : DARK }}>
                                   {tx[a.key]}
                                 </span>
                               </div>
-                              <div style={{ fontSize: 11, color: MUTED, marginTop: 4, lineHeight: 1.5 }}>
+                              <div style={{ fontSize: 13, color: MUTED, marginTop: 4, lineHeight: 1.5 }}>
                                 {disabled ? tx.advNoMod : tx[`${a.key}Desc`]}
                               </div>
                             </div>
@@ -1789,14 +1388,14 @@ Structure your response as:
                       {/* Moderator dropdown (for subgroup / metareg) */}
                       {advSelectedType && ANALYSIS_TYPES.find(a => a.key === advSelectedType)?.needsMod && hasModerators && (
                         <div style={{ marginBottom: 20 }}>
-                          <label style={{ display: "block", fontSize: 13, fontWeight: 600, color: DARK, marginBottom: 6 }}>
+                          <label style={{ display: "block", fontSize: 14, fontWeight: 600, color: DARK, marginBottom: 6 }}>
                             {tx.advSelectMod}
                           </label>
                           <select
                             value={advSelectedMod}
                             onChange={e => setAdvSelectedMod(e.target.value)}
                             style={{
-                              padding: "10px 14px", borderRadius: 10, fontSize: 13, fontFamily: FONT,
+                              padding: "10px 14px", borderRadius: 10, fontSize: 14, fontFamily: FONT,
                               border: `1.5px solid ${LIGHT_BORDER}`, background: CARD_BG, color: DARK,
                               cursor: "pointer", minWidth: 200,
                             }}>
@@ -1812,15 +1411,15 @@ Structure your response as:
                           borderRadius: 12, marginBottom: 20, overflow: "hidden",
                         }} open>
                           <summary style={{
-                            padding: "12px 18px", cursor: "pointer", fontSize: 13, fontWeight: 700, color: PURPLE,
+                            padding: "12px 18px", cursor: "pointer", fontSize: 14, fontWeight: 700, color: PURPLE,
                             display: "flex", alignItems: "center", gap: 8, listStyle: "none",
                           }}>
                             <span style={{ fontSize: 14 }}>💡</span>
                             {tx.advLearnFirst}
-                            <span style={{ marginLeft: "auto", fontSize: 11, color: MUTED, fontWeight: 400 }}>▼</span>
+                            <span style={{ marginLeft: "auto", fontSize: 13, color: MUTED, fontWeight: 400 }}>▼</span>
                           </summary>
                           <div style={{
-                            padding: "0 18px 16px", fontSize: 13, color: DARK, lineHeight: 1.8,
+                            padding: "0 18px 16px", fontSize: 14, color: DARK, lineHeight: 1.8,
                             whiteSpace: "pre-wrap",
                           }}>
                             {ADVANCED_GUIDES[lang]?.[advSelectedType] || ADVANCED_GUIDES.en?.[advSelectedType]}
@@ -1847,7 +1446,7 @@ Structure your response as:
                   {/* Running state */}
                   {advRunning && (
                     <div style={{ textAlign: "center", padding: "24px 0" }}>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: PURPLE }}>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: PURPLE }}>
                         {tx.advRunning} <span style={{ display: "inline-block", animation: "pulse 1.2s infinite" }}>⏳</span>
                       </div>
                     </div>
@@ -1865,7 +1464,7 @@ Structure your response as:
                               📊 {tx.advPlotTitle}
                             </h4>
                             <button onClick={() => downloadPlot(advPlotImg, `${advSelectedType}_plot.png`)}
-                              style={{ padding: "4px 12px", borderRadius: 8, fontSize: 11, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED }}>
+                              style={{ padding: "4px 12px", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED }}>
                               📥 {tx.advDownloadPlot}
                             </button>
                           </div>
@@ -1882,7 +1481,7 @@ Structure your response as:
                         </h4>
                         <pre style={{
                           background: "#1E1E2E", color: "#CDD6F4", borderRadius: 12, padding: 20,
-                          fontSize: 12, lineHeight: 1.6, overflowX: "auto",
+                          fontSize: 13, lineHeight: 1.6, overflowX: "auto",
                           fontFamily: "'Courier New', Courier, monospace", maxHeight: 360,
                           whiteSpace: "pre-wrap", wordBreak: "break-word",
                         }}>
@@ -1893,7 +1492,7 @@ Structure your response as:
                         <button onClick={() => setShowAdvGuide(!showAdvGuide)}
                           style={{
                             marginTop: 10, padding: "8px 16px", borderRadius: 8,
-                            fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
+                            fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer",
                             border: `1.5px solid ${showAdvGuide ? PURPLE : LIGHT_BORDER}`,
                             background: showAdvGuide ? `${PURPLE}08` : CARD_BG,
                             color: showAdvGuide ? PURPLE : MUTED,
@@ -1911,13 +1510,13 @@ Structure your response as:
                       {advRCode && (
                         <div style={{ marginBottom: 20 }}>
                           <button onClick={() => setAdvShowCode(!advShowCode)}
-                            style={{ padding: "6px 14px", borderRadius: 8, fontSize: 12, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED, marginBottom: advShowCode ? 10 : 0 }}>
+                            style={{ padding: "6px 14px", borderRadius: 8, fontSize: 13, fontWeight: 600, fontFamily: FONT, cursor: "pointer", border: `1px solid ${LIGHT_BORDER}`, background: CARD_BG, color: MUTED, marginBottom: advShowCode ? 10 : 0 }}>
                             💻 {advShowCode ? tx.advHideCode : tx.advShowCode}
                           </button>
                           {advShowCode && (
                             <pre style={{
                               background: "#1E1E2E", color: "#CDD6F4", borderRadius: 12, padding: 20,
-                              fontSize: 13, lineHeight: 1.7, overflowX: "auto",
+                              fontSize: 14, lineHeight: 1.7, overflowX: "auto",
                               fontFamily: "'Courier New', Courier, monospace", maxHeight: 300, tabSize: 2,
                             }}>
                               {advRCode}
@@ -1926,22 +1525,10 @@ Structure your response as:
                         </div>
                       )}
 
-                      {/* AI Interpret Advanced */}
-                      <div style={{ display: "flex", gap: 10, alignItems: "center", marginBottom: 16 }}>
-                        <button onClick={handleAdvAiInterpret} disabled={advAiLoading || !advOutput}
-                          style={{
-                            padding: "10px 24px", borderRadius: 10, fontSize: 13, fontWeight: 600, fontFamily: FONT,
-                            cursor: (advAiLoading || !advOutput) ? "not-allowed" : "pointer",
-                            border: "none",
-                            background: (advAiLoading || !advOutput) ? "#DDD" : BLUE,
-                            color: "#FFF", transition: "all 0.2s",
-                            opacity: (advAiLoading || !advOutput) ? 0.5 : 1,
-                          }}>
-                          {advAiLoading ? tx.aiInterpreting : tx.advInterpret}
-                        </button>
+                      <div style={{ marginBottom: 16 }}>
                         <button onClick={handleRunAnother}
                           style={{
-                            padding: "10px 20px", borderRadius: 10, fontSize: 13, fontWeight: 600, fontFamily: FONT,
+                            padding: "10px 20px", borderRadius: 10, fontSize: 14, fontWeight: 600, fontFamily: FONT,
                             cursor: "pointer",
                             border: `1.5px solid ${PURPLE}40`,
                             background: CARD_BG, color: PURPLE, transition: "all 0.2s",
@@ -1950,34 +1537,10 @@ Structure your response as:
                         </button>
                       </div>
 
-                      {/* Advanced AI Result */}
-                      {(advAiResult || advAiLoading) && (
-                        <div style={{
-                          background: advAiResult ? `${BLUE}08` : `${CRIMSON}08`,
-                          border: `1px solid ${advAiResult ? BLUE : CRIMSON}20`,
-                          borderRadius: 12, padding: 20, marginBottom: 16,
-                        }}>
-                          {advAiLoading ? (
-                            <div style={{ textAlign: "center", fontSize: 13, color: CRIMSON }}>
-                              {tx.aiInterpreting} <span style={{ display: "inline-block", animation: "pulse 1.2s infinite" }}>⏳</span>
-                            </div>
-                          ) : (
-                            <div>
-                              <h4 style={{ fontSize: 14, fontWeight: 700, color: DARK, marginBottom: 10, display: "flex", alignItems: "center", gap: 8 }}>
-                                🤖 {tx.advInterpretTitle}
-                              </h4>
-                              <div style={{ fontSize: 13, color: DARK, lineHeight: 1.8, whiteSpace: "pre-wrap" }}>
-                                {advAiResult}
-                              </div>
-                            </div>
-                          )}
-                        </div>
-                      )}
-
                       {/* Advanced error */}
                       {advError && (
-                        <div style={{ background: `${AMBER}10`, border: `1px solid ${AMBER}30`, borderRadius: 10, padding: "10px 14px", fontSize: 13, color: DARK, marginTop: 8 }}>
-                          ⚠️ {tx.errorTitle}: <span style={{ fontFamily: "monospace", fontSize: 12 }}>{advError}</span>
+                        <div style={{ background: `${AMBER}10`, border: `1px solid ${AMBER}30`, borderRadius: 10, padding: "10px 14px", fontSize: 14, color: DARK, marginTop: 8 }}>
+                          ⚠️ {tx.errorTitle}: <span style={{ fontFamily: "monospace", fontSize: 13 }}>{advError}</span>
                         </div>
                       )}
                     </div>
@@ -1986,7 +1549,7 @@ Structure your response as:
                   {/* ── History of completed analyses ── */}
                   {advHistory.length > 0 && (
                     <div style={{ marginTop: 24, borderTop: `1px solid ${PURPLE}15`, paddingTop: 20 }}>
-                      <h5 style={{ fontSize: 13, fontWeight: 700, color: DARK, marginBottom: 12 }}>
+                      <h5 style={{ fontSize: 14, fontWeight: 700, color: DARK, marginBottom: 12 }}>
                         📝 {tx.advHistory} ({advHistory.length})
                       </h5>
                       <div style={{ display: "flex", flexDirection: "column", gap: 8 }}>
@@ -1998,32 +1561,22 @@ Structure your response as:
                               borderRadius: 10, overflow: "hidden",
                             }}>
                               <summary style={{
-                                padding: "10px 14px", cursor: "pointer", fontSize: 13, fontWeight: 600, color: DARK,
+                                padding: "10px 14px", cursor: "pointer", fontSize: 14, fontWeight: 600, color: DARK,
                                 display: "flex", alignItems: "center", gap: 8,
                               }}>
                                 <span>{aType?.icon}</span>
                                 <span>{tx[h.type]}</span>
                                 {h.moderator && <span style={{ fontWeight: 400, color: MUTED }}>→ {h.moderator}</span>}
-                                {h.aiResult && <span style={{ marginLeft: "auto", fontSize: 10, color: BLUE, fontWeight: 600 }}>✓ AI</span>}
                               </summary>
                               <div style={{ padding: "0 14px 14px" }}>
                                 <pre style={{
                                   background: "#1E1E2E", color: "#CDD6F4", borderRadius: 8, padding: 12,
-                                  fontSize: 11, lineHeight: 1.5, overflowX: "auto", maxHeight: 200,
+                                  fontSize: 13, lineHeight: 1.5, overflowX: "auto", maxHeight: 200,
                                   fontFamily: "'Courier New', Courier, monospace",
                                   whiteSpace: "pre-wrap", wordBreak: "break-word",
                                 }}>
                                   {h.output}
                                 </pre>
-                                {h.aiResult && (
-                                  <div style={{
-                                    background: `${BLUE}08`, border: `1px solid ${BLUE}15`,
-                                    borderRadius: 8, padding: 12, marginTop: 8,
-                                    fontSize: 12, color: DARK, lineHeight: 1.7,
-                                  }}>
-                                    {h.aiResult}
-                                  </div>
-                                )}
                               </div>
                             </details>
                           );

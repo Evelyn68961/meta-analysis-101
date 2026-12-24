@@ -281,7 +281,7 @@ export default function DinoEggHunt({ t, lang, user }) {
             return (
               <div key={i} style={{ textAlign: "center" }}>
                 <StylishEgg color={color} size={54} variant={r.correct ? "cracked-correct" : "cracked-wrong"} />
-                <span style={{ fontSize: 11, color: r.correct ? DARK : MUTED, fontFamily: font, fontWeight: r.correct ? 600 : 400, marginTop: 6, display: "block" }}>
+                <span style={{ fontSize: 13, color: r.correct ? DARK : MUTED, fontFamily: font, fontWeight: r.correct ? 600 : 400, marginTop: 6, display: "block" }}>
                   {t(cat.nameKey)}
                 </span>
               </div>
@@ -311,10 +311,10 @@ export default function DinoEggHunt({ t, lang, user }) {
                   }}>
                     <div style={{ width: 28, height: 36, borderRadius: "50% 50% 50% 50% / 60% 60% 40% 40%", background: canDownload ? color : "#DDD", flexShrink: 0 }} />
                     <div style={{ flex: 1 }}>
-                      <div style={{ fontSize: 13, fontWeight: 600, color: canDownload ? DARK : MUTED, fontFamily: font }}>{t(cat.sheetKey)}</div>
-                      <div style={{ fontSize: 11, color: MUTED, fontFamily: font }}>{t(cat.nameKey)}</div>
+                      <div style={{ fontSize: 14, fontWeight: 600, color: canDownload ? DARK : MUTED, fontFamily: font }}>{t(cat.sheetKey)}</div>
+                      <div style={{ fontSize: 13, color: MUTED, fontFamily: font }}>{t(cat.nameKey)}</div>
                     </div>
-                    {canDownload && <span style={{ fontSize: 12, color: TEAL, fontWeight: 600 }}>↓</span>}
+                    {canDownload && <span style={{ fontSize: 13, color: TEAL, fontWeight: 600 }}>↓</span>}
                   </a>
                 );
               })}
@@ -340,7 +340,7 @@ export default function DinoEggHunt({ t, lang, user }) {
                 }}>
                   <span style={{ fontSize: 20 }}>{"\uD83C\uDFC6"}</span>
                   <span style={{ fontSize: 14, fontWeight: 600, color: TEAL, fontFamily: font }}>{t("eggHuntAllSheets")}</span>
-                  <span style={{ marginLeft: "auto", fontSize: 12, color: TEAL, fontWeight: 600 }}>↓</span>
+                  <span style={{ marginLeft: "auto", fontSize: 13, color: TEAL, fontWeight: 600 }}>↓</span>
                 </a>
               )}
             </div>
@@ -366,7 +366,7 @@ export default function DinoEggHunt({ t, lang, user }) {
     <div style={{ background: CARD_BG, borderRadius: 20, border: `1px solid ${LIGHT_BORDER}`, padding: "32px 28px", boxShadow: "0 2px 20px rgba(0,0,0,0.04)" }}>
       {/* Progress eggs */}
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 20 }}>
-        <span style={{ fontSize: 12, color: MUTED, fontFamily: font }}>{t("eggHuntProgress", current + 1)}</span>
+        <span style={{ fontSize: 13, color: MUTED, fontFamily: font }}>{t("eggHuntProgress", current + 1)}</span>
         <div style={{ display: "flex", gap: 4, flexWrap: "wrap" }}>
           {Array.from({ length: 7 }).map((_, i) => {
             const pastResult = results[i];
@@ -387,7 +387,7 @@ export default function DinoEggHunt({ t, lang, user }) {
             variant={cracked && answered ? (isCorrect ? "cracked-correct" : "cracked-wrong") : "solid"}
             animate={cracked ? (isCorrect ? "collect" : "crack") : null} />
         </div>
-        <span style={{ fontSize: 12, fontWeight: 600, color: eggColor, fontFamily: font, letterSpacing: 1, textTransform: "uppercase" }}>
+        <span style={{ fontSize: 13, fontWeight: 600, color: eggColor, fontFamily: font, letterSpacing: 1, textTransform: "uppercase" }}>
           {t(cat.nameKey)}
         </span>
       </div>
@@ -413,7 +413,7 @@ export default function DinoEggHunt({ t, lang, user }) {
               <span style={{
                 display: "inline-flex", alignItems: "center", justifyContent: "center",
                 width: 24, height: 24, borderRadius: "50%", border: `1.5px solid ${border}`,
-                fontSize: 12, fontWeight: 600, marginRight: 12,
+                fontSize: 13, fontWeight: 600, marginRight: 12,
                 background: answered && idx === q.correct ? "#3DA87A" : "transparent",
                 color: answered && idx === q.correct ? "#FFF" : color,
               }}>{String.fromCharCode(65 + idx)}</span>

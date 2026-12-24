@@ -495,7 +495,7 @@ function DoorChoiceScene({ pieces, selectedDino, lang, onChoose, route }) {
       </div>
 
       {/* 3 doors to choose */}
-      <p style={{ color: GOLD, fontSize: 13, fontFamily: FONT, marginBottom: 12, fontWeight: 600 }}>
+      <p style={{ color: GOLD, fontSize: 14, fontFamily: FONT, marginBottom: 12, fontWeight: 600 }}>
         {lang === "zh" ? "選擇一扇門：" : "Choose a door:"}
       </p>
       <div style={{ display: "flex", justifyContent: "center", gap: 16, flexWrap: "wrap" }}>
@@ -657,7 +657,7 @@ export default function DinoDoorEscape({ lang: langProp, user }) {
             })}
           </div>
           {availableDinos.length < 7 && (
-            <p style={{ fontSize: 12, color: "#8899BB", marginTop: 12, fontFamily: FONT }}>
+            <p style={{ fontSize: 13, color: "#8899BB", marginTop: 12, fontFamily: FONT }}>
               {lang === "zh" ? "🔒 先在課程 4 找到鑰匙來解鎖" : "🔒 Find keys in Course 4 to unlock"}
             </p>
           )}
@@ -720,7 +720,7 @@ export default function DinoDoorEscape({ lang: langProp, user }) {
       : "lost";
     const T = {
       locked:    { zh:{t:"走廊被封鎖 🔒",m:"需要通過至少 2/3 基礎題。再試一次！"}, en:{t:"Corridor Locked 🔒",m:"Need 2/3 foundation to proceed. Try again!"}, c:MUTED },
-      master:    { zh:{t:"地圖大師 🗺️✨",m:`完美！收集了 ${foundCount}/9 張碎片並找到正確的門——你已完全掌握異質性與發表偏倚！`}, en:{t:"Map Master 🗺️✨",m:`Perfect! ${foundCount}/9 pieces collected and the right door found — heterogeneity & bias mastered!`}, c:GOLD },
+      master:    { zh:{t:"地圖大師 🗺️✨",m:`完美！收集了 ${foundCount}/9 張碎片並找到正確的門——你已完全掌握異質性與發表偏差！`}, en:{t:"Map Master 🗺️✨",m:`Perfect! ${foundCount}/9 pieces collected and the right door found — heterogeneity & bias mastered!`}, c:GOLD },
       navigator: { zh:{t:"地圖導航者 🧭",m:`很棒！收集了 ${foundCount}/9 張碎片並成功逃脫——幾乎完美！`}, en:{t:"Map Navigator 🧭",m:`Great job! ${foundCount}/9 pieces and escaped successfully — nearly perfect!`}, c:CRIMSON_LIGHT },
       seeker:    { zh:{t:"碎片探索者 🔍",m:`不錯！收集了 ${foundCount}/9 張碎片並找到了路——繼續練習！`}, en:{t:"Piece Seeker 🔍",m:`Good start! ${foundCount}/9 pieces and found the way — keep practicing!`}, c:CORAL },
       close:     { zh:{t:"差一點！ 🚪",m:`收集了 ${foundCount}/9 張碎片，但選錯了門。線索不夠清楚嗎？再試一次！`}, en:{t:"So Close! 🚪",m:`${foundCount}/9 pieces collected, but wrong door. Not enough clues? Try again!`}, c:BLUE },

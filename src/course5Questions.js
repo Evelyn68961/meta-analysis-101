@@ -12,7 +12,7 @@
 // ============================================================
 
 export const course5Categories = {
-  zh: ["異質性的概念", "I²、Q 統計量與預測區間", "異質性來源", "次族群分析與統合迴歸", "發表偏倚與漏斗圖", "Egger 檢定與修剪填補法", "PRISMA 報告與綜合解讀"],
+  zh: ["異質性的概念", "I²、Q 統計量與預測區間", "異質性來源", "次族群分析與統合迴歸", "發表偏差與漏斗圖", "Egger 檢定與修剪填補法", "PRISMA 報告與綜合解讀"],
   en: ["What Heterogeneity Is", "I², Q Statistic & Prediction Intervals", "Sources of Heterogeneity", "Subgroup Analysis & Meta-Regression", "Publication Bias & Funnel Plots", "Egger's Test & Trim-and-Fill", "PRISMA Reporting & Interpretation"],
 };
 
@@ -157,7 +157,7 @@ export const course5Questions = [
   },
   {
     id: "c5-022", category: 2, type: "mcq",
-    zh: { q: "「方法學異質性」(methodological diversity) 的例子是？", opts: ["不同研究的病人年齡不同", "研究設計不同（如 RCT vs 觀察性研究）、偏倚風險水平不同", "使用不同劑量", "追蹤時間不同"], exp: "方法學異質性來自研究方法的差異：RCT vs 觀察性、開放標籤 vs 雙盲、高偏倚 vs 低偏倚等。" },
+    zh: { q: "「方法學異質性」(methodological diversity) 的例子是？", opts: ["不同研究的病人年齡不同", "研究設計不同（如 RCT vs 觀察性研究）、偏誤風險水平不同", "使用不同劑量", "追蹤時間不同"], exp: "方法學異質性來自研究方法的差異：RCT vs 觀察性、開放標籤 vs 雙盲、高偏誤 vs 低偏誤等。" },
     en: { q: "An example of 'methodological diversity' is?", opts: ["Patient ages differ across studies", "Different study designs (RCT vs observational), different risk of bias levels", "Different doses", "Different follow-up times"], exp: "Methodological diversity comes from differences in research methods: RCT vs observational, open-label vs double-blind, high vs low risk of bias, etc." },
     correct: 1
   },
@@ -279,7 +279,7 @@ export const course5Questions = [
   // ════════════════════════════════════════
   {
     id: "c5-041", category: 4, type: "mcq",
-    zh: { q: "「發表偏倚」(publication bias) 的核心問題是什麼？", opts: ["所有研究都被發表", "結果顯著的研究比不顯著的更容易被發表，導致「可得證據」是有偏差的", "只有大型研究被發表", "期刊偏好某些作者"], exp: "核心問題是「抽屜問題」：結果不顯著的研究更容易被束之高閣，導致統合分析只看到「陽性」結果，高估效應。" },
+    zh: { q: "「發表偏差」(publication bias) 的核心問題是什麼？", opts: ["所有研究都被發表", "結果顯著的研究比不顯著的更容易被發表，導致「可得證據」是有偏差的", "只有大型研究被發表", "期刊偏好某些作者"], exp: "核心問題是「抽屜問題」：結果不顯著的研究更容易被束之高閣，導致統合分析只看到「陽性」結果，高估效應。" },
     en: { q: "What is the core problem of publication bias?", opts: ["All studies get published", "Studies with significant results are more likely to be published, making available evidence biased", "Only large studies get published", "Journals prefer certain authors"], exp: "The core is the 'file drawer problem': non-significant studies are more likely to remain unpublished, causing meta-analyses to see only 'positive' results and overestimate effects." },
     correct: 1
   },
@@ -297,19 +297,19 @@ export const course5Questions = [
   },
   {
     id: "c5-044", category: 4, type: "mcq",
-    zh: { q: "一個對稱的漏斗圖暗示什麼？", opts: ["一定有發表偏倚", "沒有明顯的發表偏倚跡象", "研究品質都很高", "效應量都很大"], exp: "對稱漏斗圖表示小型研究的效應量均勻地分布在合併估計兩側——沒有明顯的系統性缺失，暗示發表偏倚風險較低。" },
+    zh: { q: "一個對稱的漏斗圖暗示什麼？", opts: ["一定有發表偏差", "沒有明顯的發表偏差跡象", "研究品質都很高", "效應量都很大"], exp: "對稱漏斗圖表示小型研究的效應量均勻地分布在合併估計兩側——沒有明顯的系統性缺失，暗示發表偏差風險較低。" },
     en: { q: "A symmetrical funnel plot suggests?", opts: ["Publication bias is present", "No obvious signs of publication bias", "All studies are high quality", "Effect sizes are all large"], exp: "A symmetrical funnel means small studies' effects are evenly distributed around the pooled estimate — no systematic gaps, suggesting lower risk of publication bias." },
     correct: 1
   },
   {
     id: "c5-045", category: 4, type: "mcq",
-    zh: { q: "漏斗圖不對稱時，底部一角的研究缺失，最可能的解釋是？", opts: ["隨機波動", "小型、結果不顯著的研究可能沒被發表（發表偏倚）", "大型研究被排除", "統計計算錯誤"], exp: "如果底部一角（小型、效應量小或方向不利的研究）缺失，最常見的解釋是這些研究存在但未被發表。" },
+    zh: { q: "漏斗圖不對稱時，底部一角的研究缺失，最可能的解釋是？", opts: ["隨機波動", "小型、結果不顯著的研究可能沒被發表（發表偏差）", "大型研究被排除", "統計計算錯誤"], exp: "如果底部一角（小型、效應量小或方向不利的研究）缺失，最常見的解釋是這些研究存在但未被發表。" },
     en: { q: "When a funnel plot is asymmetric with a gap in one bottom corner, the most likely explanation is?", opts: ["Random variation", "Small studies with non-significant results may be unpublished (publication bias)", "Large studies excluded", "Statistical calculation error"], exp: "A gap in the bottom corner (small, non-significant, or unfavorable studies) most commonly suggests those studies exist but were never published." },
     correct: 1
   },
   {
     id: "c5-046", category: 4, type: "mcq",
-    zh: { q: "漏斗圖的不對稱一定是因為發表偏倚嗎？", opts: ["是的，只有發表偏倚會造成", "不一定——也可能是真正的異質性、小型研究效應、研究品質差異等原因", "漏斗圖永遠是對稱的", "不對稱代表數據有錯"], exp: "不對稱有多種可能原因：發表偏倚、小型研究效應（小型研究品質較差或選擇性報告）、真正的異質性等。需要綜合判斷。" },
+    zh: { q: "漏斗圖的不對稱一定是因為發表偏差嗎？", opts: ["是的，只有發表偏差會造成", "不一定——也可能是真正的異質性、小型研究效應、研究品質差異等原因", "漏斗圖永遠是對稱的", "不對稱代表數據有錯"], exp: "不對稱有多種可能原因：發表偏差、小型研究效應（小型研究品質較差或選擇性報告）、真正的異質性等。需要綜合判斷。" },
     en: { q: "Is funnel plot asymmetry always due to publication bias?", opts: ["Yes, only publication bias causes it", "Not necessarily — could also be true heterogeneity, small-study effects, or quality differences", "Funnel plots are always symmetric", "Asymmetry means data errors"], exp: "Asymmetry has multiple possible causes: publication bias, small-study effects (lower quality or selective reporting), genuine heterogeneity. Comprehensive judgment is needed." },
     correct: 1
   },
@@ -321,19 +321,19 @@ export const course5Questions = [
   },
   {
     id: "c5-048", category: 4, type: "mcq",
-    zh: { q: "發表偏倚如果存在，會對統合分析的合併效應量產生什麼影響？", opts: ["使效應量更接近零", "傾向於高估效應量（因為不顯著的小效應研究缺失）", "沒有影響", "使效應量變成負數"], exp: "如果不顯著（效應小）的研究沒被發表，合併效應會被那些「成功」發表的研究拉高——系統性地高估真實效果。" },
+    zh: { q: "發表偏差如果存在，會對統合分析的合併效應量產生什麼影響？", opts: ["使效應量更接近零", "傾向於高估效應量（因為不顯著的小效應研究缺失）", "沒有影響", "使效應量變成負數"], exp: "如果不顯著（效應小）的研究沒被發表，合併效應會被那些「成功」發表的研究拉高——系統性地高估真實效果。" },
     en: { q: "If publication bias exists, how does it affect the pooled effect?", opts: ["Makes it closer to zero", "Tends to overestimate the effect (because non-significant small-effect studies are missing)", "No effect", "Makes the effect negative"], exp: "If studies with small/null effects aren't published, the pooled effect is pulled upward by the 'successfully published' studies — systematically overestimating the true effect." },
     correct: 1
   },
   {
     id: "c5-049", category: 4, type: "mcq",
-    zh: { q: "以下哪個不是減少發表偏倚的方法？", opts: ["搜尋灰色文獻（未發表的論文、會議摘要）", "註冊研究方案（如 PROSPERO）", "只搜尋 PubMed 一個資料庫", "搜尋臨床試驗登錄資料庫"], exp: "只搜尋一個資料庫會增加漏掉研究的風險。搜尋灰色文獻、註冊方案、多資料庫搜尋都是減少發表偏倚的策略。" },
+    zh: { q: "以下哪個不是減少發表偏差的方法？", opts: ["搜尋灰色文獻（未發表的論文、會議摘要）", "註冊研究方案（如 PROSPERO）", "只搜尋 PubMed 一個資料庫", "搜尋臨床試驗登錄資料庫"], exp: "只搜尋一個資料庫會增加漏掉研究的風險。搜尋灰色文獻、註冊方案、多資料庫搜尋都是減少發表偏差的策略。" },
     en: { q: "Which is NOT a method to reduce publication bias?", opts: ["Searching grey literature (unpublished papers, conference abstracts)", "Registering review protocol (e.g., PROSPERO)", "Searching only PubMed", "Searching clinical trial registries"], exp: "Only searching one database increases the risk of missing studies. Grey literature, protocol registration, and multi-database searching all help reduce publication bias." },
     correct: 2
   },
   {
     id: "c5-050", category: 4, type: "mcq",
-    zh: { q: "為什麼「結果導向報告」(outcome reporting bias) 也是發表偏倚的一種？", opts: ["因為所有結果都被完整報告", "因為研究者可能只報告顯著的結果而隱藏不顯著的結果，扭曲可得證據", "因為結果不重要", "這不屬於偏倚"], exp: "即使研究被發表了，如果只報告了有利的結果而隱藏了不利的，統合分析仍會受到偏差影響。" },
+    zh: { q: "為什麼「結果導向報告」(outcome reporting bias) 也是發表偏差的一種？", opts: ["因為所有結果都被完整報告", "因為研究者可能只報告顯著的結果而隱藏不顯著的結果，扭曲可得證據", "因為結果不重要", "這不屬於偏誤"], exp: "即使研究被發表了，如果只報告了有利的結果而隱藏了不利的，統合分析仍會受到偏差影響。" },
     en: { q: "Why is 'outcome reporting bias' also a form of publication bias?", opts: ["All outcomes are fully reported", "Researchers may report only significant outcomes while hiding non-significant ones, distorting available evidence", "Outcomes don't matter", "Not a form of bias"], exp: "Even if a study is published, selectively reporting only favorable outcomes while hiding unfavorable ones still biases the meta-analysis." },
     correct: 1
   },
@@ -343,19 +343,19 @@ export const course5Questions = [
   // ════════════════════════════════════════
   {
     id: "c5-051", category: 5, type: "mcq",
-    zh: { q: "Egger's test 的目的是什麼？", opts: ["計算合併效應量", "對漏斗圖的不對稱進行統計檢定", "測量異質性", "評估研究品質"], exp: "Egger's test 是一個迴歸方法，統計檢定漏斗圖是否不對稱——即是否有小型研究效應/發表偏倚的證據。" },
+    zh: { q: "Egger's test 的目的是什麼？", opts: ["計算合併效應量", "對漏斗圖的不對稱進行統計檢定", "測量異質性", "評估研究品質"], exp: "Egger's test 是一個迴歸方法，統計檢定漏斗圖是否不對稱——即是否有小型研究效應/發表偏差的證據。" },
     en: { q: "What is the purpose of Egger's test?", opts: ["Calculate pooled effect", "Statistically test funnel plot asymmetry", "Measure heterogeneity", "Assess study quality"], exp: "Egger's test is a regression method that statistically tests whether the funnel plot is asymmetric — i.e., whether there's evidence of small-study effects/publication bias." },
     correct: 1
   },
   {
     id: "c5-052", category: 5, type: "mcq",
-    zh: { q: "Egger's test 的 p < 0.05 代表什麼？", opts: ["合併效應顯著", "有統計證據顯示漏斗圖不對稱（可能存在發表偏倚）", "異質性很高", "研究品質很差"], exp: "Egger's test p < 0.05 表示漏斗圖統計上不對稱，提示可能存在發表偏倚或小型研究效應。但需結合其他資訊判斷。" },
+    zh: { q: "Egger's test 的 p < 0.05 代表什麼？", opts: ["合併效應顯著", "有統計證據顯示漏斗圖不對稱（可能存在發表偏差）", "異質性很高", "研究品質很差"], exp: "Egger's test p < 0.05 表示漏斗圖統計上不對稱，提示可能存在發表偏差或小型研究效應。但需結合其他資訊判斷。" },
     en: { q: "Egger's test p < 0.05 indicates?", opts: ["Pooled effect is significant", "Statistical evidence of funnel asymmetry (possible publication bias)", "High heterogeneity", "Poor study quality"], exp: "Egger's p < 0.05 means statistically significant funnel asymmetry, suggesting possible publication bias or small-study effects. But must be interpreted alongside other evidence." },
     correct: 1
   },
   {
     id: "c5-053", category: 5, type: "mcq",
-    zh: { q: "Egger's test 的主要限制是什麼？", opts: ["太簡單", "研究數量少時（<10）統計效力不足，且可能有很高的偽陽性或偽陰性率", "不需要漏斗圖", "只能用於 OR"], exp: "和漏斗圖一樣，Egger's test 在研究數量少時表現不佳——可能漏掉真正的發表偏倚，或在沒有偏倚時給出假警報。" },
+    zh: { q: "Egger's test 的主要限制是什麼？", opts: ["太簡單", "研究數量少時（<10）統計效力不足，且可能有很高的偽陽性或偽陰性率", "不需要漏斗圖", "只能用於 OR"], exp: "和漏斗圖一樣，Egger's test 在研究數量少時表現不佳——可能漏掉真正的發表偏差，或在沒有偏誤時給出假警報。" },
     en: { q: "The main limitation of Egger's test is?", opts: ["Too simple", "Low power with <10 studies, and may have high false-positive or false-negative rates", "Doesn't need a funnel plot", "Only works for OR"], exp: "Like funnel plots, Egger's test performs poorly with few studies — may miss real bias or give false alarms when none exists." },
     correct: 1
   },
@@ -373,19 +373,19 @@ export const course5Questions = [
   },
   {
     id: "c5-056", category: 5, type: "mcq",
-    zh: { q: "除了 Egger's test，還有哪些發表偏倚的檢測方法？", opts: ["只有 Egger's test", "Begg's rank correlation test、Peters' test、Harbord's test 等", "只有漏斗圖", "p 值就夠了"], exp: "多種方法可用：Begg's test（秩相關）、Peters' test、Harbord's test（針對 OR）。不同方法適用不同情況，可互補。" },
+    zh: { q: "除了 Egger's test，還有哪些發表偏差的檢測方法？", opts: ["只有 Egger's test", "Begg's rank correlation test、Peters' test、Harbord's test 等", "只有漏斗圖", "p 值就夠了"], exp: "多種方法可用：Begg's test（秩相關）、Peters' test、Harbord's test（針對 OR）。不同方法適用不同情況，可互補。" },
     en: { q: "Besides Egger's test, what other publication bias detection methods exist?", opts: ["Only Egger's", "Begg's rank correlation test, Peters' test, Harbord's test, etc.", "Only funnel plots", "p-value alone suffices"], exp: "Multiple methods: Begg's test (rank correlation), Peters' test, Harbord's test (for OR). Different methods suit different situations and complement each other." },
     correct: 1
   },
   {
     id: "c5-057", category: 5, type: "mcq",
-    zh: { q: "敏感性分析 (sensitivity analysis) 如何幫助評估發表偏倚的影響？", opts: ["不相關", "可以逐一排除最小的研究或最極端的結果，觀察合併效應是否穩定", "只是換個統計方法", "只看最大的研究"], exp: "透過逐一移除研究（leave-one-out）或排除特定特徵的研究，如果合併效應大幅改變，可能暗示結果受少數研究過度影響。" },
+    zh: { q: "敏感性分析 (sensitivity analysis) 如何幫助評估發表偏差的影響？", opts: ["不相關", "可以逐一排除最小的研究或最極端的結果，觀察合併效應是否穩定", "只是換個統計方法", "只看最大的研究"], exp: "透過逐一移除研究（leave-one-out）或排除特定特徵的研究，如果合併效應大幅改變，可能暗示結果受少數研究過度影響。" },
     en: { q: "How does sensitivity analysis help assess publication bias impact?", opts: ["Not related", "By sequentially excluding smallest or most extreme studies to see if the pooled effect is stable", "Just changing statistical methods", "Only looking at largest study"], exp: "By leave-one-out analysis or excluding specific studies, if the pooled effect changes drastically, this may suggest the result is overly influenced by a few studies." },
     correct: 1
   },
   {
     id: "c5-058", category: 5, type: "mcq",
-    zh: { q: "以下哪項是正確的？", opts: ["如果 Egger's test 不顯著，就一定沒有發表偏倚", "發表偏倚的檢測工具都有限制，沒有任何單一方法能確定發表偏倚的存在", "修剪填補法可以完全消除發表偏倚", "漏斗圖對稱就絕對沒有偏倚"], exp: "所有檢測工具都有局限性。Egger's test 不顯著可能只是統計效力不足；漏斗圖對稱也可能有其他偏倚形式存在。" },
+    zh: { q: "以下哪項是正確的？", opts: ["如果 Egger's test 不顯著，就一定沒有發表偏差", "發表偏差的檢測工具都有限制，沒有任何單一方法能確定發表偏差的存在", "修剪填補法可以完全消除發表偏差", "漏斗圖對稱就絕對沒有偏誤"], exp: "所有檢測工具都有局限性。Egger's test 不顯著可能只是統計效力不足；漏斗圖對稱也可能有其他偏誤形式存在。" },
     en: { q: "Which statement is correct?", opts: ["Non-significant Egger's test means no publication bias", "All detection tools have limitations; no single method can definitively prove publication bias exists or not", "Trim-and-fill completely eliminates publication bias", "Symmetric funnel means absolutely no bias"], exp: "All detection tools are limited. Non-significant Egger's may just lack power; symmetric funnels may hide other forms of bias. No single tool is definitive." },
     correct: 1
   },
@@ -397,7 +397,7 @@ export const course5Questions = [
   },
   {
     id: "c5-060", category: 5, type: "mcq",
-    zh: { q: "在報告發表偏倚評估結果時，最佳做法是？", opts: ["不需要報告", "綜合報告漏斗圖（視覺）+ Egger's test（統計）+ 修剪填補結果（調整後效應），並討論局限性", "只畫漏斗圖", "只報告 Egger's p 值"], exp: "最佳做法是多方法並行：漏斗圖（視覺判斷）、統計檢定（Egger's）、校正方法（修剪填補），並明確討論每種方法的局限。" },
+    zh: { q: "在報告發表偏差評估結果時，最佳做法是？", opts: ["不需要報告", "綜合報告漏斗圖（視覺）+ Egger's test（統計）+ 修剪填補結果（調整後效應），並討論局限性", "只畫漏斗圖", "只報告 Egger's p 值"], exp: "最佳做法是多方法並行：漏斗圖（視覺判斷）、統計檢定（Egger's）、校正方法（修剪填補），並明確討論每種方法的局限。" },
     en: { q: "Best practice for reporting publication bias assessment?", opts: ["No need to report", "Comprehensive: funnel plot (visual) + Egger's test (statistical) + trim-and-fill results (adjusted effect), with limitations discussed", "Just draw funnel plot", "Only report Egger's p-value"], exp: "Best practice: use multiple methods — funnel plot (visual), Egger's test (statistical), trim-and-fill (adjusted effect) — and explicitly discuss each method's limitations." },
     correct: 1
   },
@@ -425,25 +425,25 @@ export const course5Questions = [
   },
   {
     id: "c5-064", category: 6, type: "mcq",
-    zh: { q: "以下哪項不是 PRISMA 2020 清單要求報告的？", opts: ["搜尋策略的完整細節", "每個研究的偏倚風險評估", "作者的個人財務狀況", "效應量及其 CI"], exp: "PRISMA 要求報告搜尋策略、偏倚風險、效應量等——但不要求作者個人財務狀況（雖然利益衝突聲明是常見慣例）。" },
+    zh: { q: "以下哪項不是 PRISMA 2020 清單要求報告的？", opts: ["搜尋策略的完整細節", "每個研究的偏誤風險評估", "作者的個人財務狀況", "效應量及其 CI"], exp: "PRISMA 要求報告搜尋策略、偏誤風險、效應量等——但不要求作者個人財務狀況（雖然利益衝突聲明是常見慣例）。" },
     en: { q: "Which is NOT required by the PRISMA 2020 checklist?", opts: ["Full search strategy details", "Risk of bias for each study", "Authors' personal financial status", "Effect sizes and CIs"], exp: "PRISMA requires search strategies, risk of bias assessments, effect sizes, etc. — but not authors' personal finances (though conflict of interest disclosure is common practice)." },
     correct: 2
   },
   {
     id: "c5-065", category: 6, type: "mcq",
-    zh: { q: "統合分析報告應該包含非顯著的結果嗎？", opts: ["不需要，只報告顯著的就好", "是的——選擇性只報告顯著結果本身就是一種偏倚", "只有審稿人需要看", "非顯著結果不重要"], exp: "完整報告包括所有結果，包括非顯著的。只報告「好看的」結果是報告偏倚的一種形式，違反 PRISMA 精神。" },
+    zh: { q: "統合分析報告應該包含非顯著的結果嗎？", opts: ["不需要，只報告顯著的就好", "是的——選擇性只報告顯著結果本身就是一種偏誤", "只有審稿人需要看", "非顯著結果不重要"], exp: "完整報告包括所有結果，包括非顯著的。只報告「好看的」結果是報告偏誤的一種形式，違反 PRISMA 精神。" },
     en: { q: "Should a meta-analysis report include non-significant results?", opts: ["No, only significant ones", "Yes — selectively reporting only significant results is itself a form of bias", "Only reviewers need them", "Non-significant results don't matter"], exp: "Complete reporting includes all results, including non-significant ones. Only reporting 'favorable' results is a form of reporting bias, violating PRISMA principles." },
     correct: 1
   },
   {
     id: "c5-066", category: 6, type: "mcq",
-    zh: { q: "GRADE 評估的目的是什麼？", opts: ["計算效應量", "評估統合分析結論的證據確定性（certainty of evidence），從高到很低", "搜尋文獻", "評估個別研究品質"], exp: "GRADE 系統評估整體證據體 (body of evidence) 的品質/確定性，考慮偏倚風險、不精確性、不一致性、間接性和發表偏倚。" },
+    zh: { q: "GRADE 評估的目的是什麼？", opts: ["計算效應量", "評估統合分析結論的證據確定性（certainty of evidence），從高到很低", "搜尋文獻", "評估個別研究品質"], exp: "GRADE 系統評估整體證據體 (body of evidence) 的品質/確定性，考慮偏誤風險、不精確性、不一致性、間接性和發表偏差。" },
     en: { q: "What is the purpose of GRADE assessment?", opts: ["Calculate effect sizes", "Evaluate the certainty of evidence for meta-analysis conclusions, from high to very low", "Search literature", "Assess individual study quality"], exp: "GRADE evaluates the overall body of evidence quality/certainty, considering risk of bias, imprecision, inconsistency, indirectness, and publication bias." },
     correct: 1
   },
   {
     id: "c5-067", category: 6, type: "mcq",
-    zh: { q: "以下哪個是統合分析結果解讀的常見陷阱？", opts: ["同時考慮效應量和信賴區間", "報告異質性指標", "假設統合分析的結論可以直接應用到所有個別病人", "確認是否有發表偏倚"], exp: "統合分析提供的是「平均」效應，不代表每個病人都會有相同的反應。直接一概而論是常見的過度推論。" },
+    zh: { q: "以下哪個是統合分析結果解讀的常見陷阱？", opts: ["同時考慮效應量和信賴區間", "報告異質性指標", "假設統合分析的結論可以直接應用到所有個別病人", "確認是否有發表偏差"], exp: "統合分析提供的是「平均」效應，不代表每個病人都會有相同的反應。直接一概而論是常見的過度推論。" },
     en: { q: "Which is a common pitfall in interpreting meta-analysis results?", opts: ["Considering both effect size and CI", "Reporting heterogeneity measures", "Assuming meta-analysis conclusions directly apply to every individual patient", "Checking for publication bias"], exp: "Meta-analysis provides an 'average' effect — it doesn't mean every patient will respond the same way. Direct generalization to all individuals is a common over-interpretation." },
     correct: 2
   },
@@ -455,7 +455,7 @@ export const course5Questions = [
   },
   {
     id: "c5-069", category: 6, type: "mcq",
-    zh: { q: "完成一個完整的統合分析需要覆蓋哪些核心步驟（從 Course 0-5）？", opts: ["只需要搜尋文獻和計算效應量", "提出問題(PICO) → 搜尋 → 篩選(PRISMA) → 萃取 → 品質評估 → 合併分析 → 異質性評估 → 偏倚檢測 → 報告", "只需要畫森林圖", "只需要計算 I²"], exp: "統合分析是一個完整的流程：從研究問題到搜尋、篩選、萃取、品質評估、效應量合併、異質性探索、偏倚評估到最終報告。" },
+    zh: { q: "完成一個完整的統合分析需要覆蓋哪些核心步驟（從 Course 0-5）？", opts: ["只需要搜尋文獻和計算效應量", "提出問題(PICO) → 搜尋 → 篩選(PRISMA) → 萃取 → 品質評估 → 合併分析 → 異質性評估 → 偏誤檢測 → 報告", "只需要畫森林圖", "只需要計算 I²"], exp: "統合分析是一個完整的流程：從研究問題到搜尋、篩選、萃取、品質評估、效應量合併、異質性探索、偏誤評估到最終報告。" },
     en: { q: "A complete meta-analysis covers which core steps (from Courses 0-5)?", opts: ["Only search and calculate effect sizes", "Formulate question (PICO) → search → screen (PRISMA) → extract → quality assessment → pool analysis → heterogeneity assessment → bias detection → report", "Only draw forest plots", "Only calculate I²"], exp: "Meta-analysis is a complete workflow: from research question to searching, screening, extraction, quality assessment, pooling, heterogeneity exploration, bias assessment, and final reporting." },
     correct: 1
   },
@@ -668,7 +668,7 @@ export const course5Questions = [
         "因為兩組效應量看起來不同，我們確認劑量是異質性的原因。",
         "次族群間差異檢定 p = 0.08。"
       ],
-      exp: "p = 0.08 表示次族群間差異不具統計顯著性。不能因為「看起來不同」就確認是原因——必須通過正式的次族群間差異檢定。"
+      exp: "p = 0.08 表示次族群間差異不具統計顯著性。不能因為「看起來不同」就確認是原因——必須透過正式的次族群間差異檢定。"
     },
     en: {
       q: "Find the error in this subgroup analysis report:",
@@ -706,27 +706,27 @@ export const course5Questions = [
   // ── Category 4: Advanced (5 Qs) ──
   {
     id: "c5-091", category: 4, type: "true_false",
-    zh: { q: "「漏斗圖不對稱一定是發表偏倚造成的。」", exp: "錯誤。不對稱也可能由小型研究效應、異質性、方法學品質差異等造成。發表偏倚只是可能原因之一。" },
+    zh: { q: "「漏斗圖不對稱一定是發表偏差造成的。」", exp: "錯誤。不對稱也可能由小型研究效應、異質性、方法學品質差異等造成。發表偏差只是可能原因之一。" },
     en: { q: "'Funnel plot asymmetry is always caused by publication bias.'", exp: "False. Asymmetry can also result from small-study effects, heterogeneity, methodological quality differences, etc. Publication bias is just one possible cause." },
     correct: false
   },
   {
     id: "c5-092", category: 4, type: "multi_select",
-    zh: { q: "漏斗圖不對稱的可能原因？（選出所有正確答案）", opts: ["發表偏倚", "小型研究效應", "真實的異質性", "研究品質差異"], exp: "所有四個都是漏斗圖不對稱的可能原因。這就是為什麼不能僅憑漏斗圖就下結論是「發表偏倚」。" },
+    zh: { q: "漏斗圖不對稱的可能原因？（選出所有正確答案）", opts: ["發表偏差", "小型研究效應", "真實的異質性", "研究品質差異"], exp: "所有四個都是漏斗圖不對稱的可能原因。這就是為什麼不能僅憑漏斗圖就下結論是「發表偏差」。" },
     en: { q: "Possible causes of funnel plot asymmetry? (Select ALL correct)", opts: ["Publication bias", "Small-study effects", "True heterogeneity", "Quality differences among studies"], exp: "All four are possible causes. This is why funnel asymmetry alone cannot be attributed solely to publication bias." },
     correctAll: [0, 1, 2, 3]
   },
   {
     id: "c5-093", category: 4, type: "spot_error",
     zh: {
-      q: "找出以下發表偏倚評估中的錯誤：",
+      q: "找出以下發表偏差評估中的錯誤：",
       statements: [
-        "我們繪製了漏斗圖來評估發表偏倚。",
+        "我們繪製了漏斗圖來評估發表偏差。",
         "漏斗圖看起來基本對稱。",
-        "因此我們確定不存在發表偏倚。",
+        "因此我們確定不存在發表偏差。",
         "我們也進行了 Egger's test 作為補充。"
       ],
-      exp: "漏斗圖對稱不能「確定」不存在發表偏倚。只能說「沒有視覺證據顯示」發表偏倚。況且少於 10 個研究時漏斗圖判讀不可靠。"
+      exp: "漏斗圖對稱不能「確定」不存在發表偏差。只能說「沒有視覺證據顯示」發表偏差。況且少於 10 個研究時漏斗圖判讀不可靠。"
     },
     en: {
       q: "Find the error in this publication bias assessment:",
@@ -743,7 +743,7 @@ export const course5Questions = [
   {
     id: "c5-094", category: 4, type: "ordering",
     zh: {
-      q: "將以下減少發表偏倚的策略從「預防」到「偵測」排列：",
+      q: "將以下減少發表偏差的策略從「預防」到「偵測」排列：",
       items: ["事先註冊 protocol（如 PROSPERO）", "搜尋灰色文獻和會議摘要", "繪製漏斗圖視覺檢查", "進行 Egger's test 統計檢定"],
       exp: "註冊（預防）→廣泛搜尋（預防+減少）→漏斗圖（偵測）→統計檢定（偵測）。預防優於偵測。"
     },
@@ -764,24 +764,24 @@ export const course5Questions = [
   // ── Category 5: Advanced (5 Qs) ──
   {
     id: "c5-096", category: 5, type: "true_false",
-    zh: { q: "「Egger's test p > 0.05 代表一定沒有發表偏倚。」", exp: "錯誤。p > 0.05 可能只是統計效力不足（特別是 <10 個研究時）。不能排除發表偏倚的存在。" },
+    zh: { q: "「Egger's test p > 0.05 代表一定沒有發表偏差。」", exp: "錯誤。p > 0.05 可能只是統計效力不足（特別是 <10 個研究時）。不能排除發表偏差的存在。" },
     en: { q: "'Egger's test p > 0.05 means publication bias definitely doesn't exist.'", exp: "False. p > 0.05 may simply reflect insufficient statistical power (especially with <10 studies). It does not rule out publication bias." },
     correct: false
   },
   {
     id: "c5-097", category: 5, type: "multi_select",
-    zh: { q: "修剪填補法的限制包括？（選出所有正確答案）", opts: ["假設不對稱完全由遺漏的研究造成", "填補的研究是虛構的，不是真實數據", "不能區分發表偏倚和其他不對稱原因", "結果永遠正確"], exp: "修剪填補法假設不對稱由缺失研究造成、填補虛構數據、無法區分偏倚類型。結果不是「永遠正確」。" },
+    zh: { q: "修剪填補法的限制包括？（選出所有正確答案）", opts: ["假設不對稱完全由遺漏的研究造成", "填補的研究是虛構的，不是真實數據", "不能區分發表偏差和其他不對稱原因", "結果永遠正確"], exp: "修剪填補法假設不對稱由缺失研究造成、填補虛構數據、無法區分偏誤類型。結果不是「永遠正確」。" },
     en: { q: "Limitations of trim-and-fill include? (Select ALL correct)", opts: ["Assumes asymmetry is entirely due to missing studies", "Imputed studies are hypothetical, not real data", "Cannot distinguish publication bias from other asymmetry causes", "Results are always correct"], exp: "Trim-and-fill assumes asymmetry = missing studies, imputes hypothetical data, can't distinguish bias types. Results are NOT always correct." },
     correctAll: [0, 1, 2]
   },
   {
     id: "c5-098", category: 5, type: "spot_error",
     zh: {
-      q: "找出以下偏倚評估報告中的錯誤：",
+      q: "找出以下偏誤評估報告中的錯誤：",
       statements: [
         "我們共納入 6 個研究進行統合分析。",
         "漏斗圖顯示輕微不對稱。",
-        "Egger's test p = 0.12，因此不存在發表偏倚。",
+        "Egger's test p = 0.12，因此不存在發表偏差。",
         "修剪填補法調整後效應量略為縮小。"
       ],
       exp: "6 個研究太少，Egger's test 統計效力不足。p = 0.12 只能說「未偵測到」，不能說「不存在」。且 <10 個研究時漏斗圖和 Egger's 都不太可靠。"
@@ -801,7 +801,7 @@ export const course5Questions = [
   {
     id: "c5-099", category: 5, type: "ordering",
     zh: {
-      q: "將以下發表偏倚評估方法按建議使用順序排列：",
+      q: "將以下發表偏差評估方法按建議使用順序排列：",
       items: ["視覺檢查漏斗圖", "進行 Egger's test 統計檢定", "使用修剪填補法估計調整後效應", "綜合討論所有結果及其局限"],
       exp: "漏斗圖（視覺）→ Egger's（統計）→修剪填補（校正）→綜合討論。多方法並行，最後綜合判斷。"
     },
@@ -814,7 +814,7 @@ export const course5Questions = [
   },
   {
     id: "c5-100", category: 5, type: "true_false",
-    zh: { q: "「修剪填補法調整後效應量變小但仍顯著，可以增強對結論的信心。」", exp: "正確。如果考慮了可能的缺失研究後，結論方向和顯著性不變，表示結果對發表偏倚有一定的穩健性。" },
+    zh: { q: "「修剪填補法調整後效應量變小但仍顯著，可以增強對結論的信心。」", exp: "正確。如果考慮了可能的缺失研究後，結論方向和顯著性不變，表示結果對發表偏差有一定的穩健性。" },
     en: { q: "'If the trim-and-fill adjusted effect is smaller but remains significant, this strengthens confidence in the conclusion.'", exp: "True. If the conclusion holds even after accounting for potentially missing studies, it suggests robustness against publication bias." },
     correct: true
   },
@@ -828,7 +828,7 @@ export const course5Questions = [
   },
   {
     id: "c5-102", category: 6, type: "multi_select",
-    zh: { q: "GRADE 評估中降低證據等級的因素？（選出所有正確答案）", opts: ["偏誤風險高", "結果不精確", "證據直接且一致", "發表偏倚"], exp: "高偏誤風險、不精確性、發表偏倚都是降級因素。「直接且一致」的證據反而是維持高等級的正面因素。" },
+    zh: { q: "GRADE 評估中降低證據等級的因素？（選出所有正確答案）", opts: ["偏誤風險高", "結果不精確", "證據直接且一致", "發表偏差"], exp: "高偏誤風險、不精確性、發表偏差都是降級因素。「直接且一致」的證據反而是維持高等級的正面因素。" },
     en: { q: "GRADE factors that DOWNGRADE evidence? (Select ALL correct)", opts: ["High risk of bias", "Imprecision", "Direct and consistent evidence", "Publication bias"], exp: "High bias risk, imprecision, publication bias are downgrading factors. 'Direct and consistent' evidence is a positive factor that maintains the grade." },
     correctAll: [0, 1, 3]
   },
@@ -860,7 +860,7 @@ export const course5Questions = [
     id: "c5-104", category: 6, type: "ordering",
     zh: {
       q: "將統合分析的完整流程按正確順序排列：",
-      items: ["提出問題 (PICO) 並註冊 protocol", "系統性搜尋文獻並篩選", "萃取數據並評估偏誤風險", "合併分析、評估異質性和發表偏倚", ],
+      items: ["提出問題 (PICO) 並註冊 protocol", "系統性搜尋文獻並篩選", "萃取數據並評估偏誤風險", "合併分析、評估異質性和發表偏差", ],
       exp: "PICO + 註冊 → 搜尋篩選 → 萃取和品質評估 → 分析和報告。這就是 Courses 0-5 的完整學習旅程。"
     },
     en: {
