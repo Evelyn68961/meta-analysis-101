@@ -690,7 +690,7 @@ function DualExtractionCards({ lang }) {
 }
 
 // ═══ MAIN COURSE 3 COMPONENT ═══
-export default function Course3({ onNavigate, user, onLogin, onLogout }) {
+export default function Course3({ onNavigate }) {
   const { t, lang, toggleLang } = useI18n();
   const [activeSection, setActiveSection] = useState("hero");
 
@@ -778,7 +778,6 @@ export default function Course3({ onNavigate, user, onLogin, onLogout }) {
       {/* NAV */}
       <SiteNav
         onNavigate={onNavigate}
-        user={user} onLogin={onLogin} onLogout={onLogout}
         courseId="course3"
         courseLabel={t("c3Label")}
         courseColor="#D4A843"
@@ -923,13 +922,13 @@ export default function Course3({ onNavigate, user, onLogin, onLogout }) {
       <section id="game" style={{ padding: "80px 24px", background: LIGHT_BG }}>
         <div style={{ maxWidth: 880, margin: "0 auto" }}>
           <FadeIn><SectionLabel text={t("c3gameLabel")} /></FadeIn>
-          <FadeIn delay={0.1}><DinoHomeSave t={t} lang={lang} user={user} /></FadeIn>
+          <FadeIn delay={0.1}><DinoHomeSave t={t} lang={lang} /></FadeIn>
         </div>
       </section>
 
       </div>{/* end .main-content */}
 
-      <CourseNotes user={user} courseId={3} courseTitle={t("hubC3Title")} lang={lang} />
+      <CourseNotes courseId={3} courseTitle={t("hubC3Title")} lang={lang} />
 
       {/* FOOTER */}
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>

@@ -107,7 +107,7 @@ function CourseDropdown({ onNavigate, t, currentCourse }) {
   );
 }
 
-export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId, courseLabel, courseColor }) {
+export default function SiteNav({ onNavigate, courseId, courseLabel, courseColor }) {
   const { t, lang, toggleLang } = useI18n();
   const [mobileOpen, setMobileOpen] = useState(false);
   const isInCourse = !!courseId;
@@ -188,41 +188,11 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
 
           <div style={{ width: 1, height: 20, background: LIGHT_BORDER, margin: "0 4px" }} />
 
-          {/* User area — clickable avatar goes to profile */}
-          {user ? (
-            <div style={{ display: "flex", alignItems: "center", gap: 6 }}>
-              <div
-                onClick={() => onNavigate("profile")}
-                style={{ display: "flex", alignItems: "center", gap: 6, cursor: "pointer", padding: "3px 6px", borderRadius: 8, transition: "background 0.15s" }}
-                onMouseEnter={(e) => (e.currentTarget.style.background = "#F1F0EC")}
-                onMouseLeave={(e) => (e.currentTarget.style.background = "transparent")}
-              >
-                <img src={user.user_metadata?.avatar_url || user.user_metadata?.picture} alt="" style={{ width: 26, height: 26, borderRadius: "50%" }} />
-                <span style={{ fontSize: 13, color: DARK, fontWeight: 500, maxWidth: 100, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap", fontFamily: FONT }}>
-                  {user.user_metadata?.full_name || user.user_metadata?.name || "User"}
-                </span>
-              </div>
-              <button onClick={onLogout} style={{
-                background: "none", border: `1px solid ${LIGHT_BORDER}`, color: MUTED,
-                padding: "3px 8px", borderRadius: 6, fontSize: 13, cursor: "pointer", transition: "all 0.2s", fontFamily: FONT,
-              }}
-                onMouseEnter={(e) => { e.currentTarget.style.borderColor = "#E8734A"; e.currentTarget.style.color = "#E8734A"; }}
-                onMouseLeave={(e) => { e.currentTarget.style.borderColor = LIGHT_BORDER; e.currentTarget.style.color = MUTED; }}
-              >{t("navLogout")}</button>
-            </div>
-          ) : (
-            <button onClick={onLogin} style={{
-              background: TEAL, border: "none", color: "#FFF",
-              padding: "5px 12px", borderRadius: 8, fontSize: 13, fontWeight: 600,
-              cursor: "pointer", display: "flex", alignItems: "center", gap: 5,
-              transition: "all 0.2s", boxShadow: `0 2px 8px ${TEAL}22`, fontFamily: FONT,
-            }}
-              onMouseEnter={(e) => (e.currentTarget.style.transform = "translateY(-1px)")}
-              onMouseLeave={(e) => (e.currentTarget.style.transform = "translateY(0)")}
-            >
-              <span style={{ fontSize: 14 }}>G</span> {t("navLoginSave")}
-            </button>
-          )}
+          <button onClick={() => onNavigate("profile")} style={{
+            background: TEAL, border: "none", color: "#FFF",
+            padding: "6px 14px", borderRadius: 8, fontSize: 14, fontWeight: 600,
+            cursor: "pointer", fontFamily: FONT,
+          }}>🦕 {t("navProfile")}</button>
 
           <button onClick={toggleLang} style={{
             background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, color: TEAL,
@@ -278,16 +248,10 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
             fontSize: 15, fontWeight: 500, cursor: "pointer", textAlign: "left", fontFamily: FONT,
           }}>{t("navAbout")}</button>
 
-          {user && (
-            <button onClick={() => { onNavigate("profile"); setMobileOpen(false); }} style={{
-              background: "none", border: "none", color: TEAL, padding: "14px 8px",
-              fontSize: 15, fontWeight: 500, cursor: "pointer", textAlign: "left", fontFamily: FONT,
-              display: "flex", alignItems: "center", gap: 8,
-            }}>
-              <img src={user.user_metadata?.avatar_url || user.user_metadata?.picture} alt="" style={{ width: 24, height: 24, borderRadius: "50%" }} />
-              {t("navProfile")}
-            </button>
-          )}
+          <button onClick={() => { onNavigate("profile"); setMobileOpen(false); }} style={{
+            background: "none", border: "none", color: TEAL, padding: "14px 8px",
+            fontSize: 15, fontWeight: 600, cursor: "pointer", textAlign: "left", fontFamily: FONT,
+          }}>🦕 {t("navProfile")}</button>
 
           <button onClick={() => { onNavigate("hub"); setMobileOpen(false); }} style={{
             background: "none", border: "none", color: TEAL, padding: "14px 8px",
@@ -295,22 +259,6 @@ export default function SiteNav({ onNavigate, user, onLogin, onLogout, courseId,
           }}>← {t("aboutBackToHub")}</button>
 
           <div style={{ borderTop: `1px solid ${LIGHT_BORDER}`, margin: "8px 0" }} />
-
-          {user ? (
-            <button onClick={() => { onLogout(); setMobileOpen(false); }} style={{
-              background: "none", border: `1px solid ${LIGHT_BORDER}`, color: MUTED,
-              padding: "12px 16px", borderRadius: 10, fontSize: 14, fontWeight: 500,
-              cursor: "pointer", fontFamily: FONT,
-            }}>{t("navLogout")}</button>
-          ) : (
-            <button onClick={() => { onLogin(); setMobileOpen(false); }} style={{
-              background: TEAL, border: "none", color: "#FFF", padding: "12px 16px",
-              borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer", fontFamily: FONT,
-              display: "flex", alignItems: "center", gap: 6, justifyContent: "center",
-            }}>
-              <span style={{ fontSize: 15 }}>G</span> {t("navLoginSave")}
-            </button>
-          )}
 
           <button onClick={toggleLang} style={{
             background: `${TEAL}0D`, border: `1px solid ${TEAL}22`, color: TEAL,

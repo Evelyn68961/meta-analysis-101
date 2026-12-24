@@ -1,5 +1,6 @@
 import { useState, useEffect, useRef, useCallback } from "react";
-import { useWorkshopField, resetWorkshop } from "./useWorkshopField";
+import { useWorkshopField } from "./useWorkshopField";
+import { resetWorkshop } from "./localStore";
 import ADVANCED_GUIDES from "./advancedGuides";
 
 // ═══ DESIGN TOKENS (matches Final.jsx) ═══
@@ -751,7 +752,7 @@ function AdvancedReadingGuide({ advOutput, analysisType, lang, effectType }) {
 }
 
 // ═══ MAIN COMPONENT ═══
-export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model, moderatorColumns = [], studies = [], onAdvComplete, user = null }) {
+export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model, moderatorColumns = [], studies = [], onAdvComplete }) {
   const tx = TX[lang] || TX.en;
   const WK = "webr_advanced";
 
@@ -767,11 +768,11 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
   const [showFunnelGuide, setShowFunnelGuide] = useState(false);
 
   // Layer 2 state — persisted across sessions
-  const [advSelectedType, setAdvSelectedType, advSelectedTypeMeta] = useWorkshopField(user, WK, "advSelectedType", null);
-  const [advSelectedMod, setAdvSelectedMod] = useWorkshopField(user, WK, "advSelectedMod", moderatorColumns[0] || "");
-  const [advOutput, setAdvOutput] = useWorkshopField(user, WK, "advOutput", null);
-  const [advRCode, setAdvRCode] = useWorkshopField(user, WK, "advRCode", null);
-  const [advHistory, setAdvHistory] = useWorkshopField(user, WK, "advHistory", []);
+  const [advSelectedType, setAdvSelectedType, advSelectedTypeMeta] = useWorkshopField(WK, "advSelectedType", null);
+  const [advSelectedMod, setAdvSelectedMod] = useWorkshopField(WK, "advSelectedMod", moderatorColumns[0] || "");
+  const [advOutput, setAdvOutput] = useWorkshopField(WK, "advOutput", null);
+  const [advRCode, setAdvRCode] = useWorkshopField(WK, "advRCode", null);
+  const [advHistory, setAdvHistory] = useWorkshopField(WK, "advHistory", []);
 
   // Layer 2 state — ephemeral (UI / in-flight only)
   const [advRunning, setAdvRunning] = useState(false);
@@ -1320,12 +1321,10 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
                 }}>
                   <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 12, fontSize: 13, color: MUTED }}>
                     <span>
-                      {!user
-                        ? (lang === "zh" ? "登入即可跨裝置同步進度" : "Sign in to sync progress")
-                        : advSelectedTypeMeta?.status === "saving"
+                      {advSelectedTypeMeta?.status === "saving"
                           ? (lang === "zh" ? "儲存中…" : "Saving…")
                           : advSelectedTypeMeta?.status === "saved"
-                            ? (lang === "zh" ? "已自動儲存" : "Autosaved")
+                            ? (lang === "zh" ? "已存在這台裝置" : "Saved on this device")
                             : advSelectedTypeMeta?.status === "error"
                               ? (lang === "zh" ? "儲存失敗" : "Save failed")
                               : ""}
@@ -1339,7 +1338,7 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
                         setAdvHistory([]);
                         setAdvPlotImg(null);
                         setAdvError(null);
-                        if (user) resetWorkshop(user, WK);
+                        resetWorkshop(WK);
                       }}
                       style={{ background: "none", border: "none", color: MUTED, fontSize: 13, cursor: "pointer", textDecoration: "underline" }}
                     >

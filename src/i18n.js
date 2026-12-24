@@ -218,9 +218,6 @@ const translations = {
     hubNavSuffix: "101",
     navCourses: "課程選單",
     navAbout: "關於本站",
-    navLogin: "登入",
-    navLogout: "登出",
-    navLoginSave: "登入以儲存進度",
     navProfile: "我的進度",
 
     // About page
@@ -238,8 +235,13 @@ const translations = {
     aboutBackToHub: "回到課程總覽",
 
     // Profile page
-    profileLoginRequired: "請先登入",
-    profileLoginDesc: "登入 Google 帳號後即可查看你的學習進度、蒐集的恐龍和遊戲成績。",
+    profileLocalNote: "進度和筆記只存在這台裝置的瀏覽器，不需要登入。換裝置或清除瀏覽器資料後就看不到了，重要的筆記請先下載。",
+    clearTitle: "清除我的紀錄",
+    clearDesc: "用共用電腦的話，離開前請按這裡，下一位使用者就看不到你的筆記和專案。",
+    clearBtn: "清除我的紀錄",
+    clearConfirm: "確定清除，無法復原",
+    clearCancel: "取消",
+    clearDone: "已清除這台裝置上的所有紀錄",
     profileOverview: "進度總覽",
     profileEggs: "蒐集彩蛋",
     profileHatched: "孵化恐龍",
@@ -866,9 +868,6 @@ const translations = {
     hubNavSuffix: "101",
     navCourses: "Courses",
     navAbout: "About",
-    navLogin: "Sign In",
-    navLogout: "Logout",
-    navLoginSave: "Sign in to save progress",
     navProfile: "My Progress",
 
     // About page
@@ -886,8 +885,13 @@ const translations = {
     aboutBackToHub: "Back to Course Hub",
 
     // Profile page
-    profileLoginRequired: "Sign In Required",
-    profileLoginDesc: "Sign in with your Google account to track your learning progress, collected dinosaurs, and game scores.",
+    profileLocalNote: "Your progress and notes are saved in this browser only, with no sign-in. They won't appear on another device or after clearing browser data, so download any notes you want to keep.",
+    clearTitle: "Clear my records",
+    clearDesc: "On a shared computer, use this before you leave so the next person can't see your notes and projects.",
+    clearBtn: "Clear my records",
+    clearConfirm: "Yes, clear everything (can't be undone)",
+    clearCancel: "Cancel",
+    clearDone: "All records on this device have been cleared",
     profileOverview: "Progress Overview",
     profileEggs: "Eggs Collected",
     profileHatched: "Dinos Hatched",

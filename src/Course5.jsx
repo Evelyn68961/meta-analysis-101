@@ -455,7 +455,7 @@ function PrismaHighlights({ lang }) {
 
 
 // ═══ MAIN COURSE 5 COMPONENT ═══
-export default function Course5({ onNavigate, user, onLogin, onLogout }) {
+export default function Course5({ onNavigate }) {
   const { t, lang, toggleLang } = useI18n();
   const [activeSection, setActiveSection] = useState("hero");
 
@@ -528,7 +528,6 @@ export default function Course5({ onNavigate, user, onLogin, onLogout }) {
       {/* NAV */}
       <SiteNav
         onNavigate={onNavigate}
-        user={user} onLogin={onLogin} onLogout={onLogout}
         courseId="course5"
         courseLabel={t("c5Label")}
         courseColor="#C0392B"
@@ -634,14 +633,14 @@ export default function Course5({ onNavigate, user, onLogin, onLogout }) {
         <div style={{ maxWidth: 880, margin: "0 auto" }}>
           <FadeIn><SectionLabel text={t("c5gameLabel")} /></FadeIn>
           <FadeIn delay={0.1}>
-            <DinoDoorEscape lang={lang} user={user} />
+            <DinoDoorEscape lang={lang} />
           </FadeIn>
         </div>
       </section>
 
       </div>{/* end .main-content */}
 
-      <CourseNotes user={user} courseId={5} courseTitle={t("hubC5Title")} lang={lang} />
+      <CourseNotes courseId={5} courseTitle={t("hubC5Title")} lang={lang} />
 
       {/* FOOTER */}
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>

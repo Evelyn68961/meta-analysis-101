@@ -659,7 +659,7 @@ function CommonPitfalls({ lang }) {
 
 
 // ═══ MAIN COURSE 4 COMPONENT ═══
-export default function Course4({ onNavigate, user, onLogin, onLogout }) {
+export default function Course4({ onNavigate }) {
   const { t, lang, toggleLang } = useI18n();
   const [activeSection, setActiveSection] = useState("hero");
 
@@ -734,7 +734,6 @@ export default function Course4({ onNavigate, user, onLogin, onLogout }) {
       {/* NAV */}
       <SiteNav
         onNavigate={onNavigate}
-        user={user} onLogin={onLogin} onLogout={onLogout}
         courseId="course4"
         courseLabel={t("c4Label")}
         courseColor="#2E86C1"
@@ -852,14 +851,14 @@ export default function Course4({ onNavigate, user, onLogin, onLogout }) {
         <div style={{ maxWidth: 880, margin: "0 auto" }}>
           <FadeIn><SectionLabel text={t("c4gameLabel")} /></FadeIn>
           <FadeIn delay={0.1}>
-            <DinoKeyQuest lang={lang} user={user} />
+            <DinoKeyQuest lang={lang} />
           </FadeIn>
         </div>
       </section>
 
       </div>{/* end .main-content */}
 
-      <CourseNotes user={user} courseId={4} courseTitle={t("hubC4Title")} lang={lang} />
+      <CourseNotes courseId={4} courseTitle={t("hubC4Title")} lang={lang} />
 
       {/* FOOTER */}
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>

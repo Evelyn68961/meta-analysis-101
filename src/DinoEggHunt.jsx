@@ -14,7 +14,7 @@
 import { useState } from "react";
 import { pickBalanced } from "./questionHelpers";
 import { course0Questions } from "./course0Questions";
-import { supabase, saveProgress } from "./supabaseClient";
+import { saveProgress } from "./localStore";
 
 // ═══ DESIGN TOKENS ═══
 const TEAL = "#0E7C86";
@@ -185,7 +185,7 @@ export function StylishEgg({ color = "#3498DB", size = 64, variant = "solid", an
 }
 
 // ═══ MAIN GAME COMPONENT ═══
-export default function DinoEggHunt({ t, lang, user }) {
+export default function DinoEggHunt({ t, lang }) {
   const [phase, setPhase] = useState("welcome"); // welcome | playing | results
   const [questions, setQuestions] = useState([]);
   const [current, setCurrent] = useState(0);
@@ -216,9 +216,9 @@ export default function DinoEggHunt({ t, lang, user }) {
     const isCorrect = idx === questions[current].correct;
     const catId = CATEGORY_NUM_TO_ID[questions[current].category];
     setResults(prev => [...prev, { category: catId, correct: isCorrect }]);
-    // Save collected egg to Supabase (if logged in + correct)
-    if (isCorrect && user) {
-      saveProgress(user, { course: 0, game_type: "egg_hunt", dino_index: questions[current].category, score: 1, max_score: 1, result: "collected" });
+    // Save the collected egg in this browser
+    if (isCorrect) {
+      saveProgress({ course: 0, game_type: "egg_hunt", dino_index: questions[current].category, score: 1, max_score: 1, result: "collected" });
     }
   };
 

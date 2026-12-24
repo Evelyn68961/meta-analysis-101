@@ -9,7 +9,7 @@ const LIGHT_BORDER = "#E8E6E1";
 const FONT = "'Noto Sans TC', 'Outfit', sans-serif";
 const SERIF = "'Noto Sans TC', 'Source Serif 4', serif";
 
-export default function AboutPage({ onNavigate, user, onLogin, onLogout }) {
+export default function AboutPage({ onNavigate }) {
   const { t, lang } = useI18n();
 
   const sections = [
@@ -43,7 +43,7 @@ export default function AboutPage({ onNavigate, user, onLogin, onLogout }) {
         body { background: ${LIGHT_BG}; }
       `}</style>
 
-      <SiteNav onNavigate={onNavigate} user={user} onLogin={onLogin} onLogout={onLogout} />
+      <SiteNav onNavigate={onNavigate} />
 
       {/* Hero */}
       <section style={{ paddingTop: 100, paddingBottom: 48, textAlign: "center", position: "relative", overflow: "hidden" }}>
@@ -92,7 +92,7 @@ export default function AboutPage({ onNavigate, user, onLogin, onLogout }) {
             {t("aboutBuiltWith")}
           </p>
           <div style={{ display: "flex", justifyContent: "center", gap: 12, flexWrap: "wrap" }}>
-            {["React", "Vercel", "Supabase", "i18n"].map((tech) => (
+            {["React", "WebR", "metafor", "Vercel"].map((tech) => (
               <span key={tech} style={{
                 padding: "5px 14px", borderRadius: 8, background: "#FFFFFF",
                 border: `1px solid ${LIGHT_BORDER}`, fontSize: 13, color: MUTED, fontWeight: 500,

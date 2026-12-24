@@ -12,11 +12,11 @@
 //    - Tiered final score within progressive structure
 // ═══════════════════════════════════════════════════════════
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useCallback } from "react";
 import CuteDino from "./CuteDino";
 import { pickBalanced, pickAdvancedMix } from "./questionHelpers";
 import { course4Questions } from "./course4Questions";
-import { supabase, saveProgress } from "./supabaseClient";
+import { saveProgress, ALL_DINOS } from "./localStore";
 
 // ═══ DESIGN TOKENS ═══
 const BLUE = "#2E86C1";
@@ -288,7 +288,7 @@ function SERenderer({ q, lang, onAnswer, answered, sel }) {
 }
 
 // ═══ MAIN GAME ═══
-export default function DinoKeyQuest({ lang: langProp, user }) {
+export default function DinoKeyQuest({ lang: langProp }) {
   const lang = langProp || "en";
   const [phase, setPhase] = useState("select"); // select|foundation|gate|advanced|result
   const [selectedDino, setSelectedDino] = useState(null);
@@ -301,16 +301,8 @@ export default function DinoKeyQuest({ lang: langProp, user }) {
   const [correct, setCorrect] = useState(false);
   const [fragments, setFragments] = useState(Array(9).fill(false));
   const [shake, setShake] = useState(false);
-  const [availableDinos, setAvailableDinos] = useState([0,1,2,3,4,5,6]);
+  const availableDinos = ALL_DINOS; // every dinosaur is open to everyone
 
-  useEffect(() => {
-    if (!user) return;
-    const fetchAvailable = async () => {
-      const { data } = await supabase.from("progress").select("dino_index").eq("user_id", user.id).eq("course", 3).eq("result", "saved");
-      if (data) setAvailableDinos([...new Set(data.map(r => r.dino_index))]);
-    };
-    fetchAvailable();
-  }, [user]);
 
   const startGame = useCallback((dinoIdx) => {
     setSelectedDino(dinoIdx);
@@ -341,14 +333,14 @@ export default function DinoKeyQuest({ lang: langProp, user }) {
         setPhase("gate");
         setTimeout(() => { setPhase("advanced"); setQi(next); setAnswered(false); setSel(null); }, 2500);
       } else {
-        if (user) { saveProgress(user, { course: 4, game_type: "key_quest", dino_index: selectedDino, score, max_score: 9, result: "locked" }); }
+        saveProgress({ course: 4, game_type: "key_quest", dino_index: selectedDino, score, max_score: 9, result: "locked" });
         setPhase("result");
       }
       return;
     }
     if (next >= questions.length) {
       const didUnlock = foundScore >= 2 && score >= 6;
-      if (user) { saveProgress(user, { course: 4, game_type: "key_quest", dino_index: selectedDino, score, max_score: 9, result: didUnlock ? "unlocked" : "locked" }); }
+      saveProgress({ course: 4, game_type: "key_quest", dino_index: selectedDino, score, max_score: 9, result: didUnlock ? "unlocked" : "locked" });
       setPhase("result");
       return;
     }

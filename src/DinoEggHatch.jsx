@@ -1,8 +1,8 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import CuteDino from "./CuteDino";
 import { pickBalanced } from "./questionHelpers";
 import { course1Questions } from "./course1Questions";
-import { supabase, saveProgress } from "./supabaseClient";
+import { saveProgress, ALL_DINOS } from "./localStore";
 
 // ═══ DESIGN TOKENS ═══
 const TEAL = "#0E7C86";
@@ -50,7 +50,7 @@ export function DragonEgg({ color = "#3498DB", size = 80, state = "idle", delay 
 }
 
 // ═══ DRAGON EGG HATCHING GAME ═══
-export default function DinoEggHatch({ t, lang, onNext, user }) {
+export default function DinoEggHatch({ t, lang, onNext }) {
   const [phase, setPhase] = useState("welcome"); // welcome | pick | playing | results
   const [chosenEgg, setChosenEgg] = useState(null);
   const [questions, setQuestions] = useState([]);
@@ -63,16 +63,8 @@ export default function DinoEggHatch({ t, lang, onNext, user }) {
   const [iceStage, setIceStage] = useState(0); // 0-3 freeze stages
   const [gameOver, setGameOver] = useState(false);
   const [particles, setParticles] = useState([]); // { id, type: "sun"|"snow", x, delay }
-  const [availableDinos, setAvailableDinos] = useState([0,1,2,3,4,5,6]);
+  const availableDinos = ALL_DINOS; // every dinosaur is open to everyone
 
-  useEffect(() => {
-    if (!user) return;
-    const fetchAvailable = async () => {
-      const { data } = await supabase.from("progress").select("dino_index").eq("user_id", user.id).eq("course", 0).eq("result", "collected");
-      if (data) setAvailableDinos([...new Set(data.map(r => r.dino_index))]);
-    };
-    fetchAvailable();
-  }, [user]);
 
   const spawnParticles = (type) => {
     const newParticles = Array.from({ length: type === "sun" ? 8 : 12 }, (_, i) => ({
@@ -115,7 +107,7 @@ export default function DinoEggHatch({ t, lang, onNext, user }) {
       setEggStage(newCorrect);
       spawnParticles("sun");
     if (newCorrect >= 5) {
-        if (user) { saveProgress(user, { course: 1, game_type: "dino_hatch", dino_index: chosenEgg, score: newCorrect, max_score: 5, result: "hatched" }); }
+        saveProgress({ course: 1, game_type: "dino_hatch", dino_index: chosenEgg, score: newCorrect, max_score: 5, result: "hatched" });
         setTimeout(() => setPhase("results"), 1200);
       }
     } else {
@@ -124,7 +116,7 @@ export default function DinoEggHatch({ t, lang, onNext, user }) {
       setIceStage(newWrong);
       spawnParticles("snow");
       if (newWrong >= 3) {
-        if (user) { saveProgress(user, { course: 1, game_type: "dino_hatch", dino_index: chosenEgg, score: correctCount, max_score: 5, result: "frozen" }); }
+        saveProgress({ course: 1, game_type: "dino_hatch", dino_index: chosenEgg, score: correctCount, max_score: 5, result: "frozen" });
         setGameOver(true);
         setTimeout(() => setPhase("results"), 1200);
       }

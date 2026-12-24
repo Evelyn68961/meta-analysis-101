@@ -17,7 +17,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import CuteDino from "./CuteDino";
 import { pickBalanced } from "./questionHelpers";
 import { course3Questions } from "./course3Questions";
-import { supabase, saveProgress } from "./supabaseClient";
+import { saveProgress, ALL_DINOS } from "./localStore";
 
 // ═══ DESIGN TOKENS ═══
 const GOLD = "#D4A843";
@@ -196,7 +196,7 @@ function GameProgress({ correctCount, wrongCount }) {
 }
 
 // ═══ MAIN GAME COMPONENT ═══
-export default function DinoHomeSave({ t, lang, user }) {
+export default function DinoHomeSave({ t, lang }) {
   const [phase, setPhase] = useState("welcome"); // welcome | playing | result_pause | results
   const [chosenDino, setChosenDino] = useState(null);
   const [questions, setQuestions] = useState([]);
@@ -210,16 +210,8 @@ export default function DinoHomeSave({ t, lang, user }) {
   const [timeLeft, setTimeLeft] = useState(TIME_LIMIT);
   const [timedOut, setTimedOut] = useState(false);
   const [gameResult, setGameResult] = useState(null); // "win" | "lose" | null
-  const [availableDinos, setAvailableDinos] = useState([0,1,2,3,4,5,6]);
+  const availableDinos = ALL_DINOS; // every dinosaur is open to everyone
 
-  useEffect(() => {
-    if (!user) return;
-    const fetchAvailable = async () => {
-      const { data } = await supabase.from("progress").select("dino_index").eq("user_id", user.id).eq("course", 2).eq("result", "rescued");
-      if (data) setAvailableDinos([...new Set(data.map(r => r.dino_index))]);
-    };
-    fetchAvailable();
-  }, [user]);
   const timerRef = useRef(null);
 
   const dinoName = chosenDino !== null ? (lang === "zh" ? DINO_NAMES_ZH[chosenDino] : DINO_NAMES_EN[chosenDino]) : "";
@@ -261,7 +253,7 @@ export default function DinoHomeSave({ t, lang, user }) {
       setWrongCount(newWrong);
       setFireLevel(prev => Math.max(0, prev - 1));
     if (newWrong >= 3) {
-        if (user) { saveProgress(user, { course: 3, game_type: "home_save", dino_index: chosenDino, score: correctCount, max_score: 5, result: "lost" }); }
+        saveProgress({ course: 3, game_type: "home_save", dino_index: chosenDino, score: correctCount, max_score: 5, result: "lost" });
         setTimeout(() => {
           setGameResult("lose");
           setPhase("results");
@@ -312,7 +304,7 @@ export default function DinoHomeSave({ t, lang, user }) {
       setCorrectCount(newCorrect);
       setFireLevel(prev => Math.min(5, prev + 1));
       if (newCorrect >= 5) {
-        if (user) { saveProgress(user, { course: 3, game_type: "home_save", dino_index: chosenDino, score: newCorrect, max_score: 5, result: "saved" }); }
+        saveProgress({ course: 3, game_type: "home_save", dino_index: chosenDino, score: newCorrect, max_score: 5, result: "saved" });
         setTimeout(() => {
           setGameResult("win");
           setPhase("results");
@@ -323,7 +315,7 @@ export default function DinoHomeSave({ t, lang, user }) {
       setWrongCount(newWrong);
       setFireLevel(prev => Math.max(0, prev - 1));
       if (newWrong >= 3) {
-        if (user) { saveProgress(user, { course: 3, game_type: "home_save", dino_index: chosenDino, score: correctCount, max_score: 5, result: "lost" }); }
+        saveProgress({ course: 3, game_type: "home_save", dino_index: chosenDino, score: correctCount, max_score: 5, result: "lost" });
         setTimeout(() => {
           setGameResult("lose");
           setPhase("results");
@@ -343,7 +335,7 @@ export default function DinoHomeSave({ t, lang, user }) {
     } else if (!gameResult) {
       // Reached end of questions without triggering win/lose
       const result = correctCount >= 5 ? "win" : "lose";
-      if (user) { saveProgress(user, { course: 3, game_type: "home_save", dino_index: chosenDino, score: correctCount, max_score: 5, result: result === "win" ? "saved" : "lost" }); }
+      saveProgress({ course: 3, game_type: "home_save", dino_index: chosenDino, score: correctCount, max_score: 5, result: result === "win" ? "saved" : "lost" });
       setGameResult(result);
       setPhase("results");
     }

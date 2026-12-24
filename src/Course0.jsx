@@ -238,7 +238,7 @@ function MethodStep({ number, title, analogy, details, isOpen, onClick, thinkOfI
 }
 
 // ═══ MAIN APP ═══
-export default function Course0({ onNavigate, user, onLogin, onLogout }) {
+export default function Course0({ onNavigate }) {
   const { t, lang, toggleLang } = useI18n();
   const [openStep, setOpenStep] = useState(null);
   const [activeSection, setActiveSection] = useState("hero");
@@ -320,7 +320,6 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
       {/* NAV */}
       <SiteNav
         onNavigate={onNavigate}
-        user={user} onLogin={onLogin} onLogout={onLogout}
         courseId="course0"
         courseLabel={lang === "zh" ? "Course 0 · 入門" : "Course 0 · Intro"}
         courseColor={TEAL}
@@ -544,12 +543,12 @@ export default function Course0({ onNavigate, user, onLogin, onLogout }) {
         <FadeIn><SectionLabel text={t("eggHuntLabel")} /><SectionTitle>{t("eggHuntTitle")}</SectionTitle>
           <Paragraph style={{ marginBottom: 32 }}>{t("eggHuntDesc")}</Paragraph>
         </FadeIn>
-        <FadeIn delay={0.1}><DinoEggHunt t={t} lang={lang} user={user} /></FadeIn>
+        <FadeIn delay={0.1}><DinoEggHunt t={t} lang={lang} /></FadeIn>
       </Section>
 
       </div>{/* end .main-content */}
 
-      <CourseNotes user={user} courseId={0} courseTitle={t("hubC0Title")} lang={lang} />
+      <CourseNotes courseId={0} courseTitle={t("hubC0Title")} lang={lang} />
 
       {/* FOOTER */}
       <footer style={{ padding: "48px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>

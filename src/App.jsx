@@ -1,5 +1,4 @@
-import { useState, useEffect, useRef } from "react";
-import { supabase } from "./supabaseClient";
+import { useState, useEffect } from "react";
 import { useI18n } from "./i18n";
 import SiteNav from "./SiteNav";
 import AboutPage from "./AboutPage";
@@ -23,7 +22,7 @@ const MUTED = "#6B7A8D";
 const LIGHT_BORDER = "#E8E6E1";
 
 // ═══ COURSE HUB ═══
-function CourseHub({ onNavigate, user, onLogin, onLogout }) {
+function CourseHub({ onNavigate }) {
   const { t, lang, toggleLang } = useI18n();
 
   const precourse = {
@@ -106,7 +105,6 @@ function CourseHub({ onNavigate, user, onLogin, onLogout }) {
       {/* NAV */}
       <SiteNav
         onNavigate={onNavigate}
-        user={user} onLogin={onLogin} onLogout={onLogout}
       />
 
       {/* HERO */}
@@ -301,7 +299,6 @@ export default function App() {
     const hash = window.location.hash.replace("#", "");
     return hash || "hub";
   });
-  const [user, setUser] = useState(null);
 
   const navigate = (page) => {
     setCurrentPage(page);
@@ -318,65 +315,32 @@ export default function App() {
     return () => window.removeEventListener("hashchange", onHashChange);
   }, []);
 
-// Listen for auth state changes
-useEffect(() => {
-    supabase.auth.getSession().then(({ data: { session } }) => {
-      const u = session?.user ?? null;
-      setUser(u);
-      if (u) {
-        supabase.from("profiles").update({ last_login_at: new Date().toISOString() }).eq("id", u.id).then();
-      }
-    });
-    const { data: { subscription } } = supabase.auth.onAuthStateChange(
-      (_event, session) => {
-        const u = session?.user ?? null;
-        setUser(u);
-        if (u) {
-          supabase.from("profiles").update({ last_login_at: new Date().toISOString() }).eq("id", u.id).then();
-        }
-      }
-    );
-    return () => subscription.unsubscribe();
-  }, []);
-
-  const handleLogin = async () => {
-    await supabase.auth.signInWithOAuth({
-      provider: "google",
-      options: { redirectTo: window.location.origin + window.location.pathname + window.location.hash },
-    });
-  };
-
-  const handleLogout = async () => {
-    await supabase.auth.signOut();
-    setUser(null);
-  };
-
   switch (currentPage) {
     case "course0":
-      return <Course0 onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <Course0 onNavigate={navigate} />;
     case "course1":
-      return <Course1 onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <Course1 onNavigate={navigate} />;
     case "course2":
-      return <Course2 onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <Course2 onNavigate={navigate} />;
     case "course3":
-      return <Course3 onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <Course3 onNavigate={navigate} />;
     case "course4":
-      return <Course4 onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <Course4 onNavigate={navigate} />;
     case "course5":
-      return <Course5 onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <Course5 onNavigate={navigate} />;
     case "about":
-      return <AboutPage onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <AboutPage onNavigate={navigate} />;
     case "profile":
-      return <ProfilePage onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <ProfilePage onNavigate={navigate} />;
     case "midterm":
-      return <Midterm onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <Midterm onNavigate={navigate} />;
     case "final":
-      return <Final onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <Final onNavigate={navigate} />;
     case (currentPage.match(/^dino/) ? currentPage : undefined):
       const dinoMatch = currentPage.match(/^dino=(\d)$/);
       const initialDino = dinoMatch ? Number(dinoMatch[1]) : null;
-      return <DinoIntro onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} initialDino={initialDino} />;
+      return <DinoIntro onNavigate={navigate} initialDino={initialDino} />;
     default:
-      return <CourseHub onNavigate={navigate} user={user} onLogin={handleLogin} onLogout={handleLogout} />;
+      return <CourseHub onNavigate={navigate} />;
   }
 }

@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { createPortal } from "react-dom";
-import { supabase } from "./supabaseClient";
-import { downloadNotesTxt, downloadNotesDocx, emailNotes } from "./notesExport";
+import { downloadNotesTxt, downloadNotesDocx } from "./notesExport";
+import { getNote, saveNote } from "./localStore";
 
 const TEAL = "#0E7C86";
 const DARK = "#1D2B3A";
@@ -11,8 +11,6 @@ const LIGHT_BORDER = "#E8E6E1";
 const FONT = "'Noto Sans TC', 'Outfit', sans-serif";
 
 const DEBOUNCE_MS = 800;
-
-const lsKey = (userId, courseId) => `course_notes::${userId || "guest"}::${courseId}`;
 
 function timeAgo(ts, lang) {
   if (!ts) return "";
@@ -31,23 +29,24 @@ function timeAgo(ts, lang) {
  * CourseNotes — collapsible side drawer for per-course notes.
  *
  * Usage:
- *   <CourseNotes user={user} courseId={1} courseTitle="PICO Framework" lang={lang} />
+ *   <CourseNotes courseId={1} courseTitle="PICO Framework" lang={lang} />
  *
  * Pinned to right edge of viewport via createPortal — does not affect
  * the underlying course layout.
  */
-export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }) {
+export default function CourseNotes({ courseId, courseTitle, lang = "en" }) {
   const [open, setOpen] = useState(() => {
     if (typeof window === "undefined") return false;
-    return localStorage.getItem(`course_notes_open::${courseId}`) === "1";
+    try {
+      return localStorage.getItem(`course_notes_open::${courseId}`) === "1";
+    } catch {
+      return false; // storage blocked by the browser
+    }
   });
-  const [content, setContent] = useState("");
-  const [hydrated, setHydrated] = useState(false);
-  const [status, setStatus] = useState("idle"); // idle | saving | saved | localOnly | error
-  const [savedAt, setSavedAt] = useState(null);
+  const [content, setContent] = useState(() => getNote(courseId)?.content || "");
+  const [status, setStatus] = useState("idle"); // idle | saving | saved | error
+  const [savedAt, setSavedAt] = useState(() => getNote(courseId)?.updated_at || null);
   const [, force] = useState(0);
-  const [emailState, setEmailState] = useState("idle"); // idle | sending | sent | error
-  const [emailError, setEmailError] = useState("");
 
   const contentRef = useRef("");
   const dirtyRef = useRef(false);
@@ -55,79 +54,28 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
 
   contentRef.current = content;
 
-  const persistLocal = useCallback((text) => {
-    try {
-      localStorage.setItem(lsKey(user?.id, courseId), JSON.stringify({ content: text, updated_at: new Date().toISOString() }));
-    } catch {}
-  }, [user, courseId]);
-
-  const flush = useCallback(async () => {
+  const flush = useCallback(() => {
     if (!dirtyRef.current) return;
     dirtyRef.current = false;
-    persistLocal(contentRef.current);
-    if (!user) {
-      setStatus("localOnly");
+    if (saveNote(courseId, contentRef.current)) {
+      setStatus("saved");
       setSavedAt(new Date().toISOString());
-      return;
-    }
-    setStatus("saving");
-    try {
-      const { error } = await supabase
-        .from("course_notes")
-        .upsert(
-          { user_id: user.id, course_id: courseId, content: contentRef.current },
-          { onConflict: "user_id,course_id" }
-        );
-      if (error) {
-        setStatus("error");
-      } else {
-        setStatus("saved");
-        setSavedAt(new Date().toISOString());
-      }
-    } catch {
+    } else {
       setStatus("error");
     }
-  }, [user, courseId, persistLocal]);
+  }, [courseId]);
 
-  // Hydrate on mount / user change
-  useEffect(() => {
-    let cancelled = false;
-    (async () => {
-      let initial = "";
-      try {
-        const raw = localStorage.getItem(lsKey(user?.id, courseId));
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (parsed?.content) initial = parsed.content;
-        }
-      } catch {}
-      if (user) {
-        try {
-          const { data } = await supabase
-            .from("course_notes")
-            .select("content, updated_at")
-            .eq("user_id", user.id)
-            .eq("course_id", courseId)
-            .maybeSingle();
-          if (data?.content !== undefined) {
-            initial = data.content || "";
-            if (data.updated_at) setSavedAt(data.updated_at);
-          }
-        } catch {}
-      }
-      if (!cancelled) {
-        setContent(initial);
-        setHydrated(true);
-      }
-    })();
-    return () => { cancelled = true; };
-  }, [user, courseId]);
+  // Save anything still pending when leaving the course page
+  useEffect(() => () => {
+    clearTimeout(timerRef.current);
+    if (dirtyRef.current) saveNote(courseId, contentRef.current);
+  }, [courseId]);
 
-  // beforeunload flush
+  // pagehide flush
   useEffect(() => {
     const handler = () => { flush(); };
-    window.addEventListener("beforeunload", handler);
-    return () => window.removeEventListener("beforeunload", handler);
+    window.addEventListener("pagehide", handler);
+    return () => window.removeEventListener("pagehide", handler);
   }, [flush]);
 
   // ⌘/Ctrl+S manual save
@@ -185,31 +133,9 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
     timerRef.current = setTimeout(() => { flush(); }, DEBOUNCE_MS);
   };
 
-  const handleEmail = useCallback(async () => {
-    if (!content.trim() || emailState === "sending") return;
-    setEmailState("sending");
-    setEmailError("");
-    try {
-      // Flush any pending edits first so the email matches what's saved.
-      if (timerRef.current) clearTimeout(timerRef.current);
-      await flush();
-      const { data } = await supabase.auth.getSession();
-      await emailNotes({ content, courseTitle, lang, accessToken: data?.session?.access_token });
-      setEmailState("sent");
-      setTimeout(() => setEmailState((s) => (s === "sent" ? "idle" : s)), 4000);
-    } catch (err) {
-      setEmailState("error");
-      setEmailError(err?.message || (lang === "zh" ? "寄送失敗" : "Send failed"));
-    }
-  }, [content, courseTitle, lang, flush, emailState]);
-
-  const canEmail = !!user?.email;
-
   const statusLabel =
-    !hydrated                  ? (lang === "zh" ? "載入中…" : "Loading…")
-    : status === "saving"       ? (lang === "zh" ? "儲存中…" : "Saving…")
+    status === "saving"       ? (lang === "zh" ? "儲存中…" : "Saving…")
     : status === "error"        ? (lang === "zh" ? "⚠ 儲存失敗" : "⚠ Save failed")
-    : status === "localOnly"    ? (lang === "zh" ? "✓ 已儲存於此裝置（登入即可同步）" : "✓ Saved on this device (sign in to sync)")
     : savedAt                   ? (lang === "zh" ? `已儲存 · ${timeAgo(savedAt, lang)}` : `Saved · ${timeAgo(savedAt, lang)}`)
     : "";
 
@@ -324,28 +250,11 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
           {statusLabel}
         </div>
 
-        {/* Email feedback line */}
-        {emailState !== "idle" && (
-          <div style={{
-            padding: "6px 20px",
-            fontSize: 13,
-            color: emailState === "error" ? "#B23A48" : emailState === "sent" ? TEAL : MUTED,
-            background: emailState === "error" ? "#FDECEE" : emailState === "sent" ? "#E8F4F5" : "transparent",
-          }}>
-            {emailState === "sending" && (lang === "zh" ? "寄送中…" : "Sending…")}
-            {emailState === "sent" && (lang === "zh" ? "✓ 已寄出到您的信箱" : "✓ Sent to your inbox")}
-            {emailState === "error" && `⚠ ${emailError}`}
-          </div>
-        )}
-
-        {/* Where the email goes: always the signed-in user's own address */}
-        <div style={{ padding: "12px 16px 0", borderTop: `1px solid ${LIGHT_BORDER}`, fontSize: 14, lineHeight: 1.6, color: MUTED, wordBreak: "break-word" }}>
-          {canEmail
-            ? (lang === "zh" ? `寄到：${user.email}` : `Send to: ${user.email}`)
-            : (lang === "zh" ? "登入後可把筆記寄到自己的信箱；不登入也能直接下載。" : "Sign in to email notes to yourself, or download them without signing in.")}
+        <div style={{ padding: "12px 16px 0", borderTop: `1px solid ${LIGHT_BORDER}`, fontSize: 14, lineHeight: 1.6, color: MUTED }}>
+          {lang === "zh" ? "筆記只存在這台裝置的瀏覽器。想帶走或留底，請下載：" : "Notes stay in this browser only. Download them to keep a copy:"}
         </div>
 
-        {/* Action row — downloads on left, Send fills the rest */}
+        {/* Downloads */}
         <div style={{ padding: "10px 16px 16px", display: "flex", gap: 8 }}>
           <button
             onClick={() => downloadNotesTxt({ content, courseTitle })}
@@ -357,15 +266,6 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
             disabled={!content.trim()}
             style={btnSecondary(!!content.trim())}
           >.docx</button>
-          <button
-            onClick={handleEmail}
-            disabled={!content.trim() || !canEmail || emailState === "sending"}
-            style={btnPrimary(!!content.trim() && canEmail && emailState !== "sending")}
-          >
-            {emailState === "sending"
-              ? (lang === "zh" ? "寄送中…" : "Sending…")
-              : <>📧 {lang === "zh" ? "寄送" : "Send"}</>}
-          </button>
         </div>
       </aside>
     </>
@@ -387,24 +287,9 @@ export default function CourseNotes({ user, courseId, courseTitle, lang = "en" }
   );
 }
 
-function btnPrimary(enabled) {
-  return {
-    flex: 1,
-    minWidth: 110,
-    padding: "10px 14px",
-    borderRadius: 10,
-    border: "none",
-    background: enabled ? TEAL : "#E8E6E1",
-    color: enabled ? "#FFF" : MUTED,
-    fontSize: 14,
-    fontWeight: 600,
-    cursor: enabled ? "pointer" : "default",
-    fontFamily: FONT,
-  };
-}
-
 function btnSecondary(enabled) {
   return {
+    flex: 1,
     padding: "10px 14px",
     borderRadius: 10,
     border: `1.5px solid ${enabled ? TEAL + "55" : LIGHT_BORDER}`,

@@ -13,11 +13,11 @@
 //    - Final: collected map pieces reveal which door is correct
 // ═══════════════════════════════════════════════════════════
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState, useCallback } from "react";
 import CuteDino from "./CuteDino";
 import { pickBalanced, pickAdvancedMix } from "./questionHelpers";
 import { course5Questions } from "./course5Questions";
-import { supabase, saveProgress } from "./supabaseClient";
+import { saveProgress, ALL_DINOS } from "./localStore";
 
 // ═══ DESIGN TOKENS ═══
 const CRIMSON = "#C0392B";
@@ -538,7 +538,7 @@ function DoorChoiceScene({ pieces, selectedDino, lang, onChoose, route }) {
 
 
 // ═══ MAIN GAME ═══
-export default function DinoDoorEscape({ lang: langProp, user }) {
+export default function DinoDoorEscape({ lang: langProp }) {
   const lang = langProp || "en";
   const [phase, setPhase] = useState("select"); // select|foundation|gate|advanced|choose|result
   const [selectedDino, setSelectedDino] = useState(null);
@@ -553,16 +553,8 @@ export default function DinoDoorEscape({ lang: langProp, user }) {
   const [shake, setShake] = useState(false);
   const [doorChoice, setDoorChoice] = useState(null); // null | { door, correct }
   const [route, setRoute] = useState(() => generateMapRoute());
-  const [availableDinos, setAvailableDinos] = useState([0,1,2,3,4,5,6]);
+  const availableDinos = ALL_DINOS; // every dinosaur is open to everyone
 
-  useEffect(() => {
-    if (!user) return;
-    const fetchAvailable = async () => {
-      const { data } = await supabase.from("progress").select("dino_index").eq("user_id", user.id).eq("course", 4).eq("result", "unlocked");
-      if (data) setAvailableDinos([...new Set(data.map(r => r.dino_index))]);
-    };
-    fetchAvailable();
-  }, [user]);
 
   const startGame = useCallback((dinoIdx) => {
     setSelectedDino(dinoIdx);
@@ -595,7 +587,7 @@ export default function DinoDoorEscape({ lang: langProp, user }) {
         setPhase("gate");
         setTimeout(() => { setPhase("advanced"); setQi(next); setAnswered(false); setSel(null); }, 2500);
       } else {
-        if (user) { saveProgress(user, { course: 5, game_type: "door_escape", dino_index: selectedDino, score, max_score: 9, result: "trapped" }); }
+        saveProgress({ course: 5, game_type: "door_escape", dino_index: selectedDino, score, max_score: 9, result: "trapped" });
         setPhase("result");
       }
       return;
@@ -611,7 +603,7 @@ export default function DinoDoorEscape({ lang: langProp, user }) {
   const handleDoorChoice = (doorIdx, isCorrect) => {
     setDoorChoice({ door: doorIdx, correct: isCorrect });
     const didEscape = foundScore >= 2 && isCorrect && score >= 6;
-    if (user) { saveProgress(user, { course: 5, game_type: "door_escape", dino_index: selectedDino, score, max_score: 9, result: didEscape ? "escaped" : "trapped" }); }
+    saveProgress({ course: 5, game_type: "door_escape", dino_index: selectedDino, score, max_score: 9, result: didEscape ? "escaped" : "trapped" });
     setTimeout(() => setPhase("result"), 1500);
   };
 

@@ -24,17 +24,16 @@ A bilingual (繁體中文 / English) interactive platform that teaches systemati
 
 **Shuffle-resistant question banks** — Every dino-game question has its option order Fisher–Yates–shuffled at pick time, with the correct index (and `correctAll` for multi-select) remapped to match. The same applies to `statements` in spot-the-error questions. Students can't pass by always picking "B" or by memorising answer letters from a prior playthrough — the correct answer lands at a uniformly random position each render.
 
-**Per-course notes drawer** — A collapsible side tab on every course page lets logged-in users keep running notes. Autosaves to Supabase as you type, with a `localStorage` fallback when offline. Each course's notes are listed on the Profile page and can be downloaded as `.txt` / `.docx`, or, when signed in, emailed to your own address — the Send button POSTs to a Vercel serverless function (`/api/send-notes`) that dispatches the note via Gmail SMTP (Nodemailer + App Password, credentials held in env vars, never in the bundle).
+**Per-course notes drawer** — A collapsible side tab on every course page. Notes autosave in the learner's own browser, are listed on the My Progress page, and can be downloaded as `.txt` / `.docx`.
 
-**Resumable workshop** — The WebR advanced-analysis panel (Final Workshop) saves as you go. Every input and completed analysis is debounced-written to Supabase, with a per-user `localStorage` fallback that initializes synchronously on first render — reloads come up showing your saved draft instantly, and your work survives Supabase outages or signed-out sessions. Switching accounts on a shared device resets the field to that user's own namespace, so drafts can't leak between users. A "Reset workshop" button wipes the saved state (cloud + local) when you want to start over.
+**Resumable workshop** — Projects, analyses and game progress are saved in the browser (`localStorage`), with no account. "Clear my records" on the My Progress page wipes everything, for shared computers.
 
 ## Tech Stack
 
 - React (CRA) with inline styles
 - PWA — installable, offline-capable via service worker
-- Supabase — auth, progress tracking
 - WebR (WASM) + metafor — real R execution in the browser
-- Vercel — hosting and a serverless function for emailing notes
+- Vercel — static hosting, no backend
 - Bilingual — custom `useI18n()` hook (Traditional Chinese / English)
 
 ## Content Sources

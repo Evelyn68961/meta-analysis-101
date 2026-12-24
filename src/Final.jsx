@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { useI18n } from "./i18n";
 import SiteNav from "./SiteNav";
 import WebRRunner from "./WebRRunner";
+import { getProject, writeJSON } from "./localStore";
 import { generateReport } from "./generateReport";
 
 // ═══ DESIGN TOKENS ═══
@@ -587,7 +588,7 @@ function Step2({ project, analysis, lang }) {
   );
 }
 
-function Step3({ project, analysis, setA, lang, user }) {
+function Step3({ project, analysis, setA, lang }) {
   const tx = T[lang]; const [tab, setTab] = useState("webr");
   const inc = getIncluded(project); const bin = isBinary(inc);
   const modColumns = project.moderatorColumns || [];
@@ -626,7 +627,6 @@ function Step3({ project, analysis, setA, lang, user }) {
         <WebRRunner
           rCode={rCode}
           lang={lang}
-          user={user}
           pico={project.pico}
           effectType={analysis.effectType}
           model={analysis.model}
@@ -859,18 +859,17 @@ function Completion({ analysis, project, lang, onNavigate, onBack }) {
 }
 
 // ═══ MAIN ═══
-export default function Final({ onNavigate, user, onLogin, onLogout }) {
+export default function Final({ onNavigate }) {
   const { t, lang } = useI18n(); const tx = T[lang]; const [step, setStep] = useState(0);
 
-  const [project] = useState(() => { try { const s = sessionStorage.getItem("ma_project_midterm"); if (s) return JSON.parse(s); } catch {} return null; });
+  const [project] = useState(() => getProject("ma_project_midterm"));
 
   const [analysis, setA] = useState(() => {
     const inc = getIncluded(project); const bin = inc.length > 0 ? isBinary(inc) : true;
     const fresh = { effectType: bin ? "OR" : "MD", model: "random", rationale: "", forestQ1: "", forestQ2: "", hetInterpretation: "", funnelAssessment: "", mainFinding: "", certainty: "", certRationale: "", limitations: "", implications: "", completedAdvanced: [], advInterpretations: {} };
     try {
-      const s = sessionStorage.getItem("ma_project_final");
-      if (s) {
-        const saved = JSON.parse(s);
+      const saved = getProject("ma_project_final");
+      if (saved) {
         // Reconcile saved effectType against the current project's outcome type.
         // If the user changed the project (e.g. swapped from binary RCTs to
         // continuous outcomes in the midterm), the persisted "OR" is no longer
@@ -887,7 +886,7 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
     return fresh;
   });
 
-  useEffect(() => { try { sessionStorage.setItem("ma_project_final", JSON.stringify(analysis)); } catch {} }, [analysis]);
+  useEffect(() => { writeJSON("ma_project_final", analysis); }, [analysis]);
 
   if (!project || !getIncluded(project).length) {
     return (
@@ -898,7 +897,7 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
           body { background: ${LIGHT_BG}; }
           ::selection { background: ${CRIMSON}22; color: ${DARK}; }
         `}</style>
-        <SiteNav onNavigate={onNavigate} user={user} onLogin={onLogin} onLogout={onLogout} courseId="final" courseLabel={tx.title} courseColor={CRIMSON} />
+        <SiteNav onNavigate={onNavigate} courseId="final" courseLabel={tx.title} courseColor={CRIMSON} />
         <div style={{ maxWidth: 500, margin: "80px auto", textAlign: "center", padding: "0 20px" }}>
           <div style={{ fontSize: 48, marginBottom: 16 }}>📋</div>
           <h2 style={{ fontSize: 22, fontWeight: 700, color: DARK, marginBottom: 8 }}>{tx.noData}</h2>
@@ -920,7 +919,7 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
                   try {
                     const data = JSON.parse(reader.result);
                     if (!data.pico || !data.studies?.length) { alert(lang === "zh" ? "檔案格式不正確" : "Invalid project file"); return; }
-                    sessionStorage.setItem("ma_project_midterm", JSON.stringify(data));
+                    writeJSON("ma_project_midterm", data);
                     window.location.reload();
                   } catch { alert(lang === "zh" ? "檔案讀取失敗" : "Failed to read file"); }
                 };
@@ -945,7 +944,7 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
         ::selection { background: ${CRIMSON}22; color: ${DARK}; }
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
       `}</style>
-      <SiteNav onNavigate={onNavigate} user={user} onLogin={onLogin} onLogout={onLogout} courseId="final" courseLabel={tx.title} courseColor={CRIMSON} />
+      <SiteNav onNavigate={onNavigate} courseId="final" courseLabel={tx.title} courseColor={CRIMSON} />
       <div style={{ maxWidth: 800, margin: "0 auto", padding: "24px 20px 60px" }}>
         <div style={{ marginBottom: 8 }}>
           <div style={{ display: "inline-flex", alignItems: "center", gap: 8, marginBottom: 12 }}>
@@ -964,7 +963,7 @@ export default function Final({ onNavigate, user, onLogin, onLogout }) {
         <Card style={{ marginBottom: 24 }}>
           {step === 0 && <Step1 analysis={analysis} setA={setA} project={project} lang={lang} />}
           {step === 1 && <Step2 project={project} analysis={analysis} lang={lang} />}
-          {step === 2 && <Step3 project={project} analysis={analysis} setA={setA} lang={lang} user={user} />}
+          {step === 2 && <Step3 project={project} analysis={analysis} setA={setA} lang={lang} />}
           {step === 3 && <Step4 analysis={analysis} setA={setA} project={project} lang={lang} />}
           {step === 4 && <Step5 analysis={analysis} setA={setA} project={project} lang={lang} />}
           {isDone && <Completion analysis={analysis} project={project} lang={lang} onNavigate={onNavigate} onBack={() => setStep(s => s - 1)} />}

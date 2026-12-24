@@ -325,7 +325,7 @@ function PicoBuilder({ t, lang }) {
 }
 
 
-export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
+export default function Course1PICO({ onNavigate }) {
   const { t, lang, toggleLang } = useI18n();
   const [activeSection, setActiveSection] = useState("hero");
   const [sCardOpen, setSCardOpen] = useState(false);
@@ -428,7 +428,6 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
       {/* NAV */}
       <SiteNav
         onNavigate={onNavigate}
-        user={user} onLogin={onLogin} onLogout={onLogout}
         courseId="course1"
         courseLabel={t("c1Label")}
         courseColor="#E8734A"
@@ -557,13 +556,13 @@ export default function Course1PICO({ onNavigate, user, onLogin, onLogout }) {
       <section id="game" style={{ padding: "80px 24px", background: LIGHT_BG }}>
         <div style={{ maxWidth: 880, margin: "0 auto" }}>
           <FadeIn><SectionLabel text={t("c1gameLabel")} /></FadeIn>
-          <FadeIn delay={0.1}><DinoEggHatch t={t} lang={lang} user={user} onNext={() => onNavigate?.("course2")} /></FadeIn>
+          <FadeIn delay={0.1}><DinoEggHatch t={t} lang={lang} onNext={() => onNavigate?.("course2")} /></FadeIn>
         </div>
       </section>
 
       </div>{/* end .main-content */}
 
-      <CourseNotes user={user} courseId={1} courseTitle={t("hubC1Title")} lang={lang} />
+      <CourseNotes courseId={1} courseTitle={t("hubC1Title")} lang={lang} />
 
       {/* FOOTER */}
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>

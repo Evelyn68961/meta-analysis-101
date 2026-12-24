@@ -11,11 +11,11 @@
 //    - Full effects: pickaxe animation, ice particles, dino reactions
 // ═══════════════════════════════════════════════════════════
 
-import { useState, useEffect, useRef, useCallback } from "react";
+import { useState } from "react";
 import CuteDino from "./CuteDino";
 import { pickBalanced } from "./questionHelpers";
 import { course2Questions } from "./course2Questions";
-import { supabase, saveProgress } from "./supabaseClient";
+import { saveProgress, ALL_DINOS } from "./localStore";
 
 // ═══ DESIGN TOKENS ═══
 const PURPLE = "#7B68C8";
@@ -193,7 +193,7 @@ function IceProgress({ total, freed, current }) {
 }
 
 // ═══ MAIN GAME COMPONENT ═══
-export default function DinoFoodRescue({ t, lang, user }) {
+export default function DinoFoodRescue({ t, lang }) {
   const [phase, setPhase] = useState("welcome"); // welcome | playing | smashing | results
   const [chosenDino, setChosenDino] = useState(null);
   const [questions, setQuestions] = useState([]);
@@ -208,16 +208,8 @@ export default function DinoFoodRescue({ t, lang, user }) {
   const [axeState, setAxeState] = useState("idle"); // idle | swinging | bouncing
   const [dinoMood, setDinoMood] = useState("neutral"); // neutral | happy | sad | eating
   const [showExplanation, setShowExplanation] = useState(false);
-  const [availableDinos, setAvailableDinos] = useState([0,1,2,3,4,5,6]);
+  const availableDinos = ALL_DINOS; // every dinosaur is open to everyone
 
-  useEffect(() => {
-    if (!user) return;
-    const fetchAvailable = async () => {
-      const { data } = await supabase.from("progress").select("dino_index").eq("user_id", user.id).eq("course", 1).eq("result", "hatched");
-      if (data) setAvailableDinos([...new Set(data.map(r => r.dino_index))]);
-    };
-    fetchAvailable();
-  }, [user]);
 
   // Build localized question set from question bank
   const buildQuestions = () => {
@@ -279,7 +271,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
                 setFreedCount(newFreed);
                 // Win condition: 5 correct
                 if (newFreed >= 5) {
-                  if (user) { saveProgress(user, { course: 2, game_type: "food_rescue", dino_index: chosenDino, score: newFreed, max_score: 5, result: "rescued" }); }
+                  saveProgress({ course: 2, game_type: "food_rescue", dino_index: chosenDino, score: newFreed, max_score: 5, result: "rescued" });
                   setTimeout(() => setPhase("results"), 1200);
                 }
               }, 700);
@@ -297,7 +289,7 @@ export default function DinoFoodRescue({ t, lang, user }) {
       setTimeout(() => setAxeState("idle"), 600);
       // Lose condition: 3 wrong
       if (newWrong >= 3) {
-        if (user) { saveProgress(user, { course: 2, game_type: "food_rescue", dino_index: chosenDino, score: freedCount, max_score: 5, result: "lost" }); }
+        saveProgress({ course: 2, game_type: "food_rescue", dino_index: chosenDino, score: freedCount, max_score: 5, result: "lost" });
         setTimeout(() => setPhase("results"), 1200);
       }
     }

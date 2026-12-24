@@ -64,24 +64,3 @@ export async function downloadNotesDocx({ content, courseTitle }) {
   const blob = await Packer.toBlob(doc);
   downloadBlob(blob, `meta-analysis-${safeFilename(courseTitle)}-notes-${stamp}.docx`);
 }
-
-/**
- * Email the note to the signed-in user's own address via /api/send-notes (Gmail SMTP).
- * The server reads the address from the login, so it cannot be used to mail other people.
- * Throws on failure — callers should wrap in try/catch and surface a status.
- */
-export async function emailNotes({ content, courseTitle, lang = "en", accessToken }) {
-  if (!accessToken) {
-    throw new Error(lang === "zh" ? "請先登入再寄送筆記" : "Please sign in to email your notes");
-  }
-  const res = await fetch("/api/send-notes", {
-    method: "POST",
-    headers: { "Content-Type": "application/json", Authorization: `Bearer ${accessToken}` },
-    body: JSON.stringify({ content, courseTitle, lang }),
-  });
-  const data = await res.json().catch(() => ({}));
-  if (!res.ok) {
-    throw new Error(lang === "zh" ? "寄送失敗，請稍後再試" : data?.error || "Send failed");
-  }
-  return data;
-}

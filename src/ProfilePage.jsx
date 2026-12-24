@@ -1,10 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useI18n } from "./i18n";
-import { supabase } from "./supabaseClient";
+import { getProgress, getAllNotes, clearAllRecords } from "./localStore";
 import SiteNav from "./SiteNav";
 import CuteDino from "./CuteDino";
 import { DragonEgg } from "./DinoEggHatch";
-import { downloadNotesTxt, downloadNotesDocx, emailNotes } from "./notesExport";
+import { downloadNotesTxt, downloadNotesDocx } from "./notesExport";
 
 const TEAL = "#0E7C86";
 const CORAL = "#E8734A";
@@ -29,30 +29,19 @@ const DINO_NAMES_EN = ["Rex", "Azure", "Zephyr", "Blaze", "Thistle", "Velo", "Do
 const DINO_NAMES_ZH = ["翠牙龍", "蒼瀾龍", "金翼龍", "焰角龍", "紫棘龍", "珀爪龍", "鐵穹龍"];
 const DINO_COLORS = ["#2ECC71", "#3498DB", "#F1C40F", "#E74C3C", "#9B59B6", "#E67E22", "#95A5A6"];
 
-export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
+export default function ProfilePage({ onNavigate }) {
   const { t, lang } = useI18n();
-  const [progress, setProgress] = useState([]);
-  const [notes, setNotes] = useState([]);
-  const [loading, setLoading] = useState(true);
+  const [progress, setProgress] = useState(getProgress);
+  const [notes, setNotes] = useState(getAllNotes);
   const [hoveredDino, setHoveredDino] = useState(null);
+  const [clearStep, setClearStep] = useState("idle"); // idle | confirm | done
 
-  useEffect(() => {
-    if (!user) { setLoading(false); return; }
-    const fetchAll = async () => {
-      try {
-        const [progressRes, notesRes] = await Promise.all([
-          supabase.from("progress").select("*").eq("user_id", user.id).order("completed_at", { ascending: false }),
-          supabase.from("course_notes").select("course_id, content, updated_at").eq("user_id", user.id).order("updated_at", { ascending: false }),
-        ]);
-        if (!progressRes.error && progressRes.data) setProgress(progressRes.data);
-        if (!notesRes.error && notesRes.data) setNotes(notesRes.data.filter(n => n.content && n.content.trim()));
-      } catch (e) {
-        console.error("Failed to load profile data:", e);
-      }
-      setLoading(false);
-    };
-    fetchAll();
-  }, [user]);
+  const clearRecords = () => {
+    clearAllRecords();
+    setProgress([]);
+    setNotes([]);
+    setClearStep("done");
+  };
 
   // Derive stats from progress data (using dino_index, not species name)
   const collectedSet = new Set(progress.filter(p => p.course === 0 && p.result === "collected").map(p => p.dino_index));
@@ -90,52 +79,14 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
         body { background: ${LIGHT_BG}; }
       `}</style>
 
-      <SiteNav onNavigate={onNavigate} user={user} onLogin={onLogin} onLogout={onLogout} />
+      <SiteNav onNavigate={onNavigate} />
 
       <div style={{ paddingTop: 80, maxWidth: 720, margin: "0 auto", padding: "80px 24px 80px" }}>
 
-        {/* Not logged in */}
-        {!user ? (
-          <div style={{ textAlign: "center", paddingTop: 40 }}>
-            <div style={{ fontSize: 48, marginBottom: 16 }}>🔒</div>
-            <h2 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, color: DARK, marginBottom: 12 }}>
-              {t("profileLoginRequired")}
-            </h2>
-            <p style={{ fontSize: 14, color: MUTED, marginBottom: 24, maxWidth: 400, margin: "0 auto 24px" }}>
-              {t("profileLoginDesc")}
-            </p>
-            <button onClick={onLogin} style={{
-              background: TEAL, border: "none", color: "#FFF", padding: "12px 24px",
-              borderRadius: 10, fontSize: 14, fontWeight: 600, cursor: "pointer",
-              display: "inline-flex", alignItems: "center", gap: 8, fontFamily: FONT,
-              boxShadow: `0 2px 12px ${TEAL}33`,
-            }}>
-              <span style={{ fontSize: 16 }}>G</span> {t("navLoginSave")}
-            </button>
-          </div>
-        ) : (
-          <>
-            {/* User header */}
-            <div style={{ display: "flex", alignItems: "center", gap: 16, marginBottom: 32 }}>
-              <img
-                src={user.user_metadata?.avatar_url || user.user_metadata?.picture}
-                alt=""
-                style={{ width: 56, height: 56, borderRadius: "50%", border: `3px solid ${TEAL}22` }}
-              />
-              <div>
-                <h1 style={{ fontFamily: SERIF, fontSize: 24, fontWeight: 700, color: DARK }}>
-                  {user.user_metadata?.full_name || user.user_metadata?.name || "User"}
-                </h1>
-                <p style={{ fontSize: 14, color: MUTED }}>{user.email}</p>
-              </div>
-            </div>
+        <h1 style={{ fontFamily: SERIF, fontSize: 28, fontWeight: 700, color: DARK, marginBottom: 8 }}>{t("navProfile")}</h1>
+        <p style={{ fontSize: 15, lineHeight: 1.7, color: MUTED, marginBottom: 32 }}>{t("profileLocalNote")}</p>
 
-            {loading ? (
-              <div style={{ textAlign: "center", padding: 40, color: MUTED }}>
-                {isZh ? "載入中..." : "Loading..."}
-              </div>
-            ) : (
-              <>
+        <>
                 {/* Progress overview cards */}
                 <h2 style={{ fontSize: 14, fontWeight: 600, letterSpacing: 1.5, textTransform: "uppercase", color: TEAL, marginBottom: 16 }}>
                   {t("profileOverview")}
@@ -321,7 +272,6 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                               </button>
                               <button onClick={() => downloadNotesTxt({ content: n.content, courseTitle })} style={profileNoteBtn(MUTED)}>.txt</button>
                               <button onClick={() => downloadNotesDocx({ content: n.content, courseTitle })} style={profileNoteBtn(MUTED)}>.docx</button>
-                              <button onClick={() => emailNotes({ content: n.content, courseTitle, lang })} style={profileNoteBtn(MUTED)}>📧 {isZh ? "Email" : "Email"}</button>
                             </div>
                           </div>
                         );
@@ -345,10 +295,23 @@ export default function ProfilePage({ onNavigate, user, onLogin, onLogout }) {
                     </button>
                   </div>
                 )}
-              </>
-            )}
-          </>
-        )}
+        </>
+
+        {/* Clear everything saved in this browser */}
+        <div style={{ borderTop: `1px solid ${LIGHT_BORDER}`, marginTop: 32, paddingTop: 24 }}>
+          <h2 style={{ fontSize: 16, fontWeight: 700, color: DARK, marginBottom: 8 }}>{t("clearTitle")}</h2>
+          <p style={{ fontSize: 15, lineHeight: 1.7, color: MUTED, marginBottom: 16 }}>{t("clearDesc")}</p>
+          {clearStep === "done" ? (
+            <p role="status" style={{ fontSize: 15, fontWeight: 600, color: TEAL }}>✓ {t("clearDone")}</p>
+          ) : clearStep === "confirm" ? (
+            <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
+              <button onClick={clearRecords} style={{ background: "#C0392B", border: "none", color: "#FFF", padding: "10px 20px", borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: "pointer", fontFamily: FONT }}>{t("clearConfirm")}</button>
+              <button onClick={() => setClearStep("idle")} style={{ background: CARD_BG, border: `1px solid ${LIGHT_BORDER}`, color: DARK, padding: "10px 20px", borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: "pointer", fontFamily: FONT }}>{t("clearCancel")}</button>
+            </div>
+          ) : (
+            <button onClick={() => setClearStep("confirm")} style={{ background: CARD_BG, border: "1.5px solid #C0392B", color: "#C0392B", padding: "10px 20px", borderRadius: 10, fontSize: 15, fontWeight: 600, cursor: "pointer", fontFamily: FONT }}>{t("clearBtn")}</button>
+          )}
+        </div>
       </div>
     </div>
   );

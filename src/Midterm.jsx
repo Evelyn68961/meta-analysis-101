@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useI18n } from "./i18n";
 import SiteNav from "./SiteNav";
+import { getProject, writeJSON } from "./localStore";
 
 // ═══ DESIGN TOKENS ═══
 const GOLD = "#8B6914";
@@ -1346,7 +1347,7 @@ function PhaseGate({ project, onNavigate, lang }) {
 }
 
 // ═══ MAIN MIDTERM COMPONENT ═══
-export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
+export default function Midterm({ onNavigate }) {
   const { t, lang } = useI18n();
   const tx = T[lang];
   const [step, setStep] = useState(0);
@@ -1354,11 +1355,10 @@ export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
 
   // Project state — single source of truth
   const [project, setProject] = useState(() => {
-    // Try to load from sessionStorage for anonymous persistence
+    // Restore the project saved in this browser
     try {
-      const saved = sessionStorage.getItem("ma_project_midterm");
-      if (saved) {
-        const parsed = JSON.parse(saved);
+      const parsed = getProject("ma_project_midterm");
+      if (parsed) {
         if (Array.isArray(parsed.studies)) {
           const migrated = parsed.studies.map(migrateStudyRob);
           // If any study actually changed during migration (i.e. had legacy
@@ -1381,9 +1381,9 @@ export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
     };
   });
 
-  // Auto-save to sessionStorage
+  // Auto-save in this browser
   useEffect(() => {
-    try { sessionStorage.setItem("ma_project_midterm", JSON.stringify(project)); } catch {}
+    writeJSON("ma_project_midterm", project);
   }, [project]);
 
   const loadDemo = () => {
@@ -1421,7 +1421,7 @@ export default function Midterm({ onNavigate, user, onLogin, onLogout }) {
         @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
         input:focus, textarea:focus, select:focus { border-color: ${GOLD} !important; box-shadow: 0 0 0 3px ${GOLD}12; }
       `}</style>
-      <SiteNav onNavigate={onNavigate} user={user} onLogin={onLogin} onLogout={onLogout} courseId="midterm" courseLabel={tx.title} courseColor={GOLD} />
+      <SiteNav onNavigate={onNavigate} courseId="midterm" courseLabel={tx.title} courseColor={GOLD} />
 
       <div style={{ maxWidth: 800, margin: "0 auto", padding: "24px 20px 60px" }}>
         {/* Header */}

@@ -8,7 +8,6 @@ import CuteDino from "./CuteDino";
 import { DragonEgg } from "./DinoEggHatch";
 import SiteNav from "./SiteNav";
 import { useI18n } from "./i18n";
-import { supabase } from "./supabaseClient";
 
 const TEAL = "#0E7C86";
 const DARK = "#1D2B3A";
@@ -123,26 +122,11 @@ function StatBar({ label, value, color }) {
 }
 
 /* ── Main DinoIntro page ── */
-export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initialDino = null }) {
+export default function DinoIntro({ onNavigate, initialDino = null }) {
   const { t, lang } = useI18n();
   const [selected, setSelected] = useState(initialDino ?? 0);
   const [fadeKey, setFadeKey] = useState(0);
   const detailRef = useRef(null);
-  const [collectedSet, setCollectedSet] = useState(null); // null = not logged in (show all)
-  const [hatchedSet, setHatchedSet] = useState(new Set());
-
-  // Fetch collected & hatched dinos for gating
-  useEffect(() => {
-    if (!user) { setCollectedSet(null); return; }
-    const fetchProgress = async () => {
-      const { data } = await supabase.from("progress").select("course, dino_index, result").eq("user_id", user.id).in("course", [0, 1]);
-      if (data) {
-        setCollectedSet(new Set(data.filter(r => r.course === 0 && r.result === "collected").map(r => r.dino_index)));
-        setHatchedSet(new Set(data.filter(r => r.course === 1 && r.result === "hatched").map(r => r.dino_index)));
-      }
-    };
-    fetchProgress();
-  }, [user]);
 
   // Parse URL param ?dino=3
   useEffect(() => {
@@ -183,7 +167,7 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
         }
       `}</style>
 
-      <SiteNav onNavigate={onNavigate} user={user} onLogin={onLogin} onLogout={onLogout} />
+      <SiteNav onNavigate={onNavigate} />
 
       <div style={{ paddingTop: 80, maxWidth: 800, margin: "0 auto", padding: "80px 24px 60px" }}>
 
@@ -213,9 +197,9 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
         }}>
           {DINOS.map((d, i) => {
             const isActive = selected === i;
-            const isCollected = !collectedSet || collectedSet.has(i); // null = logged out, show all
-            const isHatched = !collectedSet || hatchedSet.has(i);
-            const isLocked = collectedSet && !collectedSet.has(i);
+            const isCollected = true; // the codex is open to everyone
+            const isHatched = true;
+            const isLocked = false;
             return (
               <button key={i} onClick={() => !isLocked && handleSelect(i)} style={{
                 background: isLocked ? "#F1F0EC" : (isActive ? `${d.color}15` : CARD_BG),
@@ -248,9 +232,9 @@ export default function DinoIntro({ onNavigate, user, onLogin, onLogout, initial
 
         {/* ─── Detail card ─── */}
         {(() => {
-          const selIsLocked = collectedSet && !collectedSet.has(selected);
-          const selIsEgg = collectedSet && collectedSet.has(selected) && !hatchedSet.has(selected);
-          const selIsHatched = !collectedSet || hatchedSet.has(selected);
+          const selIsLocked = false;
+          const selIsEgg = false;
+          const selIsHatched = true;
 
           if (selIsLocked) {
             return (

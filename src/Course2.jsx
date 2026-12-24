@@ -923,7 +923,7 @@ function ScreeningTipCards({ t }) {
 
 
 // ═══ MAIN COURSE COMPONENT ═══
-export default function Course2({ onNavigate, user, onLogin, onLogout }) {
+export default function Course2({ onNavigate }) {
   const { t, lang, toggleLang } = useI18n();
   const [activeSection, setActiveSection] = useState("hero");
 
@@ -1017,7 +1017,6 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
       {/* NAV */}
       <SiteNav
         onNavigate={onNavigate}
-        user={user} onLogin={onLogin} onLogout={onLogout}
         courseId="course2"
         courseLabel={t("c2Label")}
         courseColor="#7B68C8"
@@ -1214,13 +1213,13 @@ export default function Course2({ onNavigate, user, onLogin, onLogout }) {
       <section id="game" style={{ padding: "80px 24px", background: "#F1F0EC" }}>
         <div style={{ maxWidth: 880, margin: "0 auto" }}>
           <FadeIn><SectionLabel text={t("c2gameLabel")} /></FadeIn>
-          <FadeIn delay={0.1}><DinoFoodRescue t={t} lang={lang} user={user} /></FadeIn>
+          <FadeIn delay={0.1}><DinoFoodRescue t={t} lang={lang} /></FadeIn>
         </div>
       </section>
 
       </div>{/* end .main-content */}
 
-      <CourseNotes user={user} courseId={2} courseTitle={t("hubC2Title")} lang={lang} />
+      <CourseNotes courseId={2} courseTitle={t("hubC2Title")} lang={lang} />
 
       {/* FOOTER */}
       <footer style={{ padding: "40px 24px", textAlign: "center", borderTop: `1px solid ${LIGHT_BORDER}`, background: LIGHT_BG, marginLeft: 0 }}>
