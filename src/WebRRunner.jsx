@@ -911,13 +911,13 @@ export default function WebRRunner({ rCode, lang = "zh", pico, effectType, model
 
       // Build canvas dimensions
       const nStudies = countStudies(rCode);
-      const plotHeight = Math.max(400, 150 + nStudies * 40);
+      const plotHeight = Math.max(360, 170 + nStudies * 38);
 
       // ── Run EVERYTHING in one captureR call ──
       // capture=TRUE makes webr::canvas store images for captureR to collect.
       const fullCode = [
         analysisCode,
-        forestCode ? `\nwebr::canvas(width = 900, height = ${plotHeight}, capture = TRUE)\npar(bg = "white")\n${forestCode}\ndev.off()` : "",
+        forestCode ? `\nwebr::canvas(width = 900, height = ${plotHeight}, capture = TRUE)\npar(bg = "white", mar = c(5, 1, 1, 1))\n${forestCode}\ndev.off()` : "",
         funnelCode ? `\nwebr::canvas(width = 600, height = 500, capture = TRUE)\npar(bg = "white")\n${funnelCode}\ndev.off()` : "",
       ].filter(Boolean).join("\n");
 

@@ -498,9 +498,12 @@ cat("tau²:", round(res$tau2, 4), "\\n")
 cat("Q =", round(res$QE, 2), "(df =", res$k - 1, ", p =", round(res$QEp, 4), ")\\n")
 
 # ── Forest Plot ──
-forest(res, header = TRUE,
+# Leave room on both sides so study names never touch the lines
+rng <- range(res$yi - 1.96 * sqrt(res$vi), res$yi + 1.96 * sqrt(res$vi), 0)
+w <- diff(rng)
+forest(res, header = TRUE, xlim = c(rng[1] - 1.7 * w, rng[2] + 1.1 * w),
        ${isLog ? 'atransf = exp,\n       ' : ""}xlab = "${measure} (95% CI)",
-       cex = 0.9)
+       cex = 1.2)
 
 # ── Funnel Plot ──
 funnel(res, main = "Funnel Plot")
